@@ -142,6 +142,9 @@ fi
 
 # Public-domain books from Project Gutenberg: "id|Title|Author"
 BOOKS=(
+  "45|Anne of Green Gables|L. M. Montgomery" "4389|Roughing It in the Bush|Susanna Moodie"
+  "13559|The Backwoods of Canada|Catharine Parr Traill" "207|The Spell of the Yukon|Robert W. Service"
+  "34607|Woodcraft and Camping|George Washington Sears"
   "1342|Pride and Prejudice|Jane Austen" "84|Frankenstein|Mary Shelley" "2701|Moby-Dick|Herman Melville"
   "11|Alice's Adventures in Wonderland|Lewis Carroll" "1661|The Adventures of Sherlock Holmes|Arthur Conan Doyle"
   "98|A Tale of Two Cities|Charles Dickens" "46|A Christmas Carol|Charles Dickens" "1400|Great Expectations|Charles Dickens"
@@ -324,6 +327,14 @@ for b in "${BOOKS[@]}"; do
   sleep 1   # be polite to Gutenberg
 done
 echo "];" >> "$BOOK_INDEX"
+
+# Public Safety Canada's emergency kit checklist (two pages, about 140 KB each).
+say "Filing the emergency kit checklist"
+CHECKLIST="https://www.canada.ca/content/dam/ps-sp/documents/services/policing/emergencies/preparedness/get-prepared/emergency-kits/get-kit/checklist"
+case "$LANG_KIT" in en) CL=(en) ;; fr) CL=(fr) ;; *) CL=(en fr) ;; esac
+for l in "${CL[@]}"; do
+  get "$CHECKLIST-$l.pdf" "$DEST/guides/emergency-kit-checklist-$l.pdf" || note "skip checklist ($l)"
+done
 
 say "Laying out the shelf"
 cp -R "$HERE/shelf/." "$DEST/"

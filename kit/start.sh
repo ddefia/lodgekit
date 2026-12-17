@@ -22,15 +22,22 @@ echo
 MODEL="$(ls "$ROOT"/model/*.llamafile 2>/dev/null | head -1)"
 if [[ -n "$MODEL" ]]; then
   chmod +x "$MODEL"
-  # sh -c is the documented workaround for shells that refuse to run llamafile's portable binaries.
-  sh -c "\"$MODEL\" --server --nobrowser --host 127.0.0.1 --port 8080 -c 8192" >"$LOG/ask.log" 2>&1 &
+  # "sh file" runs llamafile's portable launcher as a script. On Windows (WSL) this matters: started directly,
+  # WSL hands the file to Windows, which refuses it.
+  sh "$MODEL" --server --nobrowser --host 127.0.0.1 --port 8080 -c 8192 >"$LOG/ask.log" 2>&1 &
   PIDS+=($!); ok "AI         loading (10–30 seconds)"
 else miss "AI         no model in this kit"; fi
 
 ZIMS=("$ROOT"/library/*.zim)
 if [[ -e "${ZIMS[0]}" ]]; then
   "$ROOT/bin/kiwix-serve" --address 127.0.0.1 --port 8081 --urlRootLocation /library "${ZIMS[@]}" >"$LOG/library.log" 2>&1 &
-  PIDS+=($!); ok "Library    ${#ZIMS[@]} collections"
+  KPID=$!; sleep 1
+  if ! kill -0 "$KPID" 2>/dev/null && grep -q "not available on this system" "$LOG/library.log"; then
+    # Windows (WSL): kiwix-serve doesn't recognise 127.0.0.1 there, so listen on the computer's IPv4 addresses.
+    "$ROOT/bin/kiwix-serve" --address ipv4 --port 8081 --urlRootLocation /library "${ZIMS[@]}" >"$LOG/library.log" 2>&1 &
+    KPID=$!
+  fi
+  PIDS+=($KPID); ok "Library    ${#ZIMS[@]} collections"
 else miss "Library    no collections in this kit"; fi
 
 PY="$(command -v python3 || true)"
