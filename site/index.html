@@ -386,6 +386,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
 .sd-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
 .sd-foot button.lnk{border:0;background:none;padding:0;font:inherit;color:var(--ink2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 @media(max-width:560px){.sd-in{padding:22px 18px 18px}.sd h2{font-size:21px}.sd-cmd{flex-direction:column;align-items:stretch}.sd-cmd .btn{min-height:40px}}
+.dlc{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;font-size:14px;opacity:.8}.dlc[hidden]{display:none}.dlc:before{content:"";width:8px;height:8px;border-radius:50%;background:#2e9d58;box-shadow:0 0 0 4px rgba(46,157,88,.18)}
 </style>
 </head>
 <body>
@@ -488,6 +489,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
       <a class="btn red" href="#get" data-t="cta1">Get the free kit</a>
       <a class="btn ghostd" href="#features" data-t="cta2">See what’s inside</a>
     </div>
+    <p class="dlc" id="dlc" hidden></p>
     <a class="vdl" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="vdl">Verified download: SHA-256 published, every file checked against its source.</span></a>
     <p class="meta" data-t="meta">Free and open source · Works offline · English and French · Made in Canada</p>
     <div class="need">
@@ -737,7 +739,7 @@ win:[["Open Ubuntu","First time? Right-click PowerShell, choose Run as administr
 ["Paste the command","Right-click inside the Ubuntu window to paste, then press <kbd>Enter</kbd>."],
 ["Say yes","It shows the total, {gb}, and asks “Go ahead?”. Press <kbd>Enter</kbd>. Leave the window open: at 50 Mbps that’s {time}."],
 ["Open Lodge","When it says Done, press <kbd>Enter</kbd>. Next time, type <code>bash ~/Lodge/start.sh</code> in Ubuntu."]],
-min:"about {n} minutes",hr:"about {n} hours",hr1:"about an hour"},"get-k":"Get started","get-h":"Set it up in three steps.","get-p":"You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.",f1:"Choose a size",f1n:"Not sure? Shelf suits most laptops.",f1l:"What’s in each size",tdesc:{pocket:"Essential Wikipedia, medical and survival guides, a small AI.",shelf:"Adds Wikipedia with pictures, repair guides and a smarter AI.",cellar:"All of English Wikipedia and the most detailed map."},f2:"Paste this into Terminal",f2p:"On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, open <b>Ubuntu</b> from the Start menu.",f2n:"It fetches the kit, checks its fingerprint, then shows the total and asks before it downloads. Leave the window open; it picks up where it left off if your connection drops.",f3:"Open Lodge",f3n:"When it says Done, press Return to open Lodge. Next time, even with no internet, double-click “Open Lodge” in the Lodge folder in your home folder. On Windows, type bash ~/Lodge/start.sh in Ubuntu.",altdl:"Prefer to download the files yourself?","altdl-a":"Download the kit (.zip, 48 KB)","altdl-b":"and run bash build.sh inside it.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
+min:"about {n} minutes",hr:"about {n} hours",hr1:"about an hour"},dlc:"{n} downloads so far","get-k":"Get started","get-h":"Set it up in three steps.","get-p":"You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.",f1:"Choose a size",f1n:"Not sure? Shelf suits most laptops.",f1l:"What’s in each size",tdesc:{pocket:"Essential Wikipedia, medical and survival guides, a small AI.",shelf:"Adds Wikipedia with pictures, repair guides and a smarter AI.",cellar:"All of English Wikipedia and the most detailed map."},f2:"Paste this into Terminal",f2p:"On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, open <b>Ubuntu</b> from the Start menu.",f2n:"It fetches the kit, checks its fingerprint, then shows the total and asks before it downloads. Leave the window open; it picks up where it left off if your connection drops.",f3:"Open Lodge",f3n:"When it says Done, press Return to open Lodge. Next time, even with no internet, double-click “Open Lodge” in the Lodge folder in your home folder. On Windows, type bash ~/Lodge/start.sh in Ubuntu.",altdl:"Prefer to download the files yourself?","altdl-a":"Download the kit (.zip, 48 KB)","altdl-b":"and run bash build.sh inside it.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
 "l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"Mac, Linux, or Windows 10/11 through WSL.",
 "faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Lodge Kit · Made in Canada · Fait au Canada",
 disc:"Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.",
@@ -796,7 +798,7 @@ win:[["Ouvrez Ubuntu","Première fois? Cliquez droit sur PowerShell, choisissez 
 ["Collez la commande","Cliquez droit dans la fenêtre Ubuntu pour coller, puis appuyez sur <kbd>Entrée</kbd>."],
 ["Dites oui","Elle affiche le total, {gb}, et demande « Go ahead? ». Appuyez sur <kbd>Entrée</kbd>. Laissez la fenêtre ouverte : à 50 Mb/s, comptez {time}."],
 ["Ouvrez Lodge","Quand « Done » s’affiche, appuyez sur <kbd>Entrée</kbd>. La prochaine fois, tapez <code>bash ~/Lodge/start.sh</code> dans Ubuntu."]],
-min:"environ {n} minutes",hr:"environ {n} heures",hr1:"environ une heure"},"get-k":"Pour commencer","get-h":"Installation en trois étapes.","get-p":"Il faut Internet une seule fois, pour tout récupérer. Ensuite, Lodge fonctionne Wi-Fi coupé.",f1:"Choisissez une taille",f1n:"Vous hésitez? Étagère convient à la plupart des portables.",f1l:"Le contenu de chaque taille",tdesc:{pocket:"Wikipédia essentiel, guides médicaux et de survie, une petite IA.",shelf:"Ajoute Wikipédia avec images, des guides de réparation et une IA plus capable.",cellar:"Tout Wikipédia (texte) et la carte la plus détaillée."},f2:"Collez ceci dans le Terminal",f2p:"Sur Mac, appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b> et appuyez sur Retour. Sur Windows, ouvrez <b>Ubuntu</b> depuis le menu Démarrer.",f2n:"Elle récupère la trousse, vérifie son empreinte, puis affiche le total et demande avant de télécharger. Laissez la fenêtre ouverte; elle reprend où elle en était si la connexion coupe.",f3:"Ouvrez Lodge",f3n:"Quand « Done » s’affiche, appuyez sur Retour pour ouvrir Lodge. La prochaine fois, même sans Internet, double-cliquez sur « Open Lodge » dans le dossier Lodge de votre dossier personnel. Sur Windows, tapez bash ~/Lodge/start.sh dans Ubuntu.",altdl:"Vous préférez télécharger les fichiers vous-même?","altdl-a":"Téléchargez la trousse (.zip, 48 Ko)","altdl-b":"et lancez bash build.sh à l’intérieur.",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
+min:"environ {n} minutes",hr:"environ {n} heures",hr1:"environ une heure"},dlc:"{n} téléchargements jusqu’ici","get-k":"Pour commencer","get-h":"Installation en trois étapes.","get-p":"Il faut Internet une seule fois, pour tout récupérer. Ensuite, Lodge fonctionne Wi-Fi coupé.",f1:"Choisissez une taille",f1n:"Vous hésitez? Étagère convient à la plupart des portables.",f1l:"Le contenu de chaque taille",tdesc:{pocket:"Wikipédia essentiel, guides médicaux et de survie, une petite IA.",shelf:"Ajoute Wikipédia avec images, des guides de réparation et une IA plus capable.",cellar:"Tout Wikipédia (texte) et la carte la plus détaillée."},f2:"Collez ceci dans le Terminal",f2p:"Sur Mac, appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b> et appuyez sur Retour. Sur Windows, ouvrez <b>Ubuntu</b> depuis le menu Démarrer.",f2n:"Elle récupère la trousse, vérifie son empreinte, puis affiche le total et demande avant de télécharger. Laissez la fenêtre ouverte; elle reprend où elle en était si la connexion coupe.",f3:"Ouvrez Lodge",f3n:"Quand « Done » s’affiche, appuyez sur Retour pour ouvrir Lodge. La prochaine fois, même sans Internet, double-cliquez sur « Open Lodge » dans le dossier Lodge de votre dossier personnel. Sur Windows, tapez bash ~/Lodge/start.sh dans Ubuntu.",altdl:"Vous préférez télécharger les fichiers vous-même?","altdl-a":"Téléchargez la trousse (.zip, 48 Ko)","altdl-b":"et lancez bash build.sh à l’intérieur.",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
 "l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"Mac, Linux, ou Windows 10/11 avec WSL.",
 "faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Lodge Kit · Fait au Canada · Made in Canada",
 disc:"Projet indépendant. Aucune affiliation avec le gouvernement du Canada, Wikipédia, OpenStreetMap ou Mozilla. Données cartographiques © contributeurs d’OpenStreetMap.",
@@ -859,7 +861,27 @@ function update(){
     `<button type="button" role="radio" aria-checked="${k === tier}" data-tier="${k}"><span class="t"><b>${esc(n)}</b><span class="gb">≈ ${esc(fmt(total(lang, k, city)))}</span></span><span class="fit">${esc(fit)}</span><span class="d">${esc(t.tdesc[k])}</span></button>`).join("");
 }
 
+var DLN = null;
+function dlcShow(){
+  const e = $("dlc"); if (!e || DLN == null || !(DLN > 0)) return;
+  e.innerHTML = "<span>" + T[L].dlc.replace("{n}", "<b>" + DLN.toLocaleString(L === "fr" ? "fr-CA" : "en-CA") + "</b>") + "</span>";
+  e.hidden = false;
+}
+(async () => {
+  try {
+    let c = null; try { c = sessionStorage.getItem("lk-dl"); } catch (e) {}
+    if (c) DLN = +c;
+    else {
+      const r = await fetch("https://api.github.com/repos/ddefia/lodgekit/releases?per_page=100");
+      if (!r.ok) return;
+      DLN = (await r.json()).reduce((s, x) => s + x.assets.reduce((a, y) => a + y.download_count, 0), 0);
+      try { sessionStorage.setItem("lk-dl", DLN); } catch (e) {}
+    }
+    dlcShow();
+  } catch (e) {}
+})();
 function render(){
+  dlcShow();
   { const z = $("zipsum"); if (z) $("zipshort").textContent = z.textContent.trim().slice(0, 16) + "…"; }
   $("alert").href = L === "fr" ? "https://www.cyber.gc.ca/fr/orientation/liste-verification-cas-perturbation-numerique" : "https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist";
   const t = T[L];
