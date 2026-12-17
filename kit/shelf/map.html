@@ -3,32 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Map · Lodge</title>
+<title>Map · Lodge Kit</title>
 <link rel="stylesheet" href="shelf.css">
 <link rel="stylesheet" href="maps/lib/maplibre-gl.css">
 <style>
   html,body{height:100%}
   body{display:flex;flex-direction:column}
-  #map{flex:1;min-height:0}
-  .msg{position:absolute;inset:auto 16px 16px 16px;max-width:520px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:none;font-size:14px}
-  .bar{display:flex;gap:8px;align-items:center}
-  .bar select{width:auto;padding:6px 10px}
+  .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .tbar-w{border-bottom:1px solid var(--line);background:var(--card)}
+  .tbar select{width:auto;padding:8px 10px}
+  .tbar form{display:flex;gap:6px;flex:1;min-width:220px;max-width:420px}
+  .tbar input{padding:8px 11px}
+  .tbar .btn{padding:8px 12px}
+  .near{display:flex;gap:6px;flex-wrap:wrap}
+  .stage{position:relative;flex:1;min-height:0}
+  #map{position:absolute;inset:0}
+  .msg{position:absolute;left:16px;bottom:16px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:none;font-size:14px;box-shadow:0 2px 10px #0000001a;z-index:2}
+  .panel{position:absolute;top:12px;left:12px;width:320px;max-height:calc(100% - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px #0000001a;z-index:2;display:none}
+  .panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;position:sticky;top:0;background:var(--card)}
+  .panel .ph button{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-2)}
+  .panel .note{padding:12px 14px;font-size:13px;color:var(--ink-2)}
+  .panel ul{list-style:none;margin:0;padding:0}
+  .panel li button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;font:14px var(--sans);cursor:pointer}
+  .panel li button:hover{background:var(--paper)}
+  .panel li small{display:block;color:var(--ink-2);font-size:12px}
+  .howto{position:absolute;right:12px;bottom:36px;max-width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 2px 10px #0000001a;z-index:2}
+  .howto b{display:block;font-size:14px;margin-bottom:4px}
+  .howto ul{margin:0;padding-left:16px;color:var(--ink-2)}
+  .howto button{margin-top:8px;border:0;background:none;padding:0;font:600 13px var(--sans);cursor:pointer;text-decoration:underline}
+  .pin{width:14px;height:14px;border-radius:50%;background:var(--beet);border:2px solid #fff;box-shadow:0 0 0 1px #0004}
+  @media (max-width:640px){
+    .tbar form{max-width:none;order:3;flex-basis:100%}
+    .near{order:4}
+    .panel{left:8px;right:8px;width:auto;top:8px;max-height:45%}
+    .howto{left:8px;right:8px;bottom:30px;max-width:none}
+  }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
-    <span><b>Lodge Kit</b><br><small>map · offline</small></span>
+    <span><b>Lodge Kit</b><br><small>Map</small></span>
   </a>
-  <div class="bar">
-    <select id="region" aria-label="Area"></select>
-    <select id="flavor" aria-label="Map style"><option value="light">Light</option><option value="grayscale">Print</option><option value="dark">Night</option></select>
-    <a class="btn ghost" href="index.html">← Shelf</a>
-  </div>
+  <nav class="crumbs" aria-label="Sections">
+    <a href="index.html">Home</a><a href="/library/">Library</a><a href="map.html" aria-current="page">Map</a><a href="books.html">Books</a><a href="plan.html">Outage plan</a>
+  </nav>
 </div></header>
-<div id="map"></div>
-<div class="msg" id="msg"></div>
+<div class="tbar-w"><div class="wrap tbar">
+  <select id="region" aria-label="Area"></select>
+  <select id="flavor" aria-label="Map style"><option value="light">Day</option><option value="dark">Night</option><option value="grayscale">Print</option></select>
+  <form id="findf"><input id="find" placeholder="Find a street or place" aria-label="Find a street or place" autocomplete="off"><button class="btn" type="submit">Find</button></form>
+  <div class="near" aria-label="Nearby">
+    <button class="btn ghost" type="button" data-kinds="hospital,clinic,doctors">Hospitals</button>
+    <button class="btn ghost" type="button" data-kinds="pharmacy">Pharmacies</button>
+    <button class="btn ghost" type="button" data-kinds="police,fire_station">Police &amp; fire</button>
+  </div>
+</div></div>
+<div class="stage">
+  <div id="map"></div>
+  <div class="panel" id="panel" aria-live="polite"><div class="ph"><span id="ptitle">Results</span><button type="button" aria-label="Close" onclick="closePanel()">×</button></div><div class="note" id="pnote"></div><ul id="plist"></ul></div>
+  <div class="howto" id="howto"><b>Using the map</b><ul><li>Drag to move. Scroll, pinch or use + and − to zoom.</li><li>Pick another area from the list above the map.</li><li>Find and the buttons search the part of the map on screen, so zoom into a neighbourhood first.</li></ul><button type="button" onclick="this.parentNode.remove();try{localStorage.setItem('lodge.maphelp','1')}catch(e){}">Got it</button></div>
+  <div class="msg" id="msg"></div>
+</div>
 
 <script src="maps/lib/maplibre-gl.js"></script>
 <script src="maps/lib/pmtiles.js"></script>
@@ -36,18 +73,23 @@
 <script>
 const msg = t => { const m = document.getElementById('msg'); m.innerHTML = t; m.style.display = 'block'; };
 const base = new URL('.', location.href).href;
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try { if (localStorage.getItem('lodge.maphelp')) $('howto').remove(); } catch (e) {}
+let markers = [];
+function closePanel() { $('panel').style.display = 'none'; markers.forEach(m => m.remove()); markers = []; }
 
 if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
   msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.');
 } else if (location.protocol === 'file:') {
-  msg('The map needs Lodge running. Start it with <b>start.sh</b> (or “Open Lodge.command” on a Mac).');
+  msg('The map needs Lodge running. Start it with “Open Lodge” (or bash start.sh).');
 } else {
   maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
   fetch('maps/regions.json').then(r => r.json()).then(regions => {
-    const sel = document.getElementById('region');
+    const sel = $('region');
     // Cities first (most detail), Canada last as the overview.
     regions.sort((a, b) => (a.name === 'canada') - (b.name === 'canada'));
-    sel.innerHTML = regions.map((r, i) => '<option value="' + i + '">' + r.label + '</option>').join('');
+    sel.innerHTML = regions.map((r, i) => '<option value="' + i + '">' + esc(r.label) + (r.name === 'canada' ? ' (overview)' : '') + '</option>').join('');
     let cur = regions[0], flavor = 'light';
     const style = () => ({
       version: 8,
@@ -58,15 +100,63 @@ if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
       layers: basemaps.layers('protomaps', basemaps.namedFlavor(flavor), { lang: document.documentElement.lang === 'fr' ? 'fr' : 'en' })
     });
     const startedAt = location.hash;  // read before the map writes its own position into the hash
-    const map = new maplibregl.Map({ container: 'map', style: style(), hash: true });
-    map.addControl(new maplibregl.NavigationControl());
+    const map = window.lodgeMap = new maplibregl.Map({ container: 'map', style: style(), hash: true });
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }));
     const fit = () => map.fitBounds([[cur.bbox[0], cur.bbox[1]], [cur.bbox[2], cur.bbox[3]]], { padding: 20, duration: 0 });
     map.setMaxZoom(cur.maxzoom + 2);
     if (!startedAt) fit();
-    sel.onchange = () => { cur = regions[+sel.value]; map.setMaxZoom(cur.maxzoom + 2); map.setStyle(style()); fit(); };
-    document.getElementById('flavor').onchange = e => { flavor = e.target.value; map.setStyle(style()); };
-    map.on('error', () => msg('Some map tiles could not be read. Is Lodge running?'));
+    sel.onchange = () => { closePanel(); cur = regions[+sel.value]; map.setMaxZoom(cur.maxzoom + 2); map.setStyle(style()); fit(); };
+    $('flavor').onchange = e => { flavor = e.target.value; map.setStyle(style()); };
+    map.on('error', () => msg('Some map tiles could not be read. Is Lodge still running?'));
+
+    // Search what is loaded on screen: street names, places and points of interest.
+    const point = f => {
+      const g = f.geometry;
+      if (g.type === 'Point') return g.coordinates;
+      if (g.type === 'LineString') return g.coordinates[Math.floor(g.coordinates.length / 2)];
+      if (g.type === 'MultiLineString') return g.coordinates[0][Math.floor(g.coordinates[0].length / 2)];
+      if (g.type === 'Polygon') return g.coordinates[0][0];
+      if (g.type === 'MultiPolygon') return g.coordinates[0][0][0];
+      return null;
+    };
+    const features = layers => layers.flatMap(l => { try { return map.querySourceFeatures('protomaps', { sourceLayer: l }); } catch (e) { return []; } });
+    const pretty = k => (k || '').replace(/_/g, ' ');
+    const show = (title, items, note) => {
+      markers.forEach(m => m.remove()); markers = [];
+      $('ptitle').textContent = title; $('pnote').textContent = note || '';
+      $('plist').innerHTML = items.map((it, i) => `<li><button type="button" data-i="${i}">${esc(it.name)}<small>${esc(it.sub)}</small></button></li>`).join('');
+      $('panel').style.display = 'block';
+      items.forEach(it => { const el = document.createElement('div'); el.className = 'pin'; markers.push(new maplibregl.Marker({ element: el }).setLngLat(it.at).addTo(map)); });
+      $('plist').onclick = e => { const b = e.target.closest('button'); if (b) map.flyTo({ center: items[+b.dataset.i].at, zoom: Math.max(map.getZoom(), 15) }); };
+    };
+    const dedupe = list => { const seen = new Set(); return list.filter(x => { const k = x.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); };
+    const distSort = list => { const c = map.getCenter(); return list.sort((a, b) => ((a.at[0]-c.lng)**2 + (a.at[1]-c.lat)**2) - ((b.at[0]-c.lng)**2 + (b.at[1]-c.lat)**2)); };
+    const whenLoaded = fn => map.loaded() ? fn() : map.once('idle', fn);
+
+    $('findf').onsubmit = e => {
+      e.preventDefault();
+      const q = $('find').value.trim().toLowerCase(); if (!q) return;
+      whenLoaded(() => {
+        const hits = dedupe(features(['places', 'pois', 'roads'])
+          .filter(f => (f.properties.name || '').toLowerCase().includes(q))
+          .map(f => ({ name: f.properties.name, sub: pretty(f.properties.kind_detail || f.properties.kind), at: point(f) }))
+          .filter(x => x.at));
+        show(`“${$('find').value.trim()}”`, distSort(hits).slice(0, 30),
+          hits.length ? 'Closest to the middle of the map first.' : 'Nothing with that name on screen. Zoom into the right neighbourhood, or pick another area, and try again.');
+      });
+    };
+
+    document.querySelectorAll('.near button').forEach(b => b.onclick = () => {
+      const kinds = b.dataset.kinds.split(',');
+      const run = () => {
+        const hits = dedupe(features(['pois']).filter(f => kinds.includes(f.properties.kind) && f.properties.name)
+          .map(f => ({ name: f.properties.name, sub: pretty(f.properties.kind), at: point(f) })).filter(x => x.at));
+        show(b.textContent, distSort(hits).slice(0, 40),
+          hits.length ? 'In the area on screen, closest first. Check the details: a map can be out of date.' : 'None on screen. Zoom in on a neighbourhood or move the map, then try again.');
+      };
+      if (map.getZoom() < 12.5) { map.easeTo({ zoom: 13, duration: 600 }); map.once('idle', run); } else whenLoaded(run);
+    });
   }).catch(() => msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.'));
 }
 </script>

@@ -3,30 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lodge</title>
+<title>Lodge Kit</title>
 <link rel="stylesheet" href="shelf.css">
 <style>
-  .hero{padding:44px 0 28px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
-  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.02}
-  .hero p{color:var(--ink-2);max-width:46ch;margin:14px 0 0}
-  .status{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-  .ask{margin:8px 0 36px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px}
-  .ask form{display:flex;gap:10px}
-  .ask .out{white-space:pre-wrap;margin-top:14px;font-family:var(--serif);font-size:17px;line-height:1.55;display:none}
-  .ask .hint{font-size:13px;color:var(--ink-2);margin-top:8px}
-  .jars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .jar{position:relative;display:block;text-decoration:none;background:var(--glass);border:1px solid var(--line);
-       border-radius:22px 22px 16px 16px;padding:22px 20px 20px;min-height:200px;transition:transform .15s,border-color .15s}
-  .jar::before{content:"";position:absolute;left:18px;right:18px;top:-7px;height:12px;border-radius:6px;background:var(--lid,var(--ink));}
-  .jar:hover{transform:translateY(-3px);border-color:var(--ink-2)}
-  .jar .label{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;margin-top:8px;background:var(--paper)}
-  .jar h3{font-size:24px}
-  .jar p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
-  .jar .k{font:12px var(--mono);color:var(--ink-2);margin-top:12px;display:flex;justify-content:space-between}
-  .search{margin-top:12px;display:flex;gap:8px}
-  @media (max-width:820px){.hero{grid-template-columns:1fr}.status{justify-content:flex-start}.jars{grid-template-columns:1fr 1fr}}
-  @media (max-width:540px){.jars{grid-template-columns:1fr}}
-.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.src a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--glass);border-radius:8px;padding:6px 10px}.src a span{color:var(--ink-2)}
+  .intro{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .intro h1{font-size:clamp(30px,4vw,40px);line-height:1.1}
+  .intro p{color:var(--ink-2);margin:10px 0 0;max-width:56ch}
+  .status{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* search / ask */
+  .finder{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px #0000000a}
+  .modes{display:inline-flex;background:var(--paper-2);border-radius:10px;padding:3px;margin-bottom:14px}
+  .modes button{border:0;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 14px;border-radius:8px;cursor:pointer}
+  .modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #00000014}
+  .finder form{display:flex;gap:10px}
+  .finder input{font-size:17px;padding:13px 14px}
+  .finder .btn{padding:0 20px;white-space:nowrap}
+  .help{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+  .tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;font-size:13px;color:var(--ink-2)}
+  .tries button{font:13px var(--sans);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+  .tries button:hover{border-color:var(--ink-2)}
+  .answer{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .answer .out{white-space:pre-wrap;font-size:16px;line-height:1.6;max-width:72ch}
+  .answer .srch{font:600 13px var(--sans);color:var(--ink-2);margin:16px 0 8px}
+  .src{display:flex;flex-direction:column;gap:6px}
+  .src a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:baseline}
+  .src a:hover{border-color:var(--ink-2)}
+  .src a b{font:600 12px var(--mono);color:var(--beet)}
+  .src a span{color:var(--ink-2);font-size:13px;margin-left:auto;white-space:nowrap}
+
+  /* sections */
+  .sec{margin-top:44px}
+  .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-h h2{font-size:22px}
+  .sec-h p{margin:0;color:var(--ink-2);font-size:14px}
+
+  .coll{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .coll .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px}
+  .coll .row+.row{border-top:1px solid var(--line)}
+  .coll img{width:40px;height:40px;border-radius:8px;background:var(--paper-2)}
+  .coll h3{font-size:16px;letter-spacing:-.01em}
+  .coll p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+  .coll .n{font:12px var(--mono);color:var(--ink-2);margin-top:4px}
+  .coll .empty{padding:18px;color:var(--ink-2);font-size:14px}
+
+  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tool h3{font-size:18px}
+  .tool .what{color:var(--ink-2);font-size:14px;margin:6px 0 12px}
+  .tool ol{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.55;flex:1}
+  .tool ol li+li{margin-top:4px}
+  .tool .meta{font:12px var(--mono);color:var(--ink-2);margin-bottom:12px}
+  .tool .btn{align-self:flex-start}
+
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-size:14px;color:var(--ink-2)}
+  .facts b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .facts code{font:12.5px var(--mono);color:var(--ink)}
+
+  @media (max-width:860px){.tools{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){
+    .finder{padding:16px}.finder form{flex-direction:column}.finder .btn{padding:12px}
+    .coll .row{grid-template-columns:36px minmax(0,1fr)}.coll img{width:34px;height:34px}.coll .row .btn{grid-column:2;justify-self:start}
+    .facts{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -35,94 +74,174 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
     <span><b>Lodge Kit</b><br><small id="kitline">offline kit</small></span>
   </a>
-  <nav class="crumbs"><a href="plan.html">Outage plan</a><a href="books.html">Books</a><a href="map.html">Map</a></nav>
+  <nav class="crumbs" aria-label="Sections">
+    <a href="index.html" aria-current="page">Home</a><a href="/library/">Library</a><a href="map.html">Map</a><a href="books.html">Books</a><a href="plan.html">Outage plan</a>
+  </nav>
 </div></header>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="intro">
     <div>
-      <div class="eyebrow">Everything here works with the internet off</div>
-      <h1>The internet,<br>put up for winter.</h1>
-      <p>Ask a question, look something up, find your way, read a book. All of it lives on this computer.</p>
+      <h1>Look it up, find your way, ask a question.</h1>
+      <p>Everything here is stored on this computer and works with Wi-Fi off. Keep the Lodge window open while you use it; closing it stops Lodge.</p>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill"><span class="dot" id="s-ask"></span>Ask</span>
-      <span class="pill"><span class="dot" id="s-lib"></span>Library</span>
-      <span class="pill"><span class="dot" id="s-map"></span>Map</span>
-      <span class="pill"><span class="dot on"></span>Books &amp; plan</span>
+      <span class="pill"><span class="dot" id="s-lib"></span><span id="t-lib">Library</span></span>
+      <span class="pill"><span class="dot" id="s-ask"></span><span id="t-ask">AI</span></span>
+      <span class="pill"><span class="dot" id="s-map"></span><span id="t-map">Map</span></span>
     </div>
   </section>
 
-  <section class="ask">
-    <form id="askf">
-      <input id="q" placeholder="Ask anything… e.g. how do I purify water without a filter?" autocomplete="off">
-      <button class="btn" type="submit">Ask</button>
+  <section class="finder" aria-label="Search">
+    <div class="modes" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-mode="search">Search the library</button>
+      <button type="button" role="tab" aria-selected="false" data-mode="ask">Ask the AI</button>
+    </div>
+    <form id="f">
+      <input id="q" autocomplete="off" aria-label="Search the library">
+      <button class="btn" type="submit" id="go">Search</button>
     </form>
-    <div class="out" id="a"></div>
-    <div class="src" id="src"></div>
-    <div class="hint">The AI looks your question up in the Library first and cites what it read. It is a small model and can be wrong: open the sources for anything medical or safety-related.</div>
+    <p class="help" id="help"></p>
+    <div class="tries" id="tries"></div>
+    <div class="answer" id="answer">
+      <div class="out" id="a"></div>
+      <div class="srch" id="srch" hidden>Pages the AI read. Open them to check the details.</div>
+      <div class="src" id="src"></div>
+    </div>
   </section>
 
-  <section class="jars">
-    <a class="jar" style="--lid:#8e2335" href="http://127.0.0.1:8080" target="_blank" rel="noopener">
-      <div class="eyebrow">Jar 1</div>
-      <div class="label"><h3>Ask</h3><p>A private AI that reads the Library before it answers. No account, no cloud, nothing leaves the room.</p></div>
-      <div class="k"><span>full chat</span><span>:8080</span></div>
-    </a>
-    <div class="jar" style="--lid:#4f5d2f">
-      <div class="eyebrow">Jar 2</div>
-      <div class="label"><h3>Library</h3><p>Wikipedia, WikiMed, repair guides, water, food and first-aid manuals.</p></div>
-      <form class="search" onsubmit="event.preventDefault();location.href='/library/search?pattern='+encodeURIComponent(this.s.value)">
-        <input name="s" placeholder="Search the library"><button class="btn ghost" type="submit">Go</button>
-      </form>
-      <div class="k"><a href="/library/">browse all</a><span id="libline">collections</span></div>
+  <section class="sec" aria-labelledby="lib-h">
+    <div class="sec-h">
+      <h2 id="lib-h">In your library</h2>
+      <p>Open a collection to browse it like a website: follow links, use its own search, go back with your browser.</p>
     </div>
-    <a class="jar" style="--lid:#b86f1c" href="map.html">
-      <div class="eyebrow">Jar 3</div>
-      <div class="label"><h3>Map</h3><p>All of Canada, plus street-level detail for your city. Roads, hospitals, pharmacies, shelters.</p></div>
-      <div class="k"><span id="regionline">your region</span><span>offline tiles</span></div>
-    </a>
-    <a class="jar" style="--lid:#5b4636" href="books.html">
-      <div class="eyebrow">Jar 4</div>
-      <div class="label"><h3>Books</h3><p>Public-domain classics for long evenings. Read here or copy to an e-reader.</p></div>
-      <div class="k"><span id="bookline">EPUB + text</span><span>Gutenberg</span></div>
-    </a>
-    <a class="jar" style="--lid:#2a1d14" href="plan.html">
-      <div class="eyebrow">Jar 5</div>
-      <div class="label"><h3>Outage plan</h3><p>Phone numbers, meeting points, the 72-hour checklist. Fill it in, print it, stick it on the fridge.</p></div>
-      <div class="k"><span>saved on this computer</span><span>print</span></div>
-    </a>
-    <a class="jar" style="--lid:#7a6a55" href="plan.html#before">
-      <div class="eyebrow">Jar 6</div>
-      <div class="label"><h3>Before it happens</h3><p>Cash in small bills, printed records, offline backups, backup power. Tick it off.</p></div>
-      <div class="k"><span>checklist</span><span>15 min</span></div>
-    </a>
+    <div class="coll" id="coll"><div class="empty">Loading the library…</div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="tools-h">
+    <div class="sec-h"><h2 id="tools-h">Also in this kit</h2></div>
+    <div class="tools">
+      <div class="tool">
+        <h3>Map</h3>
+        <p class="what">All of Canada, with street detail for the areas you packed.</p>
+        <ol>
+          <li>Pick an area from the list above the map.</li>
+          <li>Drag to move. Scroll, pinch or use + and − to zoom.</li>
+          <li>Type a street or place in Find, or tap Hospitals or Pharmacies to list the ones nearby.</li>
+        </ol>
+        <div class="meta" id="regionline">Areas: loading…</div>
+        <a class="btn" href="map.html">Open the map</a>
+      </div>
+      <div class="tool">
+        <h3>Outage plan</h3>
+        <p class="what">Your household's numbers, meeting places and 72-hour checklist.</p>
+        <ol>
+          <li>Fill it in now. It saves on this computer as you type.</li>
+          <li>Print two copies: one for the fridge, one for the car.</li>
+          <li>Work through the "Before it happens" checklist.</li>
+        </ol>
+        <div class="meta">Nothing is uploaded</div>
+        <a class="btn" href="plan.html">Open the plan</a>
+      </div>
+      <div class="tool">
+        <h3>Books</h3>
+        <p class="what">Public-domain classics from Project Gutenberg.</p>
+        <ol>
+          <li>Choose Read to open a book in the browser.</li>
+          <li>Or choose EPUB and open it in Apple Books, Calibre or an e-reader.</li>
+        </ol>
+        <div class="meta" id="bookline">Books: loading…</div>
+        <a class="btn" href="books.html">Open the books</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="know-h">
+    <div class="sec-h"><h2 id="know-h">Good to know</h2></div>
+    <div class="facts">
+      <div><b>No internet needed</b>Turn Wi-Fi off and everything here still works, including the AI.</div>
+      <div><b>Private</b>Nothing you search, ask or type leaves this computer. No account, no tracking.</div>
+      <div><b>Save battery</b>Dim the screen and close other apps. The AI uses the most power.</div>
+      <div><b>Check the files</b>Run <code>bash verify.sh</code> in the Lodge folder to confirm nothing has changed.</div>
+    </div>
   </section>
 </main>
 
-<footer class="bot"><div class="wrap">Lodge · open source · Wikipedia &amp; friends via Kiwix · maps © OpenStreetMap contributors, Protomaps · model: Llama 3.2 via llamafile</div></footer>
+<footer class="bot"><div class="wrap">Lodge Kit · lodgekit.ca · Library via Kiwix · Maps © OpenStreetMap contributors, Protomaps · AI: Llama 3.2 via llamafile</div></footer>
 
 <script src="books/books.js" onerror="void 0"></script>
 <script>
-const dot = (id, on) => { const d = document.getElementById(id); if (d) d.className = 'dot ' + (on ? 'on' : 'off'); };
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = (key, state, text) => { $('s-' + key).className = 'dot ' + state; $('t-' + key).textContent = text; };
+
+/* status */
 const status = () => fetch('/api/status', {cache:'no-store'}).then(r => r.json()).then(s => {
-  dot('s-ask', s.ask); dot('s-lib', s.library);
-  if (s.books) document.getElementById('libline').textContent = s.books + ' collections';
+  pill('lib', s.library ? 'on' : 'off', s.library ? 'Library ready' : 'Library off');
+  pill('ask', s.ask ? 'on' : '', s.ask ? 'AI ready' : 'AI starting…');
   if (!s.ask) setTimeout(status, 4000);
-}).catch(() => { dot('s-ask', false); dot('s-lib', false); });
+}).catch(() => { pill('lib', 'off', 'Library off'); pill('ask', 'off', 'AI off'); });
 status();
-fetch('maps/regions.json').then(r => r.json()).then(m => { dot('s-map', m.length); document.getElementById('regionline').textContent = m.map(x => x.label).join(' · '); }).catch(() => dot('s-map', false));
+fetch('maps/regions.json').then(r => r.json()).then(m => {
+  pill('map', m.length ? 'on' : 'off', m.length ? 'Map ready' : 'No map');
+  $('regionline').textContent = 'Areas: ' + m.map(x => x.label).join(', ');
+}).catch(() => { pill('map', 'off', 'No map'); $('regionline').textContent = 'No map in this kit'; });
+if (window.LODGE_BOOKS) $('bookline').textContent = LODGE_BOOKS.length + (LODGE_BOOKS.length === 1 ? ' book' : ' books');
+fetch('kit.json').then(r => r.json()).then(k => $('kitline').textContent = k.tier.charAt(0).toUpperCase() + k.tier.slice(1) + ' kit · built ' + k.built).catch(() => {});
 
-if (window.LODGE_BOOKS) document.getElementById('bookline').textContent = LODGE_BOOKS.length + ' books';
-fetch('kit.json').then(r => r.json()).then(k => document.getElementById('kitline').textContent = k.tier + ' kit · packed ' + k.built).catch(()=>{});
+/* library collections, read from the library's own catalogue */
+fetch('/library/catalog/v2/entries?count=-1').then(r => r.text()).then(xml => {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  const items = [...doc.getElementsByTagName('entry')].map(e => {
+    const get = t => (e.getElementsByTagName(t)[0] || {}).textContent || '';
+    const link = [...e.getElementsByTagName('link')];
+    const content = (link.find(l => l.getAttribute('type') === 'text/html') || {getAttribute: () => ''}).getAttribute('href');
+    const icon = (link.find(l => (l.getAttribute('rel') || '').includes('thumbnail')) || {getAttribute: () => ''}).getAttribute('href');
+    return { title: get('title'), summary: get('summary'), n: +get('articleCount'), content, icon };
+  }).filter(x => x.content).sort((a, b) => b.n - a.n);
+  $('coll').innerHTML = items.length ? items.map(c =>
+    `<div class="row">${c.icon ? `<img src="${esc(c.icon)}" alt="">` : '<img alt="">'}
+      <div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p>${c.n > 1 ? `<div class="n">${c.n.toLocaleString()} pages</div>` : ''}</div>
+      <a class="btn ghost" href="${esc(c.content)}">Open</a></div>`).join('')
+    : '<div class="empty">No library collections in this kit. Run build.sh to add them.</div>';
+}).catch(() => { $('coll').innerHTML = '<div class="empty">The library isn’t running. Close this window and open Lodge again.</div>'; });
 
-const out = document.getElementById('a'), src = document.getElementById('src');
-const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('askf').addEventListener('submit', async e => {
+/* search / ask */
+const MODES = {
+  search: { ph: 'Search Wikipedia, medical guides and more', btn: 'Search',
+    help: 'Type a word or two, like a search engine. Results open full pages you can read and follow links in.',
+    tries: ['hypothermia', 'water purification', 'CPR', 'carbon monoxide', 'frostbite'] },
+  ask: { ph: 'Ask a question in plain words', btn: 'Ask',
+    help: 'The AI searches the library first, answers in a few steps and lists the pages it used. It is a small model and can be wrong: check the pages for anything medical or about safety. In an emergency, call 911 if any phone works.',
+    tries: ['How long is food safe in a fridge without power?', 'How do I treat a minor burn?', 'How do I make water safe to drink?'] }
+};
+let mode = 'search';
+const setMode = m => {
+  mode = m;
+  document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+  const c = MODES[m];
+  $('q').placeholder = c.ph; $('q').setAttribute('aria-label', c.ph); $('go').textContent = c.btn; $('help').textContent = c.help;
+  $('tries').innerHTML = '<span>Try:</span>' + c.tries.map(t => `<button type="button">${esc(t)}</button>`).join('');
+  $('q').focus();
+};
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('tries').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('q').value = e.target.textContent; $('f').requestSubmit(); } });
+setMode('search');
+
+$('f').addEventListener('submit', e => {
   e.preventDefault();
-  const q = document.getElementById('q').value.trim(); if (!q) return;
-  out.style.display = 'block'; out.textContent = 'Looking it up in the library…'; src.innerHTML = '';
-  let text = '';
+  const q = $('q').value.trim(); if (!q) return;
+  if (mode === 'search') { location.href = '/library/search?pattern=' + encodeURIComponent(q); return; }
+  ask(q);
+});
+
+// The model writes light Markdown: show **bold** as bold and drop heading marks.
+const fmt = (t, cited) => esc(cited ? t : t.replace(/\s*\[\d+\]/g, '')).replace(/^#{1,4}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+async function ask(q) {
+  const out = $('a'), src = $('src');
+  $('answer').style.display = 'block'; $('srch').hidden = true; src.innerHTML = '';
+  out.textContent = 'Searching the library…';
+  let text = '', cited = false;
   try {
     const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q})});
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
@@ -134,17 +253,18 @@ document.getElementById('askf').addEventListener('submit', async e => {
         if (!p.startsWith('data:')) continue;
         let m; try { m = JSON.parse(p.slice(5)); } catch { continue; }
         if (m.sources) {
-          out.textContent = m.sources.length ? 'Read ' + m.sources.length + ' library pages. Thinking…' : 'Nothing in the library on that. Thinking…';
-          src.innerHTML = m.sources.map(s => '<a href="' + esc(s.url) + '">[' + s.n + '] ' + esc(s.title) + ' <span>' + esc(s.book) + '</span></a>').join('');
+          out.textContent = m.sources.length ? 'Read ' + m.sources.length + ' library pages. Writing an answer…' : 'No library pages matched, so this answer is from the AI alone. Writing…';
+          $('srch').hidden = !m.sources.length; cited = m.sources.length > 0;
+          src.innerHTML = m.sources.map(s => `<a href="${esc(s.url)}"><b>[${s.n}]</b>${esc(s.title)}<span>${esc(s.book)}</span></a>`).join('');
         }
-        if (m.t) { text += m.t; out.textContent = text; }
+        if (m.t) { text += m.t; out.innerHTML = fmt(text, cited); }
         if (m.error) out.textContent = m.error;
       }
     }
   } catch (err) {
-    out.textContent = 'Lodge isn’t running. Start it with start.sh (or “Open Lodge.command” on a Mac).';
+    out.textContent = 'Lodge isn’t running. Start it again with “Open Lodge” (or bash start.sh).';
   }
-});
+}
 </script>
 </body>
 </html>

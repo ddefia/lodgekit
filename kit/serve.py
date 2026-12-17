@@ -12,6 +12,7 @@ import html
 import http.client
 import json
 import os
+import math
 import re
 import sys
 import urllib.parse
@@ -120,7 +121,8 @@ def search_book(name, pattern):
 def look_up(question, limit=3):
     words = [w for w in re.findall(r"\w{4,}", question.lower())
              if w not in {"what", "when", "where", "which", "should", "would", "could", "there", "with",
-                          "have", "from", "that", "this", "your", "does", "quoi", "comment", "est-ce", "pour"}]
+                          "have", "from", "that", "this", "your", "does", "make", "need", "into", "about", "some", "they", "them",
+                          "their", "than", "then", "also", "just", "like", "know", "quoi", "comment", "est-ce", "pour"}]
     pattern = " ".join(words) or question
     names = books()[:16]
     if not names:
@@ -133,10 +135,17 @@ def look_up(question, limit=3):
             if h["title"].lower() not in seen:
                 seen.add(h["title"].lower()); picked.append(h)
     picked = picked[:limit]
+    # Full-text search matches any one word, so "safe drinking water" can surface a radio page about
+    # water in a cable. Keep a page only if its title names one key word and the page mentions most of them.
+    need = max(1, math.ceil(len(words) * 0.75))
     for h in picked:
         try:
             _, page = get_text(LIB, h["url"], timeout=6)
-            h["extract"] = best_window(strip_html(page), words)
+            text = strip_html(page)
+            low = (h["title"] + " " + text).lower()
+            covered = sum(1 for w in words if w[:5] in low)
+            titled = any(w[:5] in h["title"].lower() for w in words)  # sidebars add stray words; the title doesn't
+            h["extract"] = best_window(text, words) if covered >= need and titled else ""
         except OSError:
             h["extract"] = ""
     return [h for h in picked if h["extract"]]
