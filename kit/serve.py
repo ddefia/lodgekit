@@ -66,7 +66,8 @@ def books():
     if _books is None:
         try:
             _, feed = get_text(LIB, "/library/catalog/v2/entries?count=-1")
-            names = re.findall(r"<name>([^<]+)</name>", feed)
+            # The content path (e.g. wikipedia_en_top_mini_2026-11) is the name search accepts; <name> alone is rejected.
+            names = re.findall(r'<link type="text/html" href="/library/content/([^"/]+)"', feed)
         except OSError:
             return []
         rank = lambda n: next((i for i, k in enumerate(PRIORITY) if k in n), len(PRIORITY))
@@ -247,7 +248,8 @@ class Shelf(SimpleHTTPRequestHandler):
         self.sse({"sources": [{"n": i + 1, "title": s["title"], "book": s["book"], "url": s["url"]}
                               for i, s in enumerate(sources)]})
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
-        user = f"Library extracts:\n{context}\n\nQuestion: {question}" if context else question
+        user = (f"Library extracts:\n{context}\n\nQuestion: {question}" if context else
+                f"No library pages matched this question. Answer from general knowledge and do not use citation numbers.\n\nQuestion: {question}")
         payload = json.dumps({"model": "local", "stream": True, "temperature": 0.3, "max_tokens": 700,
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM},

@@ -13,6 +13,10 @@ On Windows 10 or 11, install WSL (Windows Subsystem for Linux) first: right-clic
 PowerShell, choose "Run as administrator", type  wsl --install  and restart.
 Open "Ubuntu" from the Start menu and follow the steps below in that window.
 Your Windows Downloads folder is at /mnt/c/Users/YOUR-NAME/Downloads there.
+Before step 2, run this once in Ubuntu:  sudo apt update && sudo apt install -y unzip
+
+On a Mac, if a window asks to install the "command line developer tools", click
+Install, let it finish (about 10 minutes), then run build.sh again.
 
 
 1. CHECK THE DOWNLOAD (optional, one minute)
@@ -49,7 +53,7 @@ Your Windows Downloads folder is at /mnt/c/Users/YOUR-NAME/Downloads there.
 3. TEST IT WITH WI-FI OFF
 
    Turn Wi-Fi off. Open the Lodge folder in your home folder and double-click
-   "Open Lodge" (on Linux, run: bash ~/Lodge/start.sh). Your browser opens the
+   "Open Lodge" (on Linux or Windows, run: bash ~/Lodge/start.sh). Your browser opens the
    Lodge home page. Ask the AI a question, search the library and open the map.
    Leave the small Terminal window open while you use it; close it to stop
    Lodge.

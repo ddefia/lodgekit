@@ -38,7 +38,9 @@ note() { printf '%s\n' "    ${c_d}$*${c_0}"; }
 ok()   { printf '%s\n' "    ${c_g}✓${c_0} $*"; }
 die()  { printf '%s\n' "${c_r}error:${c_0} $*" >&2; exit 1; }
 
-for t in curl unzip python3; do command -v "$t" >/dev/null || die "$t is required."; done
+for t in curl unzip; do command -v "$t" >/dev/null || die "$t is required. On Ubuntu or Windows (WSL), run: sudo apt update && sudo apt install -y $t"; done
+# On a Mac without the developer tools, python3 exists but only opens an installer, so run it to be sure.
+python3 -c 'pass' >/dev/null 2>&1 || die "python3 isn't ready. On a Mac, click Install in the window that asks for the command line developer tools, wait for it to finish, then run build.sh again. On Ubuntu or WSL: sudo apt install -y python3"
 if command -v shasum >/dev/null; then sha256() { shasum -a 256 "$1" | awk '{print $1}'; }
 else sha256() { sha256sum "$1" | awk '{print $1}'; }; fi
 if command -v md5 >/dev/null; then md5of() { md5 -q "$1"; } else md5of() { md5sum "$1" | awk '{print $1}'; }; fi
@@ -252,6 +254,22 @@ for i in "${!P_URL[@]}"; do
   say "Downloading $(basename "${P_OUT[$i]}")"
   get "${P_URL[$i]}" "${P_OUT[$i]}" "${P_SUM[$i]}"
 done
+
+# A rebuild fetches newer dated copies. Drop the copies they replace, and any other AI model,
+# so the library doesn't hold two Wikipedias and start.sh runs the model this tier chose.
+kept() { local o; for o in "${P_OUT[@]}"; do [[ "$o" == "$1" ]] && return 0; done; return 1; }
+for f in "$DEST"/library/*.zim; do
+  if [[ ! -e "$f" ]] || kept "$f"; then continue; fi
+  stem="${f%_[0-9][0-9][0-9][0-9]-[0-9][0-9].zim}"
+  for o in "${P_OUT[@]}"; do
+    if [[ "$o" != "$f" && "${o%_[0-9][0-9][0-9][0-9]-[0-9][0-9].zim}" == "$stem" ]]; then
+      rm -f "$f" "$f.done"; note "replaced $(basename "$f")"; break
+    fi
+  done
+done
+for f in "$DEST"/model/*.llamafile; do
+  if [[ -e "$f" ]] && ! kept "$f"; then rm -f "$f" "$f.done"; note "removed old model $(basename "$f")"; fi
+done
 chmod +x "$DEST"/model/*.llamafile
 
 say "Unpacking kiwix-serve"
@@ -309,11 +327,12 @@ echo "];" >> "$BOOK_INDEX"
 
 say "Laying out the shelf"
 cp -R "$HERE/shelf/." "$DEST/"
-cp "$HERE/start.sh" "$DEST/start.sh"; chmod +x "$DEST/start.sh"
+# cat, not cp: a fresh file does not inherit the browser download flag, so macOS lets you double-click it.
+cat "$HERE/start.sh" > "$DEST/start.sh"; chmod +x "$DEST/start.sh"
 cp "$HERE/serve.py" "$DEST/serve.py"
-cp "$HERE/verify.sh" "$DEST/verify.sh"; chmod +x "$DEST/verify.sh"
+cat "$HERE/verify.sh" > "$DEST/verify.sh"; chmod +x "$DEST/verify.sh"
 cp "$HERE/START-HERE.txt" "$DEST/START-HERE.txt"
-[[ "$OS" == "Darwin" ]] && { cp "$HERE/start.sh" "$DEST/Open Lodge.command"; chmod +x "$DEST/Open Lodge.command"; }
+[[ "$OS" == "Darwin" ]] && { cat "$HERE/start.sh" > "$DEST/Open Lodge.command"; chmod +x "$DEST/Open Lodge.command"; }
 printf '{"tier":"%s","lang":"%s","built":"%s","model":"%s","regions":"%s"}\n' \
   "$TIER" "$LANG_KIT" "$(date +%Y-%m-%d)" "$MODEL_FILE" "$REGION" > "$DEST/kit.json"
 rm -rf "$DEST/.cache"/*/ 2>/dev/null || true

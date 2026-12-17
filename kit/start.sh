@@ -44,10 +44,13 @@ else
 fi
 
 sleep 1.5
-case "$(uname -s)" in
-  Darwin) open "$SHELF" ;;
-  Linux)  (xdg-open "$SHELF" >/dev/null 2>&1 &) ;;
-esac
+OPENED=1
+if [[ "$(uname -s)" == Darwin ]]; then open "$SHELF"
+elif grep -qi microsoft /proc/version 2>/dev/null && command -v cmd.exe >/dev/null; then cmd.exe /c start "" "$SHELF" >/dev/null 2>&1   # Windows (WSL)
+elif command -v xdg-open >/dev/null; then (xdg-open "$SHELF" >/dev/null 2>&1 &)
+else OPENED=0; fi
 echo
-echo "  Lodge is open in your browser. Leave this window running; Ctrl-C to close."
+if [[ $OPENED == 1 ]]; then echo "  Lodge is open in your browser at $SHELF"
+else echo "  Open $SHELF in your web browser."; fi
+echo "  Leave this window running; press Ctrl-C or close it to stop Lodge."
 wait
