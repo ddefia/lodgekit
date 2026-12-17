@@ -652,7 +652,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
           <p class="how" data-t="f3n">When it says Done, press Return to open Lodge. Next time, even with no internet, double-click “Open Lodge” in the Lodge folder in your home folder. On Windows, type bash ~/Lodge/start.sh in Ubuntu.</p>
         </li>
       </ol>
-      <p class="alt-dl"><span data-t="altdl">Prefer to download the files yourself?</span> <a href="lodge-kit.zip" data-t="altdl-a">Download the kit (.zip, 48 KB)</a> <span data-t="altdl-b">and run bash build.sh inside it.</span></p>
+      <p class="alt-dl"><span data-t="altdl">Prefer to download the files yourself?</span> <a class="dl-zip" href="https://github.com/ddefia/lodgekit/releases/latest/download/lodge-kit.zip" data-t="altdl-a">Download the kit (.zip, 48 KB)</a> <span data-t="altdl-b">and run bash build.sh inside it.</span></p>
       <a class="vdl dark" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><span data-t="vdl2">Verified download. SHA-256:</span> <code id="zipshort"></code></span></a>
     </div>
   </div>
@@ -951,7 +951,7 @@ $("sd").addEventListener("click", e => { if (e.target === $("sd")) $("sd").close
 $("sd-os").addEventListener("click", () => { sdOS = sdOS === "mac" ? "win" : "mac"; sdRender(); sdCopy(); });
 $("sd-copy").addEventListener("click", async () => { const b = $("sd-copy");
   b.textContent = (await sdCopy()) ? T[L].sd.copied : "⌘C"; setTimeout(() => b.textContent = T[L].sd.copy, 1800); });
-document.querySelectorAll('a[href="lodge-kit.zip"]').forEach(a => a.addEventListener("click", () => sdOpen("zip")));
+document.querySelectorAll('a.dl-zip').forEach(a => a.addEventListener("click", () => sdOpen("zip")));
 
 render();
 }
