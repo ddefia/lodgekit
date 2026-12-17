@@ -47,7 +47,11 @@
   .coll .n{font:12px var(--mono);color:var(--ink-2);margin-top:4px}
   .coll .empty{padding:18px;color:var(--ink-2);font-size:14px}
 
-  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .sos{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 18px;border-radius:12px;background:#fdecea;border:1px solid #f4c7c2;text-decoration:none}
+  .sos b{color:var(--beet)}
+  .sos span{font-size:15px}
+  .sos em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
   .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
   .tool h3{font-size:18px}
   .tool .what{color:var(--ink-2);font-size:14px;margin:6px 0 12px}
@@ -60,7 +64,7 @@
   .facts b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
   .facts code{font:12.5px var(--mono);color:var(--ink)}
 
-  @media (max-width:860px){.tools{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+  @media (max-width:860px){.facts{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){
     .finder{padding:16px}.finder form{flex-direction:column}.finder .btn{padding:12px}
     .coll .row{grid-template-columns:36px minmax(0,1fr)}.coll img{width:34px;height:34px}.coll .row .btn{grid-column:2;justify-self:start}
@@ -74,9 +78,7 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
     <span><b>Lodge Kit</b><br><small id="kitline">offline kit</small></span>
   </a>
-  <nav class="crumbs" aria-label="Sections">
-    <a href="index.html" aria-current="page">Home</a><a href="/library/">Library</a><a href="map.html">Map</a><a href="books.html">Books</a><a href="plan.html">Outage plan</a>
-  </nav>
+  <nav class="crumbs" aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="emergency.html">Emergency</a><a href="/library/">Library</a><a href="map.html">Map</a><a href="books.html">Books</a><a href="games.html">Games</a><a href="plan.html">Plan</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -91,6 +93,8 @@
       <span class="pill"><span class="dot" id="s-map"></span><span id="t-map">Map</span></span>
     </div>
   </section>
+
+  <a class="sos" href="emergency.html"><span><b>Power out or roads closed?</b> Safety steps from Public Safety Canada: carbon monoxide, food, heat, when to leave.</span><em>Emergency steps →</em></a>
 
   <section class="finder" aria-label="Search">
     <div class="modes" role="tablist">
@@ -153,6 +157,16 @@
         <div class="meta" id="bookline">Books: loading…</div>
         <a class="btn" href="books.html">Open the books</a>
       </div>
+      <div class="tool">
+        <h3>Games</h3>
+        <p class="what">Sudoku and solitaire, for the long evenings.</p>
+        <ol>
+          <li>Pick a game at the top of the page.</li>
+          <li>Your place is saved, so you can stop any time.</li>
+        </ol>
+        <div class="meta">Uses almost no battery</div>
+        <a class="btn" href="games.html">Play</a>
+      </div>
     </div>
   </section>
 
@@ -190,7 +204,7 @@ if (window.LODGE_BOOKS) $('bookline').textContent = LODGE_BOOKS.length + (LODGE_
 fetch('kit.json').then(r => r.json()).then(k => $('kitline').textContent = k.tier.charAt(0).toUpperCase() + k.tier.slice(1) + ' kit · built ' + k.built).catch(() => {});
 
 /* library collections, read from the library's own catalogue */
-fetch('/library/catalog/v2/entries?count=-1').then(r => r.text()).then(xml => {
+fetch('/library/catalog/v2/entries?count=-1').then(r => { if (!r.ok) throw r.status; return r.text(); }).then(xml => {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
   const items = [...doc.getElementsByTagName('entry')].map(e => {
     const get = t => (e.getElementsByTagName(t)[0] || {}).textContent || '';

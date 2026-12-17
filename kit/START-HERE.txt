@@ -55,6 +55,7 @@ Install, let it finish (about 10 minutes), then run build.sh again.
    Turn Wi-Fi off. Open the Lodge folder in your home folder and double-click
    "Open Lodge" (on Linux or Windows, run: bash ~/Lodge/start.sh). Your browser opens the
    Lodge home page. Ask the AI a question, search the library and open the map.
+   The Emergency page has power-outage safety steps; print it now.
    Leave the small Terminal window open while you use it; close it to stop
    Lodge.
 
@@ -102,7 +103,8 @@ ligne.
 
 3. Tester sans Wi-Fi : coupez le Wi-Fi, ouvrez le dossier Lodge dans votre
    dossier personnel et double-cliquez sur « Open Lodge ». La page d'accueil
-   s'ouvre dans votre navigateur.
+   s'ouvre dans votre navigateur. La page Emergency donne les consignes en cas
+   de panne de courant ; imprimez-la dès maintenant.
 
 4. Pendant une panne : double-cliquez sur « Open Lodge ». L'IA peut se
    tromper ; pour tout sujet médical ou de sécurité, lisez les pages qu'elle

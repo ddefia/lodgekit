@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games · Lodge Kit</title>
+<link rel="stylesheet" href="shelf.css">
+<style>
+  .head{padding:32px 0 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .head h1{font-size:36px}
+  .head p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
+  .tabs{display:inline-flex;background:var(--paper-2);border-radius:10px;padding:3px}
+  .tabs button{border:0;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 16px;border-radius:8px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #00000014}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .bar select{width:auto;padding:8px 10px}
+  .bar .status{margin-left:auto;font-size:14px;color:var(--ink-2)}
+  .btn.sm{padding:8px 12px}
+  [hidden]{display:none!important}
+
+  /* sudoku */
+  .sud{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,468px);aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card);user-select:none}
+  .sud div{display:flex;align-items:center;justify-content:center;font:500 clamp(17px,5vw,24px)/1 var(--sans);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;color:#2457c5}
+  .sud div.given{color:var(--ink);font-weight:700;cursor:default}
+  .sud div:nth-child(9n+3),.sud div:nth-child(9n+6){border-right:2px solid var(--ink)}
+  .sud div:nth-child(n+19):nth-child(-n+27),.sud div:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--ink)}
+  .sud div.peer{background:#f3f2ee}.sud div.same{background:#e8eefb}.sud div.sel{background:#d5e1fa}
+  .sud div.bad{color:var(--beet);background:#fdecea}
+  .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,468px);margin-top:12px}
+  .pad button{font:600 18px var(--sans);padding:10px 0;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+  .pad button:hover{border-color:var(--ink)}
+
+  /* solitaire */
+  .sol{--gap:min(1.6vw,12px);--w:min(calc((100vw - 48px - 6 * var(--gap)) / 7),92px);--h:calc(var(--w)*1.4);user-select:none}
+  .row{display:grid;grid-template-columns:repeat(7,var(--w));gap:var(--gap);margin-bottom:calc(var(--gap)*1.6)}
+  .slot{width:var(--w);height:var(--h);border-radius:8px;border:1.5px dashed #c9c6bf;position:relative}
+  .col{position:relative;min-height:var(--h)}
+  .card{position:absolute;left:0;width:var(--w);height:var(--h);border-radius:8px;background:#fff;border:1px solid #cfccc5;box-shadow:0 1px 2px #0000001a;
+    font:700 calc(var(--w)*.2)/1 var(--sans);padding:calc(var(--w)*.07);cursor:pointer;color:var(--ink)}
+  .card.red{color:var(--beet)}
+  .card .big{position:absolute;right:calc(var(--w)*.08);bottom:calc(var(--w)*.06);font-size:calc(var(--w)*.42)}
+  .card.back{background:repeating-linear-gradient(45deg,#b8261b 0 6px,#d52b1e 6px 12px);border-color:#9d2117}
+  .card.back *{display:none}
+  .card.sel{outline:3px solid #2457c5;outline-offset:-1px}
+  .slot .card{top:0}
+  .stock{cursor:pointer}
+  .stock .again{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.35);color:#b5b1a8}
+  .win{padding:14px 16px;border-radius:12px;background:#eaf5e8;color:#24601f;font-weight:600;margin-bottom:12px}
+  .rules{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Lodge Kit</b><br><small>Games</small></span>
+  </a>
+  <nav class="crumbs" aria-label="Sections"><a href="index.html">Home</a><a href="emergency.html">Emergency</a><a href="/library/">Library</a><a href="map.html">Map</a><a href="books.html">Books</a><a href="games.html" aria-current="page">Games</a><a href="plan.html">Plan</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <div><h1>Games</h1><p>Two quiet games for a long evening. They use almost no battery and save your place.</p></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-g="sudoku">Sudoku</button>
+      <button type="button" role="tab" aria-selected="false" data-g="solitaire">Solitaire</button>
+    </div>
+  </div>
+
+  <section id="g-sudoku">
+    <div class="bar">
+      <select id="lvl" aria-label="Difficulty"><option value="40">Easy</option><option value="32" selected>Medium</option><option value="26">Hard</option></select>
+      <button class="btn sm" type="button" id="snew">New puzzle</button>
+      <button class="btn ghost sm" type="button" id="scheck">Check</button>
+      <span class="status" id="sstat"></span>
+    </div>
+    <div class="sud" id="sud" tabindex="0" aria-label="Sudoku grid"></div>
+    <div class="pad" id="pad"></div>
+    <p class="rules">Fill every row, column and 3 × 3 box with the numbers 1 to 9. Tap a square, then a number (or type it). Check marks mistakes in red.</p>
+  </section>
+
+  <section id="g-solitaire" hidden>
+    <div class="bar">
+      <button class="btn sm" type="button" id="knew">New deal</button>
+      <button class="btn ghost sm" type="button" id="kundo">Undo</button>
+      <span class="status" id="kstat"></span>
+    </div>
+    <div id="kwin" class="win" hidden>Solved. Deal again?</div>
+    <div class="sol" id="sol"></div>
+    <p class="rules">Build four piles from Ace to King, one per suit, at the top right. In the seven columns, stack cards down in alternating colours; only a King can fill an empty column. Tap a card, then tap where it should go. Double-tap sends a card up to its pile. Tap the deck to turn a card.</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const save = (k, v) => { try { localStorage.setItem('lodge.' + k, JSON.stringify(v)); } catch (e) {} };
+const load = k => { try { return JSON.parse(localStorage.getItem('lodge.' + k)); } catch (e) { return null; } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* tabs */
+const show = g => {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === g)));
+  $('g-sudoku').hidden = g !== 'sudoku'; $('g-solitaire').hidden = g !== 'solitaire'; save('game', g);
+};
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.g));
+
+/* ---------- Sudoku ---------- */
+const box = i => Math.floor(Math.floor(i / 9) / 3) * 3 + Math.floor((i % 9) / 3);
+const ok = (g, i, n) => { for (let j = 0; j < 81; j++) if (g[j] === n && j !== i && (Math.floor(j / 9) === Math.floor(i / 9) || j % 9 === i % 9 || box(j) === box(i))) return false; return true; };
+function solve(g, limit) {             // counts solutions up to limit; fills g with the first one
+  const i = g.indexOf(0); if (i < 0) return 1;
+  let n = 0;
+  for (const v of shuffle([1,2,3,4,5,6,7,8,9])) {
+    if (!ok(g, i, v)) continue;
+    g[i] = v; n += solve(g, limit - n);
+    if (n >= limit) return n;
+    g[i] = 0;
+  }
+  return n;
+}
+function makePuzzle(givens) {
+  const sol = Array(81).fill(0); solve(sol, 1);
+  const p = sol.slice();
+  for (const i of shuffle([...Array(81).keys()])) {
+    if (p.filter(Boolean).length <= givens) break;
+    const keep = p[i]; p[i] = 0;
+    if (solve(p.slice(), 2) !== 1) p[i] = keep;
+  }
+  return { puzzle: p, solution: sol, cur: p.slice() };
+}
+let S = load('sudoku') || null, sel = -1, checked = false;
+const sudoku = $('sud');
+for (let i = 0; i < 81; i++) sudoku.appendChild(document.createElement('div'));
+$('pad').innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('') + '<button type="button" data-n="0" aria-label="Erase">⌫</button>';
+function drawS() {
+  const cells = sudoku.children, v = sel >= 0 ? S.cur[sel] : 0;
+  for (let i = 0; i < 81; i++) {
+    const c = cells[i], n = S.cur[i];
+    c.textContent = n || '';
+    c.className = (S.puzzle[i] ? 'given' : '') +
+      (i === sel ? ' sel' : sel >= 0 && (Math.floor(i/9) === Math.floor(sel/9) || i % 9 === sel % 9 || box(i) === box(sel)) ? ' peer' : '') +
+      (v && n === v && i !== sel ? ' same' : '') +
+      (checked && n && !S.puzzle[i] && n !== S.solution[i] ? ' bad' : '');
+  }
+  const left = S.cur.filter(n => !n).length;
+  $('sstat').textContent = left ? left + ' to go' : S.cur.every((n, i) => n === S.solution[i]) ? 'Solved. Well done.' : 'Full, but something is off: press Check.';
+  save('sudoku', S);
+}
+function newS() { $('sstat').textContent = 'Making a puzzle…'; setTimeout(() => { S = makePuzzle(+$('lvl').value); sel = -1; checked = false; drawS(); }, 20); }
+function put(n) { if (sel < 0 || S.puzzle[sel]) return; S.cur[sel] = n; checked = false; drawS(); }
+sudoku.onclick = e => { const i = [...sudoku.children].indexOf(e.target); if (i >= 0) { sel = i; drawS(); sudoku.focus(); } };
+$('pad').onclick = e => { if (e.target.dataset.n) put(+e.target.dataset.n); };
+sudoku.onkeydown = e => {
+  if (/^[1-9]$/.test(e.key)) put(+e.key);
+  else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') put(0);
+  else if (sel >= 0 && e.key.startsWith('Arrow')) {
+    const d = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    sel = (sel + d + 81) % 81; drawS(); e.preventDefault();
+  }
+};
+$('snew').onclick = newS;
+$('scheck').onclick = () => { checked = true; drawS(); const bad = S.cur.filter((n, i) => n && n !== S.solution[i]).length; if (bad) $('sstat').textContent = bad + (bad === 1 ? ' mistake' : ' mistakes') + ' shown in red'; };
+if (S && S.cur) drawS(); else newS();
+
+/* ---------- Solitaire (Klondike, turn one) ---------- */
+const SUITS = ['♠','♥','♦','♣'], RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const red = c => c.s === 1 || c.s === 2;
+let K = load('solitaire'), hist = [], pick = null;
+function deal() {
+  const deck = shuffle(SUITS.flatMap((_, s) => RANKS.map((_, r) => ({ s, r, up: false }))));
+  const cols = [...Array(7)].map((_, i) => { const c = deck.splice(0, i + 1); c[i].up = true; return c; });
+  K = { stock: deck, waste: [], found: [[], [], [], []], cols }; hist = []; pick = null; drawK();
+}
+const pileOf = id => { const [t, n] = id.split(':'); return t === 'w' ? K.waste : t === 'f' ? K.found[+n] : K.cols[+n]; };
+const snap = () => { hist.push(JSON.stringify(K)); if (hist.length > 200) hist.shift(); };
+function canPlace(cards, dest) {
+  const c = cards[0], [t, n] = dest.split(':'), p = pileOf(dest), top = p[p.length - 1];
+  if (t === 'f') return cards.length === 1 && (top ? top.s === c.s && top.r === c.r - 1 : c.r === 0);
+  if (t === 'c') return top ? top.up && red(top) !== red(c) && top.r === c.r + 1 : c.r === 12;
+  return false;
+}
+function move(from, idx, dest) {
+  const src = pileOf(from), cards = src.slice(idx);
+  if (from === dest || !canPlace(cards, dest)) return false;
+  snap(); pileOf(dest).push(...src.splice(idx));
+  if (src.length && from[0] === 'c') src[src.length - 1].up = true;
+  return true;
+}
+function toFoundation(from, idx) {
+  const src = pileOf(from); if (idx !== src.length - 1) return false;
+  for (let f = 0; f < 4; f++) if (move(from, idx, 'f:' + f)) return true;
+  return false;
+}
+function cardHTML(c, extra, style) {
+  if (!c.up) return `<div class="card back" ${extra} style="${style}"></div>`;
+  const label = RANKS[c.r] + SUITS[c.s];
+  return `<div class="card${red(c) ? ' red' : ''}" ${extra} style="${style}" aria-label="${label}">${RANKS[c.r]}${SUITS[c.s]}<span class="big">${SUITS[c.s]}</span></div>`;
+}
+function drawK() {
+  const sel = (p, i) => pick && pick.from === p && i >= pick.idx ? ' sel' : '';
+  const top = (p, id) => p.length ? cardHTML(p[p.length - 1], `data-p="${id}" data-i="${p.length - 1}"`, '').replace('class="card', 'class="card' + sel(id, p.length - 1)) : '';
+  let h = '<div class="row">';
+  h += `<div class="slot stock" data-stock="1">${K.stock.length ? '<div class="card back" data-stock="1"></div>' : '<span class="again" data-stock="1">↻</span>'}</div>`;
+  h += `<div class="slot" data-p="w:0">${top(K.waste, 'w:0')}</div><div></div>`;
+  K.found.forEach((f, i) => h += `<div class="slot" data-p="f:${i}">${top(f, 'f:' + i)}</div>`);
+  h += '</div><div class="row">';
+  K.cols.forEach((col, ci) => {
+    let y = 0;
+    const cards = col.map((c, i) => { const s = `top:${y}px`; y += c.up ? 0.26 : 0.12; return cardHTML(c, `data-p="c:${ci}" data-i="${i}"`, s.replace(/top:([\d.]+)px/, (m, v) => `top:calc(var(--h)*${v})`)).replace('class="card', 'class="card' + sel('c:' + ci, i)); });
+    h += `<div class="col" data-p="c:${ci}" style="height:calc(var(--h)*${1 + y})">${col.length ? '' : '<div class="slot" data-p="c:' + ci + '"></div>'}${cards.join('')}</div>`;
+  });
+  h += '</div>';
+  $('sol').innerHTML = h;
+  const done = K.found.every(f => f.length === 13);
+  $('kwin').hidden = !done;
+  $('kstat').textContent = done ? '' : K.found.reduce((a, f) => a + f.length, 0) + ' of 52 cards home';
+  save('solitaire', K);
+}
+$('sol').addEventListener('click', e => {
+  const t = e.target.closest('[data-stock],[data-p]'); if (!t) return;
+  if (t.dataset.stock) {
+    snap(); pick = null;
+    if (K.stock.length) { const c = K.stock.pop(); c.up = true; K.waste.push(c); }
+    else { K.stock = K.waste.reverse().map(c => ({ ...c, up: false })); K.waste = []; }
+    return drawK();
+  }
+  const p = t.dataset.p, i = t.dataset.i === undefined ? -1 : +t.dataset.i, pile = pileOf(p);
+  if (pick && pick.from === p && pick.idx === i) { pick = null; return drawK(); }   // tap again to put it back
+  if (pick) {
+    const moved = move(pick.from, pick.idx, p); pick = null;
+    if (moved || i < 0 || !pile[i] || !pile[i].up) return drawK();
+  }
+  if (i >= 0 && pile[i] && !pile[i].up) {                       // turn a face-down card
+    if (i === pile.length - 1) { snap(); pile[i].up = true; } return drawK();
+  }
+  if (i >= 0 && pile[i]) pick = { from: p, idx: i };
+  drawK();
+});
+$('sol').addEventListener('dblclick', e => {
+  const t = e.target.closest('[data-p]'); if (!t || t.dataset.i === undefined) return;
+  pick = null; toFoundation(t.dataset.p, +t.dataset.i); drawK();
+});
+$('knew').onclick = deal;
+$('kundo').onclick = () => { if (hist.length) { K = JSON.parse(hist.pop()); pick = null; drawK(); } };
+if (K && K.cols) drawK(); else deal();
+
+show(load('game') === 'solitaire' ? 'solitaire' : 'sudoku');
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency · Lodge Kit</title>
+<link rel="stylesheet" href="shelf.css">
+<style>
+  .head{padding:32px 0 8px}
+  .head h1{font-size:36px}
+  .head p{margin:8px 0 0;color:var(--ink-2);max-width:62ch}
+  .call{margin:20px 0 8px;padding:16px 18px;border-radius:12px;background:#fdecea;border:1px solid #f4c7c2;font-size:17px}
+  .call b{color:var(--beet)}
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+  .jump a{font:500 14px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+  .jump a:hover{border-color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:16px}
+  .card h2{font-size:20px;margin-bottom:10px}
+  .card ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55}
+  .card li+li{margin-top:5px}
+  .card.alert{border-color:#f4c7c2}
+  .card.alert h2{color:var(--beet)}
+  .more{margin-top:28px}
+  .more h2{font-size:20px;margin-bottom:10px}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .src{margin-top:24px;font-size:13px;color:var(--ink-2);max-width:80ch}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  @media print{.jump,.links{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Lodge Kit</b><br><small>Emergency</small></span>
+  </a>
+  <nav class="crumbs" aria-label="Sections"><a href="index.html">Home</a><a href="emergency.html" aria-current="page">Emergency</a><a href="/library/">Library</a><a href="map.html">Map</a><a href="books.html">Books</a><a href="games.html">Games</a><a href="plan.html">Plan</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>When the power goes out</h1>
+    <p>Short steps from Public Safety Canada, kept here so you can read them with no internet. Print this page now and keep it with your kit.</p>
+  </div>
+  <div class="call">If someone is hurt or in danger, <b>call 911</b> from any phone that works.</div>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#out">Power is out</a><a href="#co">Carbon monoxide</a><a href="#news">Getting news</a><a href="#leave">If you have to leave</a><a href="#back">Power comes back</a><a href="#kit">72-hour kit</a>
+  </nav>
+
+  <div class="cards">
+    <section class="card" id="out">
+      <h2>Power is out</h2>
+      <ul>
+        <li>Check whether it's only your home: look at the breaker panel or fuse box. Don't touch it with wet hands or on a damp floor.</li>
+        <li>Report the outage to your power company.</li>
+        <li>Unplug tools, appliances and electronics. Turn the thermostat down, so the surge when power returns does no damage.</li>
+        <li>Leave one light switched on inside and one outside, so you know when power is back.</li>
+        <li>Keep the fridge and freezer closed. A full freezer keeps food frozen for 24 to 48 hours if the door stays shut.</li>
+        <li>Use flashlights, not candles.</li>
+        <li>Save your phone's battery: turn on power saving and use it only when you need to.</li>
+        <li>Stay off the roads if you can. Traffic lights may be out.</li>
+        <li>A natural gas stove can cook food, but don't use it to heat the house. A natural gas fireplace can keep you warm.</li>
+      </ul>
+    </section>
+
+    <section class="card alert" id="co">
+      <h2>Carbon monoxide</h2>
+      <ul>
+        <li>You can't see or smell it, and it can kill.</li>
+        <li>Never use a barbecue, camping stove or portable burner indoors. That includes the garage, basement, shed and crawlspace, even with windows and doors open.</li>
+        <li>Run a fuel generator at least 6 m (20 ft) from any building, with the exhaust pointed away from windows and doors. Never plug it into a wall outlet.</li>
+        <li>Don't idle a car in a garage to charge phones or warm up, even with the door open.</li>
+        <li><b>If a carbon monoxide alarm sounds:</b> get everyone outside to fresh air now. Don't look for the source. Call 911 from outside, and don't go back in until a professional says it's safe.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="news">
+      <h2>Getting news without internet</h2>
+      <ul>
+        <li>Tune a battery or wind-up radio to a local station. It still works when the internet is down.</li>
+        <li>A landline or satellite phone may still work when cellphones don't.</li>
+        <li>Follow your power company and local government for updates when you can get online.</li>
+        <li>Go over your <a href="plan.html">outage plan</a>: where your household meets, and who checks on whom.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="leave">
+      <h2>If you have to leave</h2>
+      <ul>
+        <li>Take your emergency kit and follow what local authorities tell you.</li>
+        <li>Know your routes ahead of time. Phone maps may not load, but the <a href="map.html">Lodge map</a> works offline.</li>
+        <li>If there's time, turn off the main breaker before you go.</li>
+        <li>Leave if your home becomes unsafe from cold, heat, flooding or anything else.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="back">
+      <h2>When the power comes back</h2>
+      <ul>
+        <li>Turn the heating thermostats up first, then plug in the fridge and freezer.</li>
+        <li>Wait 10 to 15 minutes before plugging in anything else, so the system can settle.</li>
+        <li>Make sure the hot water tank is full before its power goes back on.</li>
+        <li>Check that food in the fridge and freezer is still safe before eating it.</li>
+        <li>Stay away from downed power lines and report them.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="kit">
+      <h2>72-hour kit</h2>
+      <ul>
+        <li>4 litres of water per person per day, for drinking, cooking and washing, plus purification tablets.</li>
+        <li>Food that keeps, and a manual can opener.</li>
+        <li>Wind-up or battery flashlight and radio, spare batteries, a charged power bank.</li>
+        <li>First aid kit and your prescription medicines.</li>
+        <li>Cash in small bills, extra keys, printed maps, copies of important papers.</li>
+      </ul>
+      <p style="margin:12px 0 0;font-size:14px"><a id="cl" href="guides/emergency-kit-checklist-en.pdf">Full official checklist (PDF, 2 pages)</a></p>
+    </section>
+  </div>
+
+  <section class="more">
+    <h2>Look up more in your library</h2>
+    <div class="links">
+      <a class="btn ghost" href="/library/search?pattern=first+aid">First aid</a>
+      <a class="btn ghost" href="/library/search?pattern=hypothermia">Hypothermia</a>
+      <a class="btn ghost" href="/library/search?pattern=frostbite">Frostbite</a>
+      <a class="btn ghost" href="/library/search?pattern=water+purification">Making water safe</a>
+      <a class="btn ghost" href="/library/search?pattern=carbon+monoxide+poisoning">Carbon monoxide poisoning</a>
+      <a class="btn ghost" href="/library/search?pattern=food+safety">Food safety</a>
+    </div>
+  </section>
+
+  <p class="src">Adapted from Public Safety Canada: “Power outages: how to prepare” (canada.ca, updated 2026-03-12) and “Emergency kit checklist” (published 2026-12-07). Follow instructions from local authorities first; they know your situation.</p>
+</main>
+
+<footer class="bot"><div class="wrap">Lodge Kit · lodgekit.ca · Guidance © Government of Canada, reproduced for personal, non-commercial use.</div></footer>
+<script>
+// Point the checklist link at whichever language this kit packed; hide it if neither is here.
+(async () => {
+  const a = document.getElementById('cl');
+  for (const l of [document.documentElement.lang === 'fr' ? 'fr' : 'en', 'en', 'fr']) {
+    const u = 'guides/emergency-kit-checklist-' + l + '.pdf';
+    try { if ((await fetch(u, { method: 'HEAD' })).ok) { a.href = u; return; } } catch (e) {}
+  }
+  a.parentNode.remove();
+})();
+</script>
+</body>
+</html>
