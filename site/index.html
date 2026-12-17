@@ -229,7 +229,31 @@ nav .links a:hover{color:var(--ink)}
 .steps b{display:block;font-weight:600}
 .steps span span{color:var(--ink2);font-size:15px}
 .term{background:#121316;color:#e9e8e4;border-radius:14px;padding:24px;box-shadow:var(--shadow);border:1px solid #2a2c31}
-.term .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.get-p{color:var(--ink2);font-size:16px;margin:18px 0 0;max-width:44ch}
+.get .hw{border-top-color:var(--line,rgba(127,127,127,.25))}
+.get .hw-h,.get .hw-g b,.get .hw-g code{color:var(--ink)}
+.get .hw-g div,.get .hw-n{color:var(--ink2)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.flow li+li{padding-top:22px;border-top:1px solid #2a2c31}
+.flow h3{display:flex;align-items:center;gap:10px;font:600 16px/1.3 Inter,sans-serif;color:#fff;margin:0 0 14px;letter-spacing:0}
+.flow .n{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #4a4c52;display:inline-grid;place-items:center;font-size:12px;color:#c9c7c1}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiers button{text-align:left;font:inherit;color:#e9e8e4;background:#1b1c20;border:1px solid #33353b;border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.tiers button:hover{border-color:#55585f}
+.tiers button[aria-checked="true"]{border-color:#e0382b;box-shadow:inset 0 0 0 1px #e0382b}
+.tiers .t{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tiers b{font-size:15px;color:#fff}
+.tiers .gb{font:500 12px "Geist Mono",monospace;color:#fff;white-space:nowrap}
+.tiers .fit{font-size:12px;color:#a4a7ad}
+.tiers .d{font-size:13px;line-height:1.4;color:#c9c7c1;margin-top:4px}
+.tip{font-size:13px;color:#a4a7ad;margin:10px 0 0}
+.tip a{color:#f3f2ef;text-underline-offset:2px}
+.how{font-size:14px;color:#c9c7c1;margin:0;line-height:1.55}
+.how+pre{margin-top:12px!important}
+.foot+.how{margin-top:12px}
+.how b{color:#fff;font-weight:600}
+.how kbd{font:500 12px "Geist Mono",monospace;border:1px solid #3a3c42;border-radius:4px;padding:1px 5px;color:#fff}
 .term label{display:grid;gap:6px;font-size:13px;color:#a4a7ad}
 .term select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #33353b;background:#1b1c20;color:#f3f2ef}
 .term pre{margin:18px 0 0;background:#0a0b0c;border:1px solid #26282d;border-radius:12px;padding:16px 18px;font:14px/1.7 "Geist Mono",monospace;color:#f3f2ef;white-space:pre-wrap}
@@ -247,7 +271,7 @@ nav .links a:hover{color:var(--ink)}
 .hw-n{margin:14px 0 0;font-size:13px;color:#a4a7ad}
 
 @media(max-width:520px){.hw-g{grid-template-columns:1fr}}
-.dl{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:#a4a7ad;flex-wrap:wrap}
+.dl{display:flex;align-items:center;gap:12px;margin-top:0;font-size:14px;color:#a4a7ad;flex-wrap:wrap}
 
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
@@ -265,7 +289,7 @@ footer h3{font-size:clamp(28px,3.4vw,40px);max-width:16ch}
 footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.85}
 
 @media(max-width:980px){.hgrid,.why,.get{grid-template-columns:1fr}.bento,.plans{grid-template-columns:1fr 1fr}.c-ask,.c-priv{grid-column:span 2}.c-map{grid-row:auto}.prov,.faq{grid-template-columns:1fr}nav .links{display:none}nav .w{gap:14px;justify-content:space-between}}
-@media(max-width:640px){section{padding:80px 0}.bento,.plans{grid-template-columns:1fr}.c-ask,.c-priv{grid-column:auto}.mbody{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.term .row{grid-template-columns:1fr}.facts{margin-bottom:64px}nav .getbtn{display:none}.prov div{grid-template-columns:36px minmax(0,1fr)}.prov .cities{grid-column:2;justify-content:flex-start}}
+@media(max-width:640px){section{padding:80px 0}.bento,.plans{grid-template-columns:1fr}.c-ask,.c-priv{grid-column:auto}.mbody{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.term .row,.tiers{grid-template-columns:1fr}.facts{margin-bottom:64px}nav .getbtn{display:none}.prov div{grid-template-columns:36px minmax(0,1fr)}.prov .cities{grid-column:2;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 /* hero scene and beaver motion */
 .top1{position:relative}
@@ -564,32 +588,43 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
     <div>
       <span class="kick" data-t="get-k">Get started</span>
       <h2 data-t="get-h">Set it up in three steps.</h2>
-      <div class="steps">
-        <div><span><b data-t="s1">Download the kit</b><span data-t="s1p">A 20 KB folder with the builder, the launcher and the offline pages. No installer.</span></span></div>
-        <div><span><b data-t="s2">Run one command</b><span data-t="s2p">It fetches the newest copies, shows the total first, and resumes if your connection drops.</span></span></div>
-        <div><span><b data-t="s3">Test it with Wi-Fi off</b><span data-t="s3p">Double-click “Open Lodge”. Your browser opens the home page, with no network needed.</span></span></div>
-      </div>
-    </div>
-    <div class="term">
-      <div class="row">
-        <label for="tier"><span data-t="l-tier">Size</span><select id="tier"></select></label>
-        <label for="klang"><span data-t="l-lang">Language</span>
-          <select id="klang"><option value="en">English</option><option value="fr">Français</option><option value="both">English + Français</option></select></label>
-        <label for="region"><span data-t="l-city">Map</span><select id="region"></select></label>
-        <label for="dest"><span data-t="l-dest">Save to</span>
-          <select id="dest"><option value="" data-t="d-home">Home folder</option><option value="usb" data-t="d-usb">USB drive</option></select></label>
-      </div>
-      <pre id="cmd"></pre>
-      <div class="foot">
-        <span class="est"><span data-t="est">Estimated download</span> <b id="est"></b></span>
-        <button class="btn sm ghost" id="copy" type="button" data-t="copy">Copy command</button>
-      </div>
-      <div class="dl"><a class="btn red sm" href="lodge-kit.zip" data-t="dl">Download kit (.zip)</a><span data-t="req">macOS or Linux. Windows through WSL.</span></div>
+      <p class="get-p" data-t="get-p">You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.</p>
       <details class="hw" id="hwbox" open>
         <summary class="hw-h" data-t="hw-h">Will my computer run it?</summary>
         <div class="hw-g" id="hw"></div>
         <p class="hw-n" data-t="hw-n">The AI answers more slowly on older laptops. Maps, the library and books open instantly on any of them.</p>
       </details>
+    </div>
+    <div class="term">
+      <ol class="flow">
+        <li>
+          <h3><span class="n">1</span><span data-t="f1">Choose a size</span></h3>
+          <div class="tiers" id="tiers" role="radiogroup" aria-label="Size"></div>
+          <select id="tier" hidden></select>
+          <p class="tip"><span data-t="f1n">Not sure? Shelf suits most laptops.</span> <a href="#sizes" data-t="f1l">What’s in each size</a></p>
+          <div class="row">
+            <label for="klang"><span data-t="l-lang">Language</span>
+              <select id="klang"><option value="en">English</option><option value="fr">Français</option><option value="both">English + Français</option></select></label>
+            <label for="region"><span data-t="l-city">Map</span><select id="region"></select></label>
+            <label for="dest"><span data-t="l-dest">Save to</span>
+              <select id="dest"><option value="" data-t="d-home">Home folder</option><option value="usb" data-t="d-usb">USB drive</option></select></label>
+          </div>
+        </li>
+        <li>
+          <h3><span class="n">2</span><span data-t="f2">Download the kit</span></h3>
+          <div class="dl"><a class="btn red sm" href="lodge-kit.zip" data-t="dl">Download kit (.zip)</a><span data-t="f2p">48 KB. Double-click the file to unzip it in your Downloads folder.</span></div>
+        </li>
+        <li>
+          <h3><span class="n">3</span><span data-t="f3">Paste this into Terminal</span></h3>
+          <p class="how" data-t-html="f3p">On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, use the Ubuntu window (see Windows under “Will my computer run it?”).</p>
+          <pre id="cmd"></pre>
+          <div class="foot">
+            <span class="est"><span data-t="est">Estimated download</span> <b id="est"></b></span>
+            <button class="btn sm ghost" id="copy" type="button" data-t="copy">Copy command</button>
+          </div>
+          <p class="how" data-t="f3n">It shows the total and asks before it downloads. Leave the window open until it says Done, then open the new Lodge folder and double-click “Open Lodge”.</p>
+        </li>
+      </ol>
       <a class="vdl dark" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><span data-t="vdl2">Verified download. SHA-256:</span> <code id="zipshort"></code></span></a>
     </div>
   </div>
@@ -624,7 +659,7 @@ h1:"When the network goes down, your answers don’t.",sub:"Lodge keeps Wikipedi
 cta1:"Get the free kit",cta2:"See what’s inside",f1:"Works fully offline",f2:"English and français",f3:"All 13 provinces and territories",
 "m-off":"No internet","m-q":"How do I keep my pipes from freezing?","m-a0":"If the power is out in winter:","m-a1":"Open cabinet doors under sinks on outside walls.","m-a2":"Let a cold tap drip, so water keeps moving.","m-a3":"If the heat is off for a day or more, shut the main valve and drain the lines.","m-src":"Checked against Library · Appropedia","m-h":"Nearest hospital",
 nav5:"Is it safe?",t1:"Library",t1s:"Search everything",t2:"Map",t3:"Books",t3s:"33 classics",t4:"Plan",t4s:"9 of 12 done",trust:"Built on open knowledge from",
-"hw-h":"Will my computer run it?","hw-n":"The AI answers more slowly on older laptops. Maps, the library and books open instantly on any of them.","hw":[["Pocket", "Any MacBook Air or Pro from 2018 on, or a basic Windows or Linux laptop. 4 GB of memory is enough; 8 GB is comfortable."], ["Shelf", "A 2018 or 2019 MacBook, or an ordinary laptop from the last six years, with 8 GB of memory."], ["Cellar", "Same computers as Shelf, plus a big drive. Check the estimate above before you start."], ["Windows", "Install WSL first: open PowerShell as administrator, run wsl --install, restart, then follow START-HERE.txt in the Ubuntu window."]],"nw-k":"Why now","nw-h":"Ottawa just asked Canadians to prepare for digital disruptions.","nw-p":"The Canadian Centre for Cyber Security published a household checklist on December 15, 2026. Lodge covers the parts that need a computer.","nw-b":"It has happened here before","ck-l":"The checklist says","ck-r":"Lodge","ck":[["Download and test offline maps", "A map of Canada and street detail for your city, stored on your computer."], ["Confirm essential devices and applications work without Wi-Fi or mobile data", "Everything in Lodge runs with Wi-Fi off. Turn it off and try it."], ["Maintain printed copies of emergency contacts, medical information, local maps", "Fill in the outage plan page and print it."], ["Maintain an emergency kit and supplies … for at least 72 hours", "Wikipedia, first-aid and water guides, and a private AI that answers questions offline."]],"cksrc":[["Canadian Centre for Cyber Security, Digital disruption checklist", "https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist"], ["CTV News / The Canadian Press", "https://www.ctvnews.ca/sci-tech/article/ottawa-wants-canadians-to-prepare-for-digital-disruptions-heres-a-checklist/"]],
+"hw-h":"Will my computer run it?","hw-n":"The AI answers more slowly on older laptops. Maps, the library and books open instantly on any of them.","hw":[["Pocket", "Any MacBook Air or Pro from 2018 on, or a basic Windows or Linux laptop. 4 GB of memory is enough; 8 GB is comfortable."], ["Shelf", "A 2018 or 2019 MacBook, or an ordinary laptop from the last six years, with 8 GB of memory."], ["Cellar", "Same computers as Shelf, plus a big drive. Check its download size before you start."], ["Windows", "Install WSL first: open PowerShell as administrator, run wsl --install, restart, then follow START-HERE.txt in the Ubuntu window."]],"nw-k":"Why now","nw-h":"Ottawa just asked Canadians to prepare for digital disruptions.","nw-p":"The Canadian Centre for Cyber Security published a household checklist on December 15, 2026. Lodge covers the parts that need a computer.","nw-b":"It has happened here before","ck-l":"The checklist says","ck-r":"Lodge","ck":[["Download and test offline maps", "A map of Canada and street detail for your city, stored on your computer."], ["Confirm essential devices and applications work without Wi-Fi or mobile data", "Everything in Lodge runs with Wi-Fi off. Turn it off and try it."], ["Maintain printed copies of emergency contacts, medical information, local maps", "Fill in the outage plan page and print it."], ["Maintain an emergency kit and supplies … for at least 72 hours", "Wikipedia, first-aid and water guides, and a private AI that answers questions offline."]],"cksrc":[["Canadian Centre for Cyber Security, Digital disruption checklist", "https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist"], ["CTV News / The Canadian Press", "https://www.ctvnews.ca/sci-tech/article/ottawa-wants-canadians-to-prepare-for-digital-disruptions-heres-a-checklist/"]],
 events:[["May 2022","180,000","Hydro Ottawa customers lost power in the derecho. Some waited more than a week.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
 ["July 2022","12 million+","Rogers customers lost phone and internet for about a day. Interac debit went down and some 911 calls failed.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
 ["April 2023","1.1 million","Hydro-Québec customers were without power at the same time after the ice storm.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
@@ -646,7 +681,7 @@ b5h:"Books",b5p:"33 public-domain classics, readable in the browser or on any e-
 b6h:"Nothing leaves your computer",b6p:"Lodge has no servers, no sign-up and no analytics. It runs on 127.0.0.1, which is your own machine, and keeps working with Wi-Fi switched off.",p1:"accounts to create",p2:"bytes sent out while you use it",p3:"forever",
 "prov-more":"Show all 13 provinces and territories","cov-k":"Coverage","cov-h":"Maps from St. John’s to Whitehorse.","cov-p":"Every kit carries a map of the whole country, down to highways and towns. Add street-level detail for your city, or for all 18 cities below (386 MB). Anywhere else, give the builder a bounding box.",
 "size-k":"Sizes","size-h":"Pick the kit that fits your drive.","size-p":"Every size includes all six parts. Bigger kits add pictures, the full encyclopedia, a sharper model and a more detailed map. Sizes include the Canada map and one city. The builder shows the exact total before it downloads anything.",
-"get-k":"Get started","get-h":"Set it up in three steps.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
+"get-k":"Get started","get-h":"Set it up in three steps.","get-p":"You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.",f1:"Choose a size",f1n:"Not sure? Shelf suits most laptops.",f1l:"What’s in each size",tdesc:{pocket:"Essential Wikipedia, medical and survival guides, a small AI.",shelf:"Adds Wikipedia with pictures, repair guides and a smarter AI.",cellar:"All of English Wikipedia and the most detailed map."},f2:"Download the kit",f2p:"48 KB. Double-click the file to unzip it in your Downloads folder.",f3:"Paste this into Terminal",f3p:"On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, use the Ubuntu window (see Windows under “Will my computer run it?”).",f3n:"It shows the total and asks before it downloads. Leave the window open until it says Done, then open the new Lodge folder and double-click “Open Lodge”.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
 "l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"Mac, Linux, or Windows 10/11 through WSL.",
 "faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Lodge Kit · Made in Canada · Fait au Canada",
 disc:"Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.",
@@ -671,7 +706,7 @@ h1:"Quand le réseau tombe, vos réponses restent.",sub:"Lodge garde Wikipédia,
 cta1:"Obtenir la trousse gratuite",cta2:"Voir le contenu",f1:"Fonctionne entièrement hors ligne",f2:"Français et English",f3:"Les 13 provinces et territoires",
 "m-off":"Hors ligne","m-q":"Comment empêcher mes tuyaux de geler?","m-a0":"Si le courant est coupé en hiver :","m-a1":"Ouvrez les portes d’armoire sous les éviers sur les murs extérieurs.","m-a2":"Laissez couler un filet d’eau froide pour qu’elle circule.","m-a3":"Si le chauffage est coupé un jour ou plus, fermez l’entrée d’eau et vidangez la tuyauterie.","m-src":"Vérifié dans la Bibliothèque · Appropedia","m-h":"Hôpital le plus proche",
 nav5:"Est-ce sûr?",t1:"Bibliothèque",t1s:"Tout chercher",t2:"Carte",t3:"Livres",t3s:"33 classiques",t4:"Plan",t4s:"9 sur 12 faits",trust:"Construit à partir du savoir libre de",
-"hw-h":"Mon ordinateur peut-il le faire tourner?","hw-n":"L’IA répond plus lentement sur les vieux portables. Les cartes, la bibliothèque et les livres s’ouvrent tout de suite sur tous.","hw":[["Pocket", "N’importe quel MacBook Air ou Pro de 2018 et plus, ou un portable Windows ou Linux ordinaire. 4 Go de mémoire suffisent ; 8 Go, c’est confortable."], ["Shelf", "Un MacBook de 2018 ou 2019, ou un portable ordinaire des six dernières années, avec 8 Go de mémoire."], ["Cellar", "Les mêmes ordinateurs que Shelf, avec un grand disque. Vérifiez l’estimation ci-dessus avant de commencer."], ["Windows", "Installez d’abord WSL : ouvrez PowerShell en administrateur, tapez wsl --install, redémarrez, puis suivez START-HERE.txt dans la fenêtre Ubuntu."]],"nw-k":"Pourquoi maintenant","nw-h":"Ottawa vient de demander aux Canadiens de se préparer aux perturbations numériques.","nw-p":"Le Centre canadien pour la cybersécurité a publié une liste de vérification pour les foyers le 15 décembre 2026. Lodge s’occupe de ce qui demande un ordinateur.","nw-b":"C’est déjà arrivé ici","ck-l":"La liste dit","ck-r":"Lodge","ck":[["Téléchargez des cartes pour y accéder hors ligne et testez-les", "Une carte du Canada et le détail des rues de votre ville, sur votre ordinateur."], ["Confirmez les appareils et les applications qui fonctionnent sans Wi-Fi ni données mobiles", "Tout Lodge fonctionne sans Wi-Fi. Coupez-le et essayez."], ["Conservez des copies imprimées des personnes-ressources en cas d’urgence, des renseignements médicaux, des cartes locales", "Remplissez la page du plan en cas de panne et imprimez-la."], ["Prévoyez une trousse d’urgence et des réserves … pendant au moins 72 heures", "Wikipédia, des guides de premiers soins et sur l’eau, et une IA privée qui répond hors ligne."]],"cksrc":[["Centre canadien pour la cybersécurité, Liste de vérification en cas de perturbation numérique", "https://www.cyber.gc.ca/fr/orientation/liste-verification-cas-perturbation-numerique"], ["La Presse", "https://www.lapresse.ca/actualites/politique/2026-12-15/hausse-des-cyberattaques/ottawa-conseille-aux-canadiens-de-conserver-de-l-argent-comptant.php"]],
+"hw-h":"Mon ordinateur peut-il le faire tourner?","hw-n":"L’IA répond plus lentement sur les vieux portables. Les cartes, la bibliothèque et les livres s’ouvrent tout de suite sur tous.","hw":[["Poche", "N’importe quel MacBook Air ou Pro de 2018 et plus, ou un portable Windows ou Linux ordinaire. 4 Go de mémoire suffisent ; 8 Go, c’est confortable."], ["Étagère", "Un MacBook de 2018 ou 2019, ou un portable ordinaire des six dernières années, avec 8 Go de mémoire."], ["Cave", "Les mêmes ordinateurs qu’Étagère, avec un grand disque. Vérifiez sa taille avant de commencer."], ["Windows", "Installez d’abord WSL : ouvrez PowerShell en administrateur, tapez wsl --install, redémarrez, puis suivez START-HERE.txt dans la fenêtre Ubuntu."]],"nw-k":"Pourquoi maintenant","nw-h":"Ottawa vient de demander aux Canadiens de se préparer aux perturbations numériques.","nw-p":"Le Centre canadien pour la cybersécurité a publié une liste de vérification pour les foyers le 15 décembre 2026. Lodge s’occupe de ce qui demande un ordinateur.","nw-b":"C’est déjà arrivé ici","ck-l":"La liste dit","ck-r":"Lodge","ck":[["Téléchargez des cartes pour y accéder hors ligne et testez-les", "Une carte du Canada et le détail des rues de votre ville, sur votre ordinateur."], ["Confirmez les appareils et les applications qui fonctionnent sans Wi-Fi ni données mobiles", "Tout Lodge fonctionne sans Wi-Fi. Coupez-le et essayez."], ["Conservez des copies imprimées des personnes-ressources en cas d’urgence, des renseignements médicaux, des cartes locales", "Remplissez la page du plan en cas de panne et imprimez-la."], ["Prévoyez une trousse d’urgence et des réserves … pendant au moins 72 heures", "Wikipédia, des guides de premiers soins et sur l’eau, et une IA privée qui répond hors ligne."]],"cksrc":[["Centre canadien pour la cybersécurité, Liste de vérification en cas de perturbation numérique", "https://www.cyber.gc.ca/fr/orientation/liste-verification-cas-perturbation-numerique"], ["La Presse", "https://www.lapresse.ca/actualites/politique/2026-12-15/hausse-des-cyberattaques/ottawa-conseille-aux-canadiens-de-conserver-de-l-argent-comptant.php"]],
 events:[["Mai 2022","180 000","clients d’Hydro Ottawa privés de courant après le derecho. Certains ont attendu plus d’une semaine.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
 ["Juillet 2022","12 millions+","clients de Rogers sans téléphone ni Internet pendant environ une journée. Interac Débit en panne et certains appels au 911 n’ont pas abouti.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
 ["Avril 2023","1,1 million","clients d’Hydro-Québec sans courant en même temps après le verglas.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
@@ -693,7 +728,7 @@ b5h:"Livres",b5p:"33 classiques du domaine public, à lire dans le navigateur ou
 b6h:"Rien ne quitte votre ordinateur",b6p:"Lodge n’a ni serveur, ni inscription, ni statistiques. Il tourne sur 127.0.0.1, c’est-à-dire votre propre machine, et fonctionne Wi-Fi coupé.",p1:"compte à créer",p2:"octet envoyé pendant l’utilisation",p3:"pour toujours",
 "prov-more":"Voir les 13 provinces et territoires","cov-k":"Couverture","cov-h":"Des cartes de St. John’s à Whitehorse.","cov-p":"Chaque trousse contient la carte du pays entier, jusqu’aux routes et aux villages. Ajoutez le détail des rues de votre ville, ou des 18 villes ci-dessous (386 Mo). Ailleurs, donnez des coordonnées à l’outil.",
 "size-k":"Formats","size-h":"Choisissez la trousse qui convient à votre disque.","size-p":"Chaque format comprend les six volets. Les plus gros ajoutent les images, l’encyclopédie complète, un modèle plus fin et une carte plus détaillée. Les tailles incluent la carte du Canada et une ville. L’outil affiche le total exact avant de télécharger quoi que ce soit.",
-"get-k":"Pour commencer","get-h":"Installation en trois étapes.",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
+"get-k":"Pour commencer","get-h":"Installation en trois étapes.","get-p":"Il faut Internet une seule fois, pour tout récupérer. Ensuite, Lodge fonctionne Wi-Fi coupé.",f1:"Choisissez une taille",f1n:"Vous hésitez? Étagère convient à la plupart des portables.",f1l:"Le contenu de chaque taille",tdesc:{pocket:"Wikipédia essentiel, guides médicaux et de survie, une petite IA.",shelf:"Ajoute Wikipédia avec images, des guides de réparation et une IA plus capable.",cellar:"Tout Wikipédia (texte) et la carte la plus détaillée."},f2:"Téléchargez la trousse",f2p:"48 Ko. Double-cliquez sur le fichier pour le décompresser dans Téléchargements.",f3:"Collez ceci dans le Terminal",f3p:"Sur Mac, appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b> et appuyez sur Retour. Sur Windows, utilisez la fenêtre Ubuntu (voir Windows sous « Mon ordinateur peut-il le faire tourner? »).",f3n:"Elle affiche le total et demande avant de télécharger. Laissez la fenêtre ouverte jusqu’à « Done », puis ouvrez le nouveau dossier Lodge et double-cliquez sur « Open Lodge ».",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
 "l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"Mac, Linux, ou Windows 10/11 avec WSL.",
 "faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Lodge Kit · Fait au Canada · Made in Canada",
 disc:"Projet indépendant. Aucune affiliation avec le gouvernement du Canada, Wikipédia, OpenStreetMap ou Mozilla. Données cartographiques © contributeurs d’OpenStreetMap.",
@@ -751,6 +786,9 @@ function update(){
   $("cmd").innerHTML = `<span class="p">$</span> cd ~/Downloads/lodge-kit\n<span class="p">$</span> bash build.sh --tier ${esc(tier)} --lang ${esc(lang)} --region ${esc(city === "none" || city === "canada" ? city : "canada," + city)}` +
     (usb ? ` \\\n    --dest /Volumes/USB/Lodge` : "");
   $("est").textContent = "≈ " + fmt(total(lang, tier, city));
+  const t = T[L];
+  $("tiers").innerHTML = t.plans.map(([k, n, fit]) =>
+    `<button type="button" role="radio" aria-checked="${k === tier}" data-tier="${k}"><span class="t"><b>${esc(n)}</b><span class="gb">≈ ${esc(fmt(total(lang, k, city)))}</span></span><span class="fit">${esc(fit)}</span><span class="d">${esc(t.tdesc[k])}</span></button>`).join("");
 }
 
 function render(){
@@ -798,6 +836,11 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 }));
 ["tier","region","dest"].forEach(id => $(id).addEventListener("change", update));
 $("klang").addEventListener("change", render);
+$("tiers").addEventListener("click", e => {
+  const b = e.target.closest("[data-tier]"); if (!b) return;
+  $("tier").value = b.dataset.tier; update();
+  if (e.detail === 0) $("tiers").querySelector(`[data-tier="${b.dataset.tier}"]`).focus();
+});
 $("provmore").addEventListener("click", () => { $("prov").classList.add("all"); $("provmore").hidden = true; });
 $("prov").addEventListener("click", e => {
   const c = e.target.closest("[data-city]"); if (!c) return;
