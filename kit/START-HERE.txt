@@ -1,0 +1,99 @@
+LODGE: START HERE
+lodgekit.ca
+
+Lodge puts Wikipedia, first-aid and repair guides, maps of Canada, books and a
+private AI on your own computer, so they still work when the internet or the
+power is out. Do steps 1 to 3 now, while you are online. Step 4 is for the day
+the network goes down.
+
+Works on macOS and Linux. On Windows, use WSL (Windows Subsystem for Linux).
+
+
+1. CHECK THE DOWNLOAD (optional, one minute)
+
+   Open Terminal (on a Mac: Applications > Utilities > Terminal) and run:
+
+       shasum -a 256 ~/Downloads/lodge-kit.zip
+
+   The long number it prints must match the one on lodgekit.ca and in
+   SHA256SUMS on github.com/ddefia/lodgekit/releases. If it doesn't, delete the
+   zip and download it again.
+
+
+2. BUILD YOUR KIT (needs internet, takes a while)
+
+   In Terminal, type "cd " (with a space), drag the unzipped lodge-kit folder
+   onto the window, and press Return. Then run:
+
+       bash build.sh
+
+   The builder shows how much it will download and asks before it starts. The
+   default kit (Pocket) has the essentials, the whole-country map and street
+   detail for Ottawa. To choose something else:
+
+       bash build.sh --tier sample              try it first, about 1.3 GB
+       bash build.sh --tier shelf               bigger library, smarter AI
+       bash build.sh --region canada,toronto    your city instead of Ottawa
+       bash build.sh --lang both                English and French
+
+   If your connection drops, run the same command again. It picks up where it
+   stopped. Your kit lands in a folder called Lodge in your home folder.
+
+
+3. TEST IT WITH WI-FI OFF
+
+   Turn Wi-Fi off. Open the Lodge folder in your home folder and double-click
+   "Open Lodge" (on Linux, run: bash ~/Lodge/start.sh). Your browser opens the
+   Lodge home page. Ask the AI a question, search the library and open the map.
+   Leave the small Terminal window open while you use it; close it to stop
+   Lodge.
+
+   The first answer from the AI can take up to 30 seconds while it loads.
+
+
+4. WHEN THE POWER OR THE INTERNET GOES OUT
+
+   - Double-click "Open Lodge". Nothing else is needed.
+   - On a laptop, dim the screen and close other apps to save battery.
+   - Fill in the Outage plan page now and print it. Paper works with no battery.
+   - The AI is small and can be wrong. For anything medical or about safety,
+     open the library pages it cites and read them yourself.
+
+
+KEEP IT SAFE AND UP TO DATE
+
+   - Check that nothing has changed since you built it:  bash ~/Lodge/verify.sh
+   - Copy the whole Lodge folder to a USB stick so it works on another computer.
+   - Re-run build.sh every few months for newer maps and articles.
+   - Nothing is sent anywhere. Lodge runs only on this computer, with no
+     account and no tracking.
+
+Questions or problems: github.com/ddefia/lodgekit/issues
+
+
+------------------------------------------------------------------------------
+
+LODGE : COMMENCER ICI
+
+Lodge met Wikipédia, des guides de premiers soins et de réparation, des cartes
+du Canada, des livres et une IA privée sur votre ordinateur. Tout fonctionne
+sans Internet et pendant une panne. Faites les étapes 1 à 3 maintenant, en
+ligne.
+
+1. Vérifier le téléchargement (facultatif) :
+       shasum -a 256 ~/Downloads/lodge-kit.zip
+   Le nombre doit correspondre à celui affiché sur lodgekit.ca.
+
+2. Construire la trousse (Internet requis) : dans le Terminal, tapez « cd »,
+   glissez le dossier lodge-kit dans la fenêtre, appuyez sur Retour, puis :
+       bash build.sh --lang fr
+   Le total s'affiche avant le téléchargement. Si la connexion coupe, relancez
+   la même commande : elle reprend où elle s'est arrêtée.
+
+3. Tester sans Wi-Fi : coupez le Wi-Fi, ouvrez le dossier Lodge dans votre
+   dossier personnel et double-cliquez sur « Open Lodge ». La page d'accueil
+   s'ouvre dans votre navigateur.
+
+4. Pendant une panne : double-cliquez sur « Open Lodge ». L'IA peut se
+   tromper ; pour tout sujet médical ou de sécurité, lisez les pages qu'elle
+   cite.

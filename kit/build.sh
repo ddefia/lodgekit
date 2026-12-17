@@ -312,6 +312,7 @@ cp -R "$HERE/shelf/." "$DEST/"
 cp "$HERE/start.sh" "$DEST/start.sh"; chmod +x "$DEST/start.sh"
 cp "$HERE/serve.py" "$DEST/serve.py"
 cp "$HERE/verify.sh" "$DEST/verify.sh"; chmod +x "$DEST/verify.sh"
+cp "$HERE/START-HERE.txt" "$DEST/START-HERE.txt"
 [[ "$OS" == "Darwin" ]] && { cp "$HERE/start.sh" "$DEST/Open Lodge.command"; chmod +x "$DEST/Open Lodge.command"; }
 printf '{"tier":"%s","lang":"%s","built":"%s","model":"%s","regions":"%s"}\n' \
   "$TIER" "$LANG_KIT" "$(date +%Y-%m-%d)" "$MODEL_FILE" "$REGION" > "$DEST/kit.json"
