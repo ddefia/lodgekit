@@ -1,12 +1,18 @@
-LODGE: START HERE
+LODGE KIT: START HERE
 lodgekit.ca
 
-Lodge puts Wikipedia, first-aid and repair guides, maps of Canada, books and a
-private AI on your own computer, so they still work when the internet or the
+Lodge puts Wikipedia, first-aid, water and survival guides, maps of Canada,
+books and a private AI on your own computer, so they still work when the internet or the
 power is out. Do steps 1 to 3 now, while you are online. Step 4 is for the day
 the network goes down.
 
-Works on macOS and Linux. On Windows, use WSL (Windows Subsystem for Linux).
+Works on a MacBook Air or Pro from 2018 on, or an ordinary Windows or Linux
+laptop. 8 GB of memory is comfortable; 4 GB is enough for the default kit.
+
+On Windows 10 or 11, install WSL (Windows Subsystem for Linux) first: right-click
+PowerShell, choose "Run as administrator", type  wsl --install  and restart.
+Open "Ubuntu" from the Start menu and follow the steps below in that window.
+Your Windows Downloads folder is at /mnt/c/Users/YOUR-NAME/Downloads there.
 
 
 1. CHECK THE DOWNLOAD (optional, one minute)
@@ -73,10 +79,10 @@ Questions or problems: github.com/ddefia/lodgekit/issues
 
 ------------------------------------------------------------------------------
 
-LODGE : COMMENCER ICI
+LODGE KIT : COMMENCER ICI
 
-Lodge met Wikipédia, des guides de premiers soins et de réparation, des cartes
-du Canada, des livres et une IA privée sur votre ordinateur. Tout fonctionne
+Lodge met Wikipédia, des guides de premiers soins, d'eau et de survie, des
+cartes du Canada, des livres et une IA privée sur votre ordinateur. Tout fonctionne
 sans Internet et pendant une panne. Faites les étapes 1 à 3 maintenant, en
 ligne.
 

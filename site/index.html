@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lodge · Canada’s offline outage kit</title>
+<title>Lodge Kit · Canada’s offline outage kit</title>
 <link rel="canonical" href="https://lodgekit.ca/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lodgekit.ca/">
-<meta property="og:title" content="Lodge · Download it tonight. When the power goes out, it’s all you need.">
+<meta property="og:title" content="Lodge Kit · Download it tonight. When the power goes out, it’s all you need.">
 <meta property="og:description" content="Wikipedia, first-aid guides, maps of Canada and a private AI on your own computer. Free, open source, English and French.">
 <meta name="claude:search" content="Bilingual English and French landing page for Lodge, a free offline kit that keeps Wikipedia, first-aid and repair guides, a street map of a Canadian city, public-domain books and a private AI model on your own computer for internet or power outages. Visitors pick a kit size, language and city and copy the build command. Clean modern Canadian red-and-white product site with an app window mockup, feature grid and province-by-province coverage list. Similar to an offline emergency library or digital preparedness kit.">
 <meta name="description" content="Lodge keeps Wikipedia, first-aid guides, a map of your city and a private AI on your computer. Free, open source, English and French, works with no internet.">
@@ -137,6 +137,18 @@ nav .links a:hover{color:var(--ink)}
 .mascot{display:block;width:210px;height:auto;margin:0 auto 18px}
 .news{padding:72px 0;border-bottom:1px solid var(--line)}
 .news h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;margin:12px 0 0}
+.nw-p{margin:14px 0 0;color:var(--ink2);font-size:17px;line-height:1.55;max-width:62ch}
+.ck{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ck-h,.ck-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:16px 22px}
+.ck-h{font:600 13px/1.2 Inter,sans-serif;color:var(--ink2);background:var(--alt);border-bottom:1px solid var(--line)}
+.ck-h span:last-child{color:var(--red)}
+.ck-row+.ck-row{border-top:1px solid var(--line)}
+.ck-row q{font-size:16px;line-height:1.5;color:var(--ink);quotes:"“" "”"}
+.ck-row p{margin:0;font-size:16px;line-height:1.5;color:var(--ink2)}
+.ck-src{margin:12px 0 0;font-size:13px;color:var(--ink2)}
+.ck-src a{color:var(--ink2);text-underline-offset:3px}
+.before{margin:56px 0 0;font:700 20px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
+@media(max-width:700px){.ck-h{display:none}.ck-h,.ck-row{grid-template-columns:1fr;gap:6px}}
 .events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
 .events a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border-top:3px solid var(--red);padding-top:16px}
 .events time{font:500 13px "Geist Mono",monospace;color:var(--red)}
@@ -226,6 +238,15 @@ nav .links a:hover{color:var(--ink)}
 .term .est{font-size:14px;color:#a4a7ad}
 .term .est b{color:#fff;font-size:18px}
 .term .btn.ghost{border-color:#3a3c42;color:#f3f2ef;background:none}
+.hw{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.hw-h{display:block;color:#fff;font:600 15px/1.3 Inter,sans-serif}
+.hw-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin-top:14px}
+.hw-g div{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#c9c7c1}
+.hw-g b{color:#fff;font-weight:600}
+.hw-g code{font:500 13px "Geist Mono",monospace;color:#fff;white-space:nowrap}
+.hw-n{margin:14px 0 0;font-size:13px;color:#a4a7ad}
+
+@media(max-width:520px){.hw-g{grid-template-columns:1fr}}
 .dl{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:#a4a7ad;flex-wrap:wrap}
 
 /* faq */
@@ -289,7 +310,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
 
 <nav>
   <div class="w">
-    <a class="logo" href="#top" aria-label="Lodge home"><svg class="lmark" aria-hidden="true"><use href="#mark"/></svg><span class="wm">Lodge</span></a>
+    <a class="logo" href="#top" aria-label="Lodge Kit home"><svg class="lmark" aria-hidden="true"><use href="#mark"/></svg><span class="wm">Lodge Kit</span></a>
     <div class="links">
       <a href="#features" data-t="nav1">What's inside</a>
       <a href="#coverage" data-t="nav2">Coverage</a>
@@ -377,7 +398,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
   </g>
 </svg>
     </div>
-    <a class="alert" id="alert" href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html" target="_blank" rel="noopener"><span data-t="al">The Government of Canada asks you to be ready to take care of yourself and your family for at least 72 hours.</span> <u data-t="al-src">canada.ca</u></a>
+    <a class="alert" id="alert" href="https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist" target="_blank" rel="noopener"><span data-t="al">The Government of Canada asks you to be ready to take care of yourself and your family for at least 72 hours.</span> <u data-t="al-src">canada.ca</u></a>
     <h1 data-t="one-h">Download it tonight. When the power goes out, it’s all you need.</h1>
     <p class="sub" data-t="one-p">One folder on your laptop or a USB stick. When the internet or the power goes, double-click it. Nothing to install, nothing to sign into, nothing to look up online.</p>
     <div class="ctas">
@@ -406,7 +427,11 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
 <section class="news" id="news">
   <div class="w">
     <span class="kick" data-t="nw-k">It has happened here</span>
-    <h2 data-t="nw-h">Four recent days Canadians couldn’t look things up.</h2>
+    <h2 data-t="nw-h">Ottawa just asked Canadians to prepare for digital disruptions.</h2>
+    <p class="nw-p" data-t="nw-p">The Canadian Centre for Cyber Security published a household checklist on December 15, 2026. Lodge covers the parts that need a computer.</p>
+    <div class="ck" id="ck"></div>
+    <p class="ck-src" id="cksrc"></p>
+    <h3 class="before" data-t="nw-b">It has happened here before</h3>
     <div class="events" id="events"></div>
   </div>
 </section>
@@ -497,7 +522,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
       <div class="cell"><h3 data-t="tr2">Straight from the source</h3><p data-t="tr2p">Every library file, the AI model and the map tools are matched against the checksum Kiwix, Hugging Face and GitHub publish beside them. A file that doesn’t match is deleted, not used.</p></div>
       <div class="cell"><h3 data-t="tr3">Re-check any time</h3><p data-t="tr3p">The builder fingerprints all files when it finishes. Run verify.sh, even offline, to confirm nothing on your drive has changed since.</p></div>
     </div>
-    <div class="sum"><span data-t="tr-sum">SHA-256 of lodge-kit.zip</span><code id="zipsum">03fc66d43470ecef5969780987481c0018b10a1dd3fb9a51cdc012d6888ea184</code><span data-t="tr-how">Check with: shasum -a 256 lodge-kit.zip</span></div>
+    <div class="sum"><span data-t="tr-sum">SHA-256 of lodge-kit.zip</span><code id="zipsum">f2ca684a6c384e064d06198c5f9d15accdf22e188460cb348a122bb6a3847074</code><span data-t="tr-how">Check with: shasum -a 256 lodge-kit.zip</span></div>
   </div>
 </section>
 
@@ -527,6 +552,11 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
         <button class="btn sm ghost" id="copy" type="button" data-t="copy">Copy command</button>
       </div>
       <div class="dl"><a class="btn red sm" href="lodge-kit.zip" data-t="dl">Download kit (.zip)</a><span data-t="req">macOS or Linux. Windows through WSL.</span></div>
+      <div class="hw">
+        <b class="hw-h" data-t="hw-h">Will my computer run it?</b>
+        <div class="hw-g" id="hw"></div>
+        <p class="hw-n" data-t="hw-n">The AI answers more slowly on older laptops. Maps, the library and books open instantly on any of them.</p>
+      </div>
       <a class="vdl dark" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><span data-t="vdl2">Verified download. SHA-256:</span> <code id="zipshort"></code></span></a>
     </div>
   </div>
@@ -547,7 +577,7 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
       <a class="btn white" href="#get" data-t="cta1">Get the free kit</a>
     </div>
     <div class="fine">
-      <span style="display:flex;gap:10px;align-items:center"><svg style="width:22px;height:22px;flex:none" aria-hidden="true"><use href="#markw"/></svg><span data-t="made">Lodge · Made in Canada · Fait au Canada</span></span>
+      <span style="display:flex;gap:10px;align-items:center"><svg style="width:22px;height:22px;flex:none" aria-hidden="true"><use href="#markw"/></svg><span data-t="made">Lodge Kit · Made in Canada · Fait au Canada</span></span>
       <span data-t="disc">Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.</span>
     </div>
   </div>
@@ -556,12 +586,12 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
 <script>
 {
 const T = {
-en:{vdl:"Verified download: SHA-256 published, every file checked against its source.",vdl2:"Verified download. SHA-256:",al:"The Government of Canada asks you to be ready to take care of yourself and your family for at least 72 hours.","al-src":"canada.ca",pv0:"None",pv0b:"None",pv1:"Runs at",pv2:"Accounts",pv3:"Analytics",pv4:"Works with Wi-Fi off",pv5:"Yes",meta:"Free and open source · Works offline · English and French · Made in Canada",nav1:"What’s inside",nav2:"Coverage",nav3:"Sizes",nav4:"FAQ",navcta:"Get the kit",badge:"Made in Canada · Free and open source",
+en:{vdl:"Verified download: SHA-256 published, every file checked against its source.",vdl2:"Verified download. SHA-256:",al:"On December 15, Ottawa asked Canadians to prepare for digital disruptions: supplies for at least 72 hours, and maps that work offline.","al-src":"cyber.gc.ca",pv0:"None",pv0b:"None",pv1:"Runs at",pv2:"Accounts",pv3:"Analytics",pv4:"Works with Wi-Fi off",pv5:"Yes",meta:"Free and open source · Runs on most laptops from 2018 on · English and French · Made in Canada",nav1:"What’s inside",nav2:"Coverage",nav3:"Sizes",nav4:"FAQ",navcta:"Get the kit",badge:"Made in Canada · Free and open source",
 h1:"When the network goes down, your answers don’t.",sub:"Lodge keeps Wikipedia, first-aid guides, maps of Canada and your city, and a private AI assistant on your own computer. No signal, no cloud, no account.",
 cta1:"Get the free kit",cta2:"See what’s inside",f1:"Works fully offline",f2:"English and français",f3:"All 13 provinces and territories",
 "m-off":"No internet","m-q":"How do I keep my pipes from freezing?","m-a0":"If the power is out in winter:","m-a1":"Open cabinet doors under sinks on outside walls.","m-a2":"Let a cold tap drip, so water keeps moving.","m-a3":"If the heat is off for a day or more, shut the main valve and drain the lines.","m-src":"Checked against Library · Appropedia","m-h":"Nearest hospital",
 nav5:"Is it safe?",t1:"Library",t1s:"Search everything",t2:"Map",t3:"Books",t3s:"28 classics",t4:"Plan",t4s:"9 of 12 done",trust:"Built on open knowledge from",
-"nw-k":"It has happened here","nw-h":"Four recent days Canadians couldn’t look things up.",
+"hw-h":"Will my computer run it?","hw-n":"The AI answers more slowly on older laptops. Maps, the library and books open instantly on any of them.","hw":[["Pocket", "Any MacBook Air or Pro from 2018 on, or a basic Windows or Linux laptop. 4 GB of memory is enough; 8 GB is comfortable."], ["Shelf", "A 2018 or 2019 MacBook, or an ordinary laptop from the last six years, with 8 GB of memory."], ["Cellar", "Same computers as Shelf, plus a big drive. Check the estimate above before you start."], ["Windows", "Install WSL first: open PowerShell as administrator, run wsl --install, restart, then follow START-HERE.txt in the Ubuntu window."]],"nw-k":"Why now","nw-h":"Ottawa just asked Canadians to prepare for digital disruptions.","nw-p":"The Canadian Centre for Cyber Security published a household checklist on December 15, 2026. Lodge covers the parts that need a computer.","nw-b":"It has happened here before","ck-l":"The checklist says","ck-r":"Lodge","ck":[["Download and test offline maps", "A map of Canada and street detail for your city, stored on your computer."], ["Confirm essential devices and applications work without Wi-Fi or mobile data", "Everything in Lodge runs with Wi-Fi off. Turn it off and try it."], ["Maintain printed copies of emergency contacts, medical information, local maps", "Fill in the outage plan page and print it."], ["Maintain an emergency kit and supplies … for at least 72 hours", "Wikipedia, first-aid and water guides, and a private AI that answers questions offline."]],"cksrc":[["Canadian Centre for Cyber Security, Digital disruption checklist", "https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist"], ["CTV News / The Canadian Press", "https://www.ctvnews.ca/sci-tech/article/ottawa-wants-canadians-to-prepare-for-digital-disruptions-heres-a-checklist/"]],
 events:[["May 2022","180,000","Hydro Ottawa customers lost power in the derecho. Some waited more than a week.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
 ["July 2022","12 million+","Rogers customers lost phone and internet for about a day. Interac debit went down and some 911 calls failed.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
 ["April 2023","1.1 million","Hydro-Québec customers were without power at the same time after the ice storm.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
@@ -584,8 +614,8 @@ b6h:"Nothing leaves your computer",b6p:"Lodge has no servers, no sign-up and no 
 "cov-k":"Coverage","cov-h":"Maps from St. John’s to Whitehorse.","cov-p":"Every kit carries a map of the whole country, down to highways and towns. Add street-level detail for your city, or for all 18 cities below (386 MB). Anywhere else, give the builder a bounding box.",
 "size-k":"Sizes","size-h":"Pick the kit that fits your drive.","size-p":"Every size includes all six parts. Bigger kits add pictures, the full encyclopedia, a sharper model and a more detailed map. Sizes include the Canada map and one city. The builder shows the exact total before it downloads anything.",
 "get-k":"Get started","get-h":"Set it up in three steps.",s1:"Download the kit",s1p:"A 30 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
-"l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"macOS or Linux. Windows through WSL.",
-"faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Lodge · Made in Canada · Fait au Canada",
+"l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"Mac, Linux, or Windows 10/11 through WSL.",
+"faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Lodge Kit · Made in Canada · Fait au Canada",
 disc:"Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.",
 advice:[["Keep cash in small bills","Outage plan checklist"],["Print statements and medical records","Outage plan checklist"],["Download offline maps","Map of your city"],["Test devices without internet","Everything in the kit"],["Keep offline backups","Library, books, plan"]],
 adviceHead:["Common outage advice","Where Lodge covers it"],
@@ -603,12 +633,12 @@ faq:[["Is it really free?","Yes. Lodge is open source and everything it download
 ["Can I keep it on a USB stick?","Yes. Point the builder at the drive. Format it exFAT or APFS first, since some files are larger than 4 GB."],
 ["How do I keep it current?","Run the builder again every few months. It swaps in the newest copies and skips what hasn’t changed."],
 ["Why the name?","A beaver’s lodge is its winter home. It stores food right beside it and stays put until spring. Lodge does the same for knowledge when the network goes down."]]},
-fr:{vdl:"Téléchargement vérifié : somme SHA-256 publiée, chaque fichier comparé à sa source.",vdl2:"Téléchargement vérifié. SHA-256 :",al:"Le gouvernement du Canada vous demande d’être prêt à prendre soin de vous et de votre famille pendant au moins 72 heures.","al-src":"preparez-vous.gc.ca",pv0:"Aucun",pv0b:"Aucune",pv1:"Adresse",pv2:"Comptes",pv3:"Statistiques",pv4:"Fonctionne sans Wi-Fi",pv5:"Oui",meta:"Gratuit et libre · Fonctionne hors ligne · Français et anglais · Fait au Canada",nav1:"Contenu",nav2:"Couverture",nav3:"Formats",nav4:"FAQ",navcta:"Obtenir la trousse",badge:"Fait au Canada · Gratuit et libre",
+fr:{vdl:"Téléchargement vérifié : somme SHA-256 publiée, chaque fichier comparé à sa source.",vdl2:"Téléchargement vérifié. SHA-256 :",al:"Le 15 décembre, Ottawa a demandé aux Canadiens de se préparer aux perturbations numériques : de quoi tenir au moins 72 heures, et des cartes qui fonctionnent hors ligne.","al-src":"cyber.gc.ca",pv0:"Aucun",pv0b:"Aucune",pv1:"Adresse",pv2:"Comptes",pv3:"Statistiques",pv4:"Fonctionne sans Wi-Fi",pv5:"Oui",meta:"Gratuit et libre · Fonctionne sur la plupart des portables de 2018 et plus · Français et anglais · Fait au Canada",nav1:"Contenu",nav2:"Couverture",nav3:"Formats",nav4:"FAQ",navcta:"Obtenir la trousse",badge:"Fait au Canada · Gratuit et libre",
 h1:"Quand le réseau tombe, vos réponses restent.",sub:"Lodge garde Wikipédia, des guides de premiers soins, les cartes du Canada et de votre ville, et un assistant IA privé sur votre propre ordinateur. Sans signal, sans nuage, sans compte.",
 cta1:"Obtenir la trousse gratuite",cta2:"Voir le contenu",f1:"Fonctionne entièrement hors ligne",f2:"Français et English",f3:"Les 13 provinces et territoires",
 "m-off":"Hors ligne","m-q":"Comment empêcher mes tuyaux de geler?","m-a0":"Si le courant est coupé en hiver :","m-a1":"Ouvrez les portes d’armoire sous les éviers sur les murs extérieurs.","m-a2":"Laissez couler un filet d’eau froide pour qu’elle circule.","m-a3":"Si le chauffage est coupé un jour ou plus, fermez l’entrée d’eau et vidangez la tuyauterie.","m-src":"Vérifié dans la Bibliothèque · Appropedia","m-h":"Hôpital le plus proche",
 nav5:"Est-ce sûr?",t1:"Bibliothèque",t1s:"Tout chercher",t2:"Carte",t3:"Livres",t3s:"28 classiques",t4:"Plan",t4s:"9 sur 12 faits",trust:"Construit à partir du savoir libre de",
-"nw-k":"C’est déjà arrivé ici","nw-h":"Quatre journées récentes où les Canadiens n’ont rien pu chercher.",
+"hw-h":"Mon ordinateur peut-il le faire tourner?","hw-n":"L’IA répond plus lentement sur les vieux portables. Les cartes, la bibliothèque et les livres s’ouvrent tout de suite sur tous.","hw":[["Pocket", "N’importe quel MacBook Air ou Pro de 2018 et plus, ou un portable Windows ou Linux ordinaire. 4 Go de mémoire suffisent ; 8 Go, c’est confortable."], ["Shelf", "Un MacBook de 2018 ou 2019, ou un portable ordinaire des six dernières années, avec 8 Go de mémoire."], ["Cellar", "Les mêmes ordinateurs que Shelf, avec un grand disque. Vérifiez l’estimation ci-dessus avant de commencer."], ["Windows", "Installez d’abord WSL : ouvrez PowerShell en administrateur, tapez wsl --install, redémarrez, puis suivez START-HERE.txt dans la fenêtre Ubuntu."]],"nw-k":"Pourquoi maintenant","nw-h":"Ottawa vient de demander aux Canadiens de se préparer aux perturbations numériques.","nw-p":"Le Centre canadien pour la cybersécurité a publié une liste de vérification pour les foyers le 15 décembre 2026. Lodge s’occupe de ce qui demande un ordinateur.","nw-b":"C’est déjà arrivé ici","ck-l":"La liste dit","ck-r":"Lodge","ck":[["Téléchargez des cartes pour y accéder hors ligne et testez-les", "Une carte du Canada et le détail des rues de votre ville, sur votre ordinateur."], ["Confirmez les appareils et les applications qui fonctionnent sans Wi-Fi ni données mobiles", "Tout Lodge fonctionne sans Wi-Fi. Coupez-le et essayez."], ["Conservez des copies imprimées des personnes-ressources en cas d’urgence, des renseignements médicaux, des cartes locales", "Remplissez la page du plan en cas de panne et imprimez-la."], ["Prévoyez une trousse d’urgence et des réserves … pendant au moins 72 heures", "Wikipédia, des guides de premiers soins et sur l’eau, et une IA privée qui répond hors ligne."]],"cksrc":[["Centre canadien pour la cybersécurité, Liste de vérification en cas de perturbation numérique", "https://www.cyber.gc.ca/fr/orientation/liste-verification-cas-perturbation-numerique"], ["La Presse", "https://www.lapresse.ca/actualites/politique/2026-12-15/hausse-des-cyberattaques/ottawa-conseille-aux-canadiens-de-conserver-de-l-argent-comptant.php"]],
 events:[["Mai 2022","180 000","clients d’Hydro Ottawa privés de courant après le derecho. Certains ont attendu plus d’une semaine.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
 ["Juillet 2022","12 millions+","clients de Rogers sans téléphone ni Internet pendant environ une journée. Interac Débit en panne et certains appels au 911 n’ont pas abouti.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
 ["Avril 2023","1,1 million","clients d’Hydro-Québec sans courant en même temps après le verglas.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
@@ -631,8 +661,8 @@ b6h:"Rien ne quitte votre ordinateur",b6p:"Lodge n’a ni serveur, ni inscriptio
 "cov-k":"Couverture","cov-h":"Des cartes de St. John’s à Whitehorse.","cov-p":"Chaque trousse contient la carte du pays entier, jusqu’aux routes et aux villages. Ajoutez le détail des rues de votre ville, ou des 18 villes ci-dessous (386 Mo). Ailleurs, donnez des coordonnées à l’outil.",
 "size-k":"Formats","size-h":"Choisissez la trousse qui convient à votre disque.","size-p":"Chaque format comprend les six volets. Les plus gros ajoutent les images, l’encyclopédie complète, un modèle plus fin et une carte plus détaillée. Les tailles incluent la carte du Canada et une ville. L’outil affiche le total exact avant de télécharger quoi que ce soit.",
 "get-k":"Pour commencer","get-h":"Installation en trois étapes.",s1:"Téléchargez la trousse",s1p:"Un dossier de 30 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
-"l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"macOS ou Linux. Windows via WSL.",
-"faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Lodge · Fait au Canada · Made in Canada",
+"l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"Mac, Linux, ou Windows 10/11 avec WSL.",
+"faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Lodge Kit · Fait au Canada · Made in Canada",
 disc:"Projet indépendant. Aucune affiliation avec le gouvernement du Canada, Wikipédia, OpenStreetMap ou Mozilla. Données cartographiques © contributeurs d’OpenStreetMap.",
 advice:[["Gardez de l’argent en petites coupures","Liste du plan en cas de panne"],["Imprimez relevés et dossiers médicaux","Liste du plan en cas de panne"],["Téléchargez des cartes hors ligne","Carte de votre ville"],["Testez vos appareils sans Internet","Toute la trousse"],["Gardez des sauvegardes hors ligne","Bibliothèque, livres, plan"]],
 adviceHead:["Conseils courants en cas de panne","Où Lodge s’en charge"],
@@ -692,7 +722,7 @@ function update(){
 
 function render(){
   { const z = $("zipsum"); if (z) $("zipshort").textContent = z.textContent.trim().slice(0, 16) + "…"; }
-  $("alert").href = L === "fr" ? "https://www.preparez-vous.gc.ca/cnt/rsrcs/vds/72hrs-fr.aspx" : "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html";
+  $("alert").href = L === "fr" ? "https://www.cyber.gc.ca/fr/orientation/liste-verification-cas-perturbation-numerique" : "https://www.cyber.gc.ca/en/guidance/digital-disruption-checklist";
   const t = T[L];
   document.documentElement.lang = L === "fr" ? "fr-CA" : "en-CA";
   document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t] != null) e.textContent = t[e.dataset.t]; });
@@ -709,6 +739,10 @@ function render(){
       <h3>${esc(n)}</h3><div class="gb">≈ ${esc(fmt(GB[lang][k]))} <small>${esc(t.gbnote)}</small></div>
       <ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><div class="fit">${esc(fit)}</div></div>`).join("");
 
+  $("hw").innerHTML = t.hw.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v).replace(/wsl --install|START-HERE\.txt/g, m => `<code>${m}</code>`)}</span></div>`).join("");
+  $("ck").innerHTML = `<div class="ck-h"><span>${esc(t["ck-l"])}</span><span>${esc(t["ck-r"])}</span></div>` +
+    t.ck.map(([q, a]) => `<div class="ck-row"><q>${esc(q)}</q><p>${esc(a)}</p></div>`).join("");
+  $("cksrc").innerHTML = esc(t.src) + t.cksrc.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ");
   $("events").innerHTML = t.events.map(([d,n,txt,src,url]) =>
     `<a href="${esc(url)}" target="_blank" rel="noopener"><time>${esc(d)}</time><b>${esc(n)}</b><span>${esc(txt)}</span><small>${esc(t.src + src)}</small></a>`).join("");
 

@@ -39,7 +39,7 @@ p{{margin-top:28px;font-size:29px;line-height:1.4;color:#3d3d44;max-width:860px}
 </style></head><body>
 {scene}
 {mascot}
-<div class="top"><svg viewBox="0 0 40 40">{mark}</svg><b>Lodge</b></div>
+<div class="top"><svg viewBox="0 0 40 40">{mark}</svg><b>Lodge Kit</b></div>
 <div class="url">lodgekit<i>.ca</i></div>
 <div class="copy">
   <div class="kick">Free outage kit for Canadians</div>
