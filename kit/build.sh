@@ -328,7 +328,7 @@ rm -f "$PROV_TMP"
 VERIFIED="$(grep -c $'\tverified-' "$DEST/PROVENANCE.tsv" || true)"
 
 echo
-say "${c_g}Done.${c_0} Your cellar is stocked: $(du -sh "$DEST" | cut -f1) in $DEST"
+say "${c_g}Done.${c_0} Your lodge is stocked: $(du -sh "$DEST" | cut -f1) in $DEST"
 note "$VERIFIED downloads matched their publisher's checksum. Every file is fingerprinted in MANIFEST.sha256."
 note "Check it again any time:   $DEST/verify.sh"
 note "Start it, no internet needed:   $DEST/start.sh   (macOS: double-click 'Open Lodge.command')"

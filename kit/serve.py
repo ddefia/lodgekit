@@ -23,6 +23,7 @@ PORT = int(os.environ.get("RC_PORT", "8090"))
 LIB = ("127.0.0.1", int(os.environ.get("RC_LIB_PORT", "8081")))
 AI = ("127.0.0.1", int(os.environ.get("RC_AI_PORT", "8080")))
 
+SPECIAL = re.compile(r"<\|[a-z_]+\|>")  # model control tokens never belong in an answer
 SYSTEM = (
     "You are Lodge, a calm, practical assistant on an offline computer, possibly during an "
     "internet or power outage. Answer in the language of the question. Give short, concrete, safe steps. "
@@ -248,6 +249,7 @@ class Shelf(SimpleHTTPRequestHandler):
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
         user = f"Library extracts:\n{context}\n\nQuestion: {question}" if context else question
         payload = json.dumps({"model": "local", "stream": True, "temperature": 0.3, "max_tokens": 700,
+                              "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM},
                                            {"role": "user", "content": user}]})
         try:
@@ -266,6 +268,7 @@ class Shelf(SimpleHTTPRequestHandler):
                     tok = json.loads(data)["choices"][0]["delta"].get("content") or ""
                 except (ValueError, KeyError, IndexError):
                     continue
+                tok = SPECIAL.sub("", tok)
                 if tok:
                     self.sse({"t": tok})
             conn.close()

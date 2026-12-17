@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 ROOT="$(pwd)"
 LOG="$ROOT/.logs"; mkdir -p "$LOG"
 PIDS=()
-cleanup() { echo; echo "Closing the cellar…"; for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done; exit 0; }
+cleanup() { echo; echo "Closing the lodge…"; for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done; exit 0; }
 trap cleanup INT TERM HUP
 
 ok()   { printf '  \033[32m●\033[0m %s\n' "$*"; }

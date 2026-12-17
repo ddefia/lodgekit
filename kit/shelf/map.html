@@ -57,12 +57,13 @@ if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
         attribution: '© OpenStreetMap contributors · Protomaps' } },
       layers: basemaps.layers('protomaps', basemaps.namedFlavor(flavor), { lang: document.documentElement.lang === 'fr' ? 'fr' : 'en' })
     });
+    const startedAt = location.hash;  // read before the map writes its own position into the hash
     const map = new maplibregl.Map({ container: 'map', style: style(), hash: true });
     map.addControl(new maplibregl.NavigationControl());
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }));
     const fit = () => map.fitBounds([[cur.bbox[0], cur.bbox[1]], [cur.bbox[2], cur.bbox[3]]], { padding: 20, duration: 0 });
     map.setMaxZoom(cur.maxzoom + 2);
-    if (!location.hash) fit();
+    if (!startedAt) fit();
     sel.onchange = () => { cur = regions[+sel.value]; map.setMaxZoom(cur.maxzoom + 2); map.setStyle(style()); fit(); };
     document.getElementById('flavor').onchange = e => { flavor = e.target.value; map.setStyle(style()); };
     map.on('error', () => msg('Some map tiles could not be read. Is Lodge running?'));
