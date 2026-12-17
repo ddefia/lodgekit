@@ -362,4 +362,14 @@ echo
 say "${c_g}Done.${c_0} Your lodge is stocked: $(du -sh "$DEST" | cut -f1) in $DEST"
 note "$VERIFIED downloads matched their publisher's checksum. Every file is fingerprinted in MANIFEST.sha256."
 note "Check it again any time:   $DEST/verify.sh"
-note "Start it, no internet needed:   $DEST/start.sh   (macOS: double-click 'Open Lodge.command')"
+echo
+if [[ "$OS" == "Darwin" ]]; then
+  say "To open Lodge any time, even offline: double-click ${c_g}Open Lodge${c_0} in the $DEST folder."
+  open -R "$DEST/Open Lodge.command" 2>/dev/null || true
+else
+  say "To open Lodge any time, even offline, run:   ${c_g}bash $DEST/start.sh${c_0}"
+fi
+if [[ $ASSUME_YES -eq 0 && -t 0 ]]; then
+  read -r -p "    Open it now? [Y/n] " yn
+  [[ "${yn:-y}" =~ ^[Yy]$ ]] && exec bash "$DEST/start.sh"
+fi
