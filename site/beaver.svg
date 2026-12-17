@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" role="img" aria-label="A beaver in a red toque holding a laptop that works offline">
+  <!-- tail -->
+  <g transform="rotate(-28 70 190)">
+    <ellipse cx="62" cy="196" rx="46" ry="22" fill="#5b3420"/>
+    <path d="M28 190h68M30 200h64M40 181l40 30M60 177l34 28M38 210l36-28M58 214l32-30" stroke="#4a2918" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <!-- feet -->
+  <ellipse cx="102" cy="222" rx="20" ry="9" fill="#5b3420"/>
+  <ellipse cx="160" cy="222" rx="20" ry="9" fill="#5b3420"/>
+  <!-- body -->
+  <path d="M131 92c40 0 62 38 62 78 0 34-24 54-62 54s-62-20-62-54c0-40 22-78 62-78z" fill="#9a5b34"/>
+  <ellipse cx="131" cy="178" rx="38" ry="40" fill="#c98a5a"/>
+  <!-- head -->
+  <circle cx="96" cy="74" r="11" fill="#7a4527"/><circle cx="166" cy="74" r="11" fill="#7a4527"/>
+  <circle cx="96" cy="74" r="5" fill="#c98a5a"/><circle cx="166" cy="74" r="5" fill="#c98a5a"/>
+  <ellipse cx="131" cy="96" rx="44" ry="40" fill="#9a5b34"/>
+  <!-- toque -->
+  <path d="M90 70c2-30 20-44 41-44s39 14 41 44z" fill="#d52b1e"/>
+  <rect x="86" y="62" width="90" height="15" rx="7.5" fill="#fff"/>
+  <path d="M96 62v15M106 62v15M116 62v15M126 62v15M136 62v15M146 62v15M156 62v15M166 62v15" stroke="#f0d9d6" stroke-width="2"/>
+  <circle cx="131" cy="24" r="10" fill="#fff"/>
+  <!-- face -->
+  <circle cx="115" cy="92" r="5.5" fill="#21140d"/><circle cx="147" cy="92" r="5.5" fill="#21140d"/>
+  <circle cx="117" cy="90" r="1.8" fill="#fff"/><circle cx="149" cy="90" r="1.8" fill="#fff"/>
+  <ellipse cx="104" cy="104" rx="7" ry="4" fill="#e07a6a" opacity=".45"/><ellipse cx="158" cy="104" rx="7" ry="4" fill="#e07a6a" opacity=".45"/>
+  <ellipse cx="131" cy="110" rx="20" ry="14" fill="#e3b48a"/>
+  <ellipse cx="131" cy="103" rx="8" ry="5.5" fill="#3a2016"/>
+  <path d="M124 112q7 5 14 0" stroke="#3a2016" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <rect x="125" y="114" width="5.6" height="9" rx="1.5" fill="#fff" stroke="#e0d6cc"/>
+  <rect x="131.4" y="114" width="5.6" height="9" rx="1.5" fill="#fff" stroke="#e0d6cc"/>
+  <!-- laptop -->
+  <g transform="rotate(-4 131 168)">
+    <rect x="90" y="136" width="82" height="54" rx="6" fill="#2a2c31"/>
+    <rect x="95" y="141" width="72" height="44" rx="3" fill="#f6f5f2"/>
+    <path d="M131 148l-2.6 5.2-3-1.4 1.1 7.6-3.3-3.4-.6 1.8-4-.8 1 3.6-1.5.7 6.6 5.3-.6 2 5.7-.7.1 4.4h2.1l.1-4.4 5.7.7-.6-2 6.6-5.3-1.5-.7 1-3.6-4 .8-.6-1.8-3.3 3.4 1.1-7.6-3 1.4z" fill="#d52b1e"/>
+    <rect x="114" y="174" width="34" height="5" rx="2.5" fill="#e7e5e0"/>
+    <path d="M82 190h98l-6 9H88z" fill="#585b61"/>
+  </g>
+  <!-- paws on the laptop -->
+  <ellipse cx="92" cy="176" rx="11" ry="9" fill="#7a4527"/>
+  <ellipse cx="170" cy="172" rx="11" ry="9" fill="#7a4527"/>
+  <!-- no wi-fi badge -->
+  <g transform="translate(208 52)">
+    <circle r="28" fill="#d52b1e"/>
+    <circle r="28" fill="none" stroke="#fff" stroke-width="3"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <path d="M-15 -3a21 21 0 0 1 30 0"/><path d="M-9 4a12 12 0 0 1 18 0"/>
+    </g>
+    <circle cy="11" r="3.2" fill="#fff"/>
+    <path d="M-15 -16L15 16" stroke="#d52b1e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-15 -16L15 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

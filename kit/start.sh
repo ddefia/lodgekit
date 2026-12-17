@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Rootcellar — open the cellar. Works with no internet at all.
+# Starts three small local programs, all bound to 127.0.0.1 (this computer only), and opens your browser:
+#   8080  the AI model (llamafile)
+#   8081  the library: Wikipedia, medical, repair and survival guides (kiwix-serve)
+#   8090  the shelf: one address for all of it, plus maps and books (serve.py)
+# Ctrl-C (or close this window) to shut everything down.
+cd "$(dirname "$0")"
+ROOT="$(pwd)"
+LOG="$ROOT/.logs"; mkdir -p "$LOG"
+PIDS=()
+cleanup() { echo; echo "Closing the cellar…"; for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done; exit 0; }
+trap cleanup INT TERM HUP
+
+ok()   { printf '  \033[32m●\033[0m %s\n' "$*"; }
+miss() { printf '  \033[2m○ %s\033[0m\n' "$*"; }
+
+echo
+echo "  ROOTCELLAR — when the network goes down, your answers don't"
+echo
+
+MODEL="$(ls "$ROOT"/model/*.llamafile 2>/dev/null | head -1)"
+if [[ -n "$MODEL" ]]; then
+  chmod +x "$MODEL"
+  # sh -c is the documented workaround for shells that refuse to run llamafile's portable binaries.
+  sh -c "\"$MODEL\" --server --nobrowser --host 127.0.0.1 --port 8080 -c 8192" >"$LOG/ask.log" 2>&1 &
+  PIDS+=($!); ok "AI         loading (10–30 seconds)"
+else miss "AI         no model in this kit"; fi
+
+ZIMS=("$ROOT"/library/*.zim)
+if [[ -e "${ZIMS[0]}" ]]; then
+  "$ROOT/bin/kiwix-serve" --address 127.0.0.1 --port 8081 --urlRootLocation /library "${ZIMS[@]}" >"$LOG/library.log" 2>&1 &
+  PIDS+=($!); ok "Library    ${#ZIMS[@]} collections"
+else miss "Library    no collections in this kit"; fi
+
+PY="$(command -v python3 || true)"
+if [[ -n "$PY" ]]; then
+  "$PY" "$ROOT/serve.py" >"$LOG/shelf.log" 2>&1 &
+  PIDS+=($!); SHELF="http://127.0.0.1:8090/"
+  ok "Shelf      $SHELF"
+else
+  SHELF="file://$ROOT/index.html"
+  miss "Shelf      python3 not found: opening from disk (AI, library search and maps need python3)"
+fi
+
+sleep 1.5
+case "$(uname -s)" in
+  Darwin) open "$SHELF" ;;
+  Linux)  (xdg-open "$SHELF" >/dev/null 2>&1 &) ;;
+esac
+echo
+echo "  Rootcellar is open in your browser. Leave this window running; Ctrl-C to close."
+wait

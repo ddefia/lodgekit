@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rootcellar</title>
+<meta name="claude:search" content="Bilingual English and French landing page for Rootcellar, a free offline kit that keeps Wikipedia, first-aid and repair guides, a street map of a Canadian city, public-domain books and a private AI model on your own computer for internet or power outages. Visitors pick a kit size, language and city and copy the build command. Clean modern Canadian red-and-white product site with an app window mockup, feature grid and province-by-province coverage list. Similar to an offline emergency library or digital preparedness kit.">
+<meta name="description" content="Rootcellar keeps Wikipedia, first-aid guides, a map of your city and a private AI on your computer. Free, open source, English and French, works with no internet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"%3E%3Cpath d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="%23d52b1e"/%3E%3Cpath d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="%23a8170d"/%3E%3Cg transform="translate%2820 26.5%29 scale%280.00372%29" fill="%23fff"%3E%3Cpath d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --red:#d52b1e;--hero:#d52b1e;--redsoft:#fdecea;
+  --bg:#ffffff;--alt:#f6f5f2;--card:#ffffff;
+  --ink:#111214;--ink2:#585b61;--line:#e7e5e0;
+  --shadow:0 30px 80px -20px rgba(60,10,5,.35)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3,.display{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.032em;line-height:1.04;margin:0}
+h3{font-weight:650;letter-spacing:-.018em;line-height:1.2}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:112px 0}
+.kick{display:block;font:600 15px/1.4 Inter,sans-serif;color:var(--red)}
+h2{font-size:clamp(32px,4.4vw,50px);max-width:20ch;margin-top:12px}
+.lede{font-size:18px;color:var(--ink2);max-width:58ch;margin:18px 0 0}
+.leaf{width:16px;height:16px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid #f5a524;outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .lmark{width:30px;height:30px;flex:none}
+.logo .wm{font:700 19px/1 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:var(--red);display:grid;place-items:center;color:#fff}
+.logo .mark .leaf{width:18px;height:18px}
+nav .links{display:flex;gap:24px;margin-left:8px;flex:1}
+nav .links a{text-decoration:none;font-size:15px;color:var(--ink2)}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--ink2);font:600 13px Inter,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font:600 15px Inter,sans-serif;letter-spacing:-.005em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:8px}
+.btn.white{background:#fff;color:#b3170c}
+.btn.line{border-color:#ffffff70;color:#fff}
+
+/* hero */
+.hero{background:var(--hero);color:#fff;padding:64px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(1200px 500px at 85% -10%,#ffffff22,transparent 60%),
+  repeating-radial-gradient(circle at 78% 120%,transparent 0 46px,#ffffff10 46px 47px);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:end}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(40px,4.9vw,64px);margin:22px 0 0;letter-spacing:-.045em}
+.hero p.sub{font-size:19px;line-height:1.55;opacity:.92;max-width:44ch;margin:22px 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin:32px 0 72px;font-size:14px;opacity:.9}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:16px;height:16px}
+
+/* product mockup */
+.mock{background:var(--card);color:var(--ink);border-radius:12px 16px 0 0;box-shadow:var(--shadow);border:1px solid #ffffff2a;overflow:hidden;align-self:end}
+.mbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--alt)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.url{flex:1;font:13px "Geist Mono",monospace;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.off{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--red);background:var(--redsoft);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.off svg{width:14px;height:14px}
+.mbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:16px}
+.ask{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ask b{font-weight:500}
+.ask kbd{font:11px "Geist Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.ans{margin-top:12px;font-size:14px;line-height:1.5}
+.ans ol{margin:8px 0 0;padding-left:18px}.ans li{margin:5px 0}
+.src{display:inline-flex;gap:6px;margin-top:10px;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.mmap{border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;min-height:220px}
+.mmap svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:12px;bottom:12px;right:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;display:flex;gap:8px;align-items:center}
+.pin i{width:22px;height:22px;border-radius:6px;background:var(--red);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}
+.tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.tile b{display:block;font-weight:600}
+.tile span{color:var(--ink2);font-size:12px}
+
+/* trust */
+.trust{border-bottom:1px solid var(--line);padding:30px 0}
+.trust .w{display:flex;align-items:center;gap:20px 44px;flex-wrap:wrap;justify-content:center}
+.trust p{margin:0;font-size:14px;color:var(--ink2)}
+.trust b{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink2);opacity:.85}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start}
+.why blockquote{margin:16px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.03em;font-weight:500}
+.why blockquote em{font-style:normal;color:var(--red)}
+.map3{display:grid;border-top:1px solid var(--line)}
+.map3 div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.map3 div:first-child{font-size:13px;color:var(--ink2)}
+.map3 span{color:var(--ink2)}
+.map3 b{font-weight:600}
+
+/* bento */
+.alt{background:var(--alt)}
+.top1{text-align:center;padding:28px 0 72px;border-bottom:1px solid var(--line)}
+.top1 .mascot{width:176px;margin-bottom:6px}
+.top1 .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f3c9c4;color:#b3170c;padding:6px 12px;border-radius:999px;font:600 12.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.top1 .badge .leaf{fill:#d52b1e}
+.top1 h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04;letter-spacing:-.035em;margin:16px auto 0;max-width:17ch}
+.top1 .sub{font-size:18px;line-height:1.55;color:var(--ink2);max-width:60ch;margin:18px auto 26px}
+.top1 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.top1 .alert{display:inline-block;max-width:62ch;margin:4px auto 18px;font-size:15px;line-height:1.5;color:#b3170c;text-decoration:none}
+.top1 .alert u{text-underline-offset:3px;white-space:nowrap}
+.top1 .alert:hover u{color:var(--ink)}
+.vdl{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.vdl svg{width:18px;height:18px;color:#1a7f37;flex:none}
+.vdl:hover span{text-decoration:underline;text-underline-offset:3px}
+.vdl.dark{color:#c9c7c1;margin-top:14px;font-size:13px}
+.vdl.dark svg{color:#4ac26b}
+.vdl code{color:#f3f2ef}
+.top1 .meta{margin-top:10px !important;margin:22px 0 0;font-size:14px;color:var(--ink2)}
+.top1 .need{margin:64px 0 0}
+@media(max-width:560px){.top1 .mascot{width:150px}}
+.btn.ghostd{border-color:var(--line);color:var(--ink);background:var(--card)}
+.one{text-align:center}
+.mascot{display:block;width:210px;height:auto;margin:0 auto 18px}
+.news{padding:72px 0;border-bottom:1px solid var(--line)}
+.news h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;margin:12px 0 0}
+.events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.events a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border-top:3px solid var(--red);padding-top:16px}
+.events time{font:500 13px "Geist Mono",monospace;color:var(--red)}
+.events b{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:32px;letter-spacing:-.03em;line-height:1}
+.events span{color:var(--ink2);font-size:15px;line-height:1.45}
+.events small{font-size:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;margin-top:auto}
+@media(max-width:980px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.events{grid-template-columns:1fr}}
+.one h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.035em;margin:14px auto 0;max-width:18ch}
+.one .lede{margin:18px auto 0;text-align:center}
+.need{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:48px 0 40px;text-align:left}
+.need div{border-top:1px solid var(--ink);padding-top:16px}
+.need b{display:block;font-size:16px;letter-spacing:-.01em}
+.need span{display:block;color:var(--ink2);font-size:14px;margin-top:6px;line-height:1.45}
+.need i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--red);color:#fff;font-style:normal;font-weight:700;font-size:13px;margin-bottom:14px}
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.safe .cell h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.safe .cell p{margin:0;color:var(--ink2);font-size:15px}
+.sum{margin-top:28px;background:#121316;color:#e9e8e4;border-radius:12px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid #2a2c31}
+.sum code{color:#f3f2ef;font-size:13px;word-break:break-all;flex:1;min-width:240px}
+.sum span{font-size:13px;color:#a9a8a4}
+@media(max-width:980px){.need{grid-template-columns:repeat(2,minmax(0,1fr))}.safe{grid-template-columns:1fr}}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.cell h3{font-size:22px;letter-spacing:-.025em}
+.cell p{margin:0;color:var(--ink2);font-size:15px}
+.cell .viz{margin-top:auto;padding-top:18px}
+.c-ask{grid-column:span 2}.c-map{grid-row:span 2}.c-priv{grid-column:span 2}
+.chat{display:grid;gap:8px;max-width:520px}
+.chat div{padding:10px 14px;border-radius:14px;font-size:14px;max-width:85%}
+.chat .q{background:var(--ink);color:var(--bg);justify-self:end;border-bottom-right-radius:4px}
+.chat .a{background:var(--alt);border-bottom-left-radius:4px}
+.res{display:grid;gap:8px}
+.res div{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.res small{display:block;color:var(--ink2)}
+.titles{list-style:none;margin:18px 0 0;padding:0;font-size:14px}
+.titles li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.titles span{color:var(--ink2)}
+.titles b{font-weight:500}
+.check{display:grid;gap:8px;font-size:14px}
+.check span{display:flex;gap:10px;align-items:center}
+.check i{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
+.check i.on{background:var(--red);border-color:var(--red);color:#fff;font-style:normal;font-size:12px}
+.bigmap{border-radius:14px;overflow:hidden;border:1px solid var(--line);flex:1;min-height:260px;position:relative;margin-top:18px}
+.bigmap svg{position:absolute;inset:0;width:100%;height:100%}
+.priv{display:flex;gap:18px;flex-wrap:wrap}
+.priv div{flex:1 1 140px;border-top:2px solid var(--red);padding-top:12px}
+.priv b{display:block;font-size:28px;letter-spacing:-.03em;font-weight:600}
+.priv span{font-size:14px;color:var(--ink2)}
+
+/* coverage */
+.prov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:48px;border-top:1px solid var(--line)}
+.prov div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.prov .code{font:500 13px "Geist Mono",monospace;color:var(--red)}
+.prov .nm{font-weight:500}
+.prov .cities{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font:500 13px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:32px}
+.chip:hover{border-color:var(--red);color:var(--red)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hot{border:2px solid var(--red)}
+.plan .tag{position:absolute;top:-12px;left:28px;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:24px}
+.plan .gb{font-family:"Inter Tight",sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.plan .gb small{font-size:16px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:16px;height:16px;flex:none;margin-top:4px;border-radius:50%;background:var(--redsoft);box-shadow:inset 0 0 0 5px var(--redsoft),inset 0 0 0 8px var(--red)}
+.plan .fit{margin-top:auto;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:14px}
+
+/* get */
+.get{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.steps{display:grid;gap:22px;margin-top:36px;counter-reset:s}
+.steps>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.steps>div::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps b{display:block;font-weight:600}
+.steps span span{color:var(--ink2);font-size:15px}
+.term{background:#121316;color:#e9e8e4;border-radius:14px;padding:24px;box-shadow:var(--shadow);border:1px solid #2a2c31}
+.term .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term label{display:grid;gap:6px;font-size:13px;color:#a4a7ad}
+.term select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #33353b;background:#1b1c20;color:#f3f2ef}
+.term pre{margin:18px 0 0;background:#0a0b0c;border:1px solid #26282d;border-radius:12px;padding:16px 18px;font:14px/1.7 "Geist Mono",monospace;color:#f3f2ef;white-space:pre-wrap}
+.term pre .p{color:#e0382b}
+.term .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.term .est{font-size:14px;color:#a4a7ad}
+.term .est b{color:#fff;font-size:18px}
+.term .btn.ghost{border-color:#3a3c42;color:#f3f2ef;background:none}
+.dl{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:#a4a7ad;flex-wrap:wrap}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);margin:10px 0 0;font-size:15px}
+
+/* footer */
+footer{background:var(--hero);color:#fff;padding:64px 0 40px}
+footer .top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
+footer h3{font-size:clamp(28px,3.4vw,40px);max-width:16ch}
+footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.85}
+
+@media(max-width:980px){.hgrid,.why,.get{grid-template-columns:1fr}.bento,.plans{grid-template-columns:1fr 1fr}.c-ask,.c-priv{grid-column:span 2}.c-map{grid-row:auto}.prov,.faq{grid-template-columns:1fr}nav .links{display:none}nav .w{gap:14px;justify-content:space-between}}
+@media(max-width:640px){section{padding:80px 0}.bento,.plans{grid-template-columns:1fr}.c-ask,.c-priv{grid-column:auto}.mbody{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.term .row{grid-template-columns:1fr}.facts{margin-bottom:64px}nav .getbtn{display:none}.prov div{grid-template-columns:36px minmax(0,1fr)}.prov .cities{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></symbol><symbol id="markw" viewBox="0 0 40 40"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#fff"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#b3170c"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></symbol><symbol id="leaf" viewBox="-2015 -2000 4030 4030"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></symbol></svg>
+
+<nav>
+  <div class="w">
+    <a class="logo" href="#top" aria-label="Rootcellar home"><svg class="lmark" aria-hidden="true"><use href="#mark"/></svg><span class="wm">Rootcellar</span></a>
+    <div class="links">
+      <a href="#features" data-t="nav1">What's inside</a>
+      <a href="#coverage" data-t="nav2">Coverage</a>
+      <a href="#trust" data-t="nav5">Is it safe?</a>
+      <a href="#sizes" data-t="nav3">Sizes</a>
+      <a href="#faq" data-t="nav4">FAQ</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn red sm getbtn" href="#get" data-t="navcta">Get the kit</a>
+  </div>
+</nav>
+
+<header class="top1" id="top">
+  <div class="w">
+    <svg class="mascot" viewBox="0 0 260 240" role="img" aria-label="A beaver in a red toque holding a laptop that works offline">
+  <!-- tail -->
+  <g transform="rotate(-28 70 190)">
+    <ellipse cx="62" cy="196" rx="46" ry="22" fill="#5b3420"/>
+    <path d="M28 190h68M30 200h64M40 181l40 30M60 177l34 28M38 210l36-28M58 214l32-30" stroke="#4a2918" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <!-- feet -->
+  <ellipse cx="102" cy="222" rx="20" ry="9" fill="#5b3420"/>
+  <ellipse cx="160" cy="222" rx="20" ry="9" fill="#5b3420"/>
+  <!-- body -->
+  <path d="M131 92c40 0 62 38 62 78 0 34-24 54-62 54s-62-20-62-54c0-40 22-78 62-78z" fill="#9a5b34"/>
+  <ellipse cx="131" cy="178" rx="38" ry="40" fill="#c98a5a"/>
+  <!-- head -->
+  <circle cx="96" cy="74" r="11" fill="#7a4527"/><circle cx="166" cy="74" r="11" fill="#7a4527"/>
+  <circle cx="96" cy="74" r="5" fill="#c98a5a"/><circle cx="166" cy="74" r="5" fill="#c98a5a"/>
+  <ellipse cx="131" cy="96" rx="44" ry="40" fill="#9a5b34"/>
+  <!-- toque -->
+  <path d="M90 70c2-30 20-44 41-44s39 14 41 44z" fill="#d52b1e"/>
+  <rect x="86" y="62" width="90" height="15" rx="7.5" fill="#fff"/>
+  <path d="M96 62v15M106 62v15M116 62v15M126 62v15M136 62v15M146 62v15M156 62v15M166 62v15" stroke="#f0d9d6" stroke-width="2"/>
+  <circle cx="131" cy="24" r="10" fill="#fff"/>
+  <!-- face -->
+  <circle cx="115" cy="92" r="5.5" fill="#21140d"/><circle cx="147" cy="92" r="5.5" fill="#21140d"/>
+  <circle cx="117" cy="90" r="1.8" fill="#fff"/><circle cx="149" cy="90" r="1.8" fill="#fff"/>
+  <ellipse cx="104" cy="104" rx="7" ry="4" fill="#e07a6a" opacity=".45"/><ellipse cx="158" cy="104" rx="7" ry="4" fill="#e07a6a" opacity=".45"/>
+  <ellipse cx="131" cy="110" rx="20" ry="14" fill="#e3b48a"/>
+  <ellipse cx="131" cy="103" rx="8" ry="5.5" fill="#3a2016"/>
+  <path d="M124 112q7 5 14 0" stroke="#3a2016" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <rect x="125" y="114" width="5.6" height="9" rx="1.5" fill="#fff" stroke="#e0d6cc"/>
+  <rect x="131.4" y="114" width="5.6" height="9" rx="1.5" fill="#fff" stroke="#e0d6cc"/>
+  <!-- laptop -->
+  <g transform="rotate(-4 131 168)">
+    <rect x="90" y="136" width="82" height="54" rx="6" fill="#2a2c31"/>
+    <rect x="95" y="141" width="72" height="44" rx="3" fill="#f6f5f2"/>
+    <path d="M131 148l-2.6 5.2-3-1.4 1.1 7.6-3.3-3.4-.6 1.8-4-.8 1 3.6-1.5.7 6.6 5.3-.6 2 5.7-.7.1 4.4h2.1l.1-4.4 5.7.7-.6-2 6.6-5.3-1.5-.7 1-3.6-4 .8-.6-1.8-3.3 3.4 1.1-7.6-3 1.4z" fill="#d52b1e"/>
+    <rect x="114" y="174" width="34" height="5" rx="2.5" fill="#e7e5e0"/>
+    <path d="M82 190h98l-6 9H88z" fill="#585b61"/>
+  </g>
+  <!-- paws on the laptop -->
+  <ellipse cx="92" cy="176" rx="11" ry="9" fill="#7a4527"/>
+  <ellipse cx="170" cy="172" rx="11" ry="9" fill="#7a4527"/>
+  <!-- no wi-fi badge -->
+  <g transform="translate(208 52)">
+    <circle r="28" fill="#d52b1e"/>
+    <circle r="28" fill="none" stroke="#fff" stroke-width="3"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+      <path d="M-15 -3a21 21 0 0 1 30 0"/><path d="M-9 4a12 12 0 0 1 18 0"/>
+    </g>
+    <circle cy="11" r="3.2" fill="#fff"/>
+    <path d="M-15 -16L15 16" stroke="#d52b1e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-15 -16L15 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
+    <a class="alert" id="alert" href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html" target="_blank" rel="noopener"><span data-t="al">The Government of Canada asks you to be ready to take care of yourself and your family for at least 72 hours.</span> <u data-t="al-src">canada.ca</u></a>
+    <h1 data-t="one-h">Download it tonight. When the power goes out, it’s all you need.</h1>
+    <p class="sub" data-t="one-p">One folder on your laptop or a USB stick. When the internet or the power goes, double-click it. Nothing to install, nothing to sign into, nothing to look up online.</p>
+    <div class="ctas">
+      <a class="btn red" href="#get" data-t="cta1">Get the free kit</a>
+      <a class="btn ghostd" href="#features" data-t="cta2">See what’s inside</a>
+    </div>
+    <a class="vdl" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="vdl">Verified download: SHA-256 published, every file checked against its source.</span></a>
+    <p class="meta" data-t="meta">Free and open source · Works offline · English and French · Made in Canada</p>
+    <div class="need">
+      <div><b data-t="n1">Ask anything</b><span data-t="n1p">A private AI that reads the library before it answers, and shows you what it read.</span></div>
+      <div><b data-t="n2">Look it up</b><span data-t="n2p">Wikipedia, first aid, water, food, repairs and ham radio.</span></div>
+      <div><b data-t="n3">Find your way</b><span data-t="n3p">A map of all of Canada, plus your city street by street.</span></div>
+      <div><b data-t="n4">Make a plan</b><span data-t="n4p">Phone numbers, a meeting place and the 72-hour checklist, ready to print.</span></div>
+      <div><b data-t="n5">Pass the time</b><span data-t="n5p">28 classic books for evenings without a screen to stream.</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="w">
+    <p data-t="trust">Built on open knowledge from</p>
+    <b>Wikipedia</b><b>OpenStreetMap</b><b>Kiwix</b><b>Mozilla llamafile</b><b>Project Gutenberg</b><b>iFixit</b>
+  </div>
+</div>
+
+<section class="news" id="news">
+  <div class="w">
+    <span class="kick" data-t="nw-k">It has happened here</span>
+    <h2 data-t="nw-h">Four recent days Canadians couldn’t look things up.</h2>
+    <div class="events" id="events"></div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="w">
+    <span class="kick" data-t="feat-k">What's inside</span>
+    <h2 data-t="feat-h">Everything opens in your browser.</h2>
+    <div class="bento">
+      <div class="cell c-ask">
+        <h3 data-t="b1h">Ask a private AI</h3>
+        <p data-t="b1p">A compact Llama 3.2 model runs on your laptop's own processor. Ask in English or French. Nothing you type leaves the room.</p>
+        <div class="viz chat">
+          <div class="q" data-t="b1q">We have rice, a can of chickpeas and a camp stove. Dinner?</div>
+          <div class="a" data-t="b1a">Simmer the rice, then stir in the drained chickpeas with salt and any spices you have. Use a lid to save fuel.</div>
+        </div>
+      </div>
+      <div class="cell c-map">
+        <h3 data-t="b2h">Street map of your city</h3>
+        <p data-t="b2p">Roads, hospitals, pharmacies and community centres, cut from OpenStreetMap and stored locally. Zoom to the building.</p>
+        <div class="bigmap">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="300" style="fill:var(--alt)"/>
+            <path d="M-10 60C50 40 100 95 160 75S260 20 320 45v38c-60-20-100 25-160 42S40 90-10 100z" fill="#b8d4ea" opacity=".85"/>
+            <rect x="30" y="200" width="80" height="60" rx="8" fill="#cfe3c3" opacity=".8"/>
+            <g style="stroke:var(--card)" stroke-width="8" fill="none" stroke-linecap="round"><path d="M0 150h300M0 230h300M60 110v190M140 100v200M220 90v210M0 300L300 120"/></g>
+            <g fill="#d52b1e"><circle cx="140" cy="150" r="8"/><circle cx="220" cy="230" r="8"/><circle cx="60" cy="230" r="8"/></g>
+            <g fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10" text-anchor="middle"><text x="140" y="153.5">+</text><text x="220" y="233.5">Rx</text><text x="60" y="233.5">⌂</text></g>
+          </svg>
+        </div>
+      </div>
+      <div class="cell">
+        <h3 data-t="b3h">Library</h3>
+        <p data-t="b3p">Wikipedia, medical articles, repair guides, and manuals on water, food and shelter.</p>
+        <div class="viz res">
+          <div data-t-html="b3r1">Hypothermia<small>WikiMed · Medicine</small></div>
+          <div data-t-html="b3r2">Water purification<small>Appropedia · Survival</small></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3 data-t="b4h">Outage plan</h3>
+        <p data-t="b4p">Numbers written down, a meeting place, the 72-hour kit. Fill it in, print it, put it on the fridge.</p>
+        <div class="viz check">
+          <span><i class="on">✓</i><span data-t="b4c1">Cash in small bills</span></span>
+          <span><i class="on">✓</i><span data-t="b4c2">Bank and medical records printed</span></span>
+          <span><i></i><span data-t="b4c3">Family safe word agreed</span></span>
+        </div>
+      </div>
+      <div class="cell">
+        <h3 data-t="b5h">Books</h3>
+        <p data-t="b5p">28 public-domain classics, readable in the browser or on any e-reader.</p>
+        <ul class="titles"><li>Pride and Prejudice<span>Jane Austen</span></li><li>Frankenstein<span>Mary Shelley</span></li><li>A Christmas Carol<span>Charles Dickens</span></li><li>Walden<span>Henry David Thoreau</span></li></ul>
+      </div>
+      <div class="cell c-priv">
+        <h3 data-t="b6h">Nothing leaves your computer</h3>
+        <p data-t="b6p">Rootcellar has no servers, no sign-up and no analytics. It runs on 127.0.0.1, which is your own machine, and keeps working with Wi-Fi switched off.</p>
+        <ul class="titles"><li><span data-t="pv1">Runs at</span>127.0.0.1</li><li><span data-t="pv2">Accounts</span><b data-t="pv0">None</b></li><li><span data-t="pv3">Analytics</span><b data-t="pv0b">None</b></li><li><span data-t="pv4">Works with Wi-Fi off</span><b data-t="pv5">Yes</b></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coverage">
+  <div class="w">
+    <span class="kick" data-t="cov-k">Coverage</span>
+    <h2 data-t="cov-h">Maps from St. John's to Whitehorse.</h2>
+    <p class="lede" data-t="cov-p">Choose a city in any province or territory and the builder cuts that area out of today's OpenStreetMap. Anywhere else, give it a bounding box.</p>
+    <div class="prov" id="prov"></div>
+  </div>
+</section>
+
+<section class="alt" id="sizes">
+  <div class="w">
+    <span class="kick" data-t="size-k">Sizes</span>
+    <h2 data-t="size-h">Pick the kit that fits your drive.</h2>
+    <p class="lede" data-t="size-p">Every size includes all six parts. Bigger kits add pictures, the full encyclopedia and a sharper model. The builder shows the exact total before it downloads anything.</p>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="w">
+    <span class="kick" data-t="tr-k">Is it safe?</span>
+    <h2 data-t="tr-h">Check every byte yourself.</h2>
+    <p class="lede" data-t="tr-p">Rootcellar never sends you a big mystery file. It downloads each piece from the people who publish it and checks it against the fingerprint they post.</p>
+    <div class="safe">
+      <div class="cell"><h3 data-t="tr1">Small enough to read</h3><p data-t="tr1p">The kit is a 29 KB folder of plain scripts you can open in any text editor. No installer, no admin password, nothing left running in the background.</p></div>
+      <div class="cell"><h3 data-t="tr2">Straight from the source</h3><p data-t="tr2p">Every library file, the AI model and the map tools are matched against the checksum Kiwix, Hugging Face and GitHub publish beside them. A file that doesn’t match is deleted, not used.</p></div>
+      <div class="cell"><h3 data-t="tr3">Re-check any time</h3><p data-t="tr3p">The builder fingerprints all files when it finishes. Run verify.sh, even offline, to confirm nothing on your drive has changed since.</p></div>
+    </div>
+    <div class="sum"><span data-t="tr-sum">SHA-256 of rootcellar-kit.zip</span><code id="zipsum">4e38b7d5edfbf190d43948a3fb95a6aee95163372d683012966b8a484fb8ab43</code><span data-t="tr-how">Check with: shasum -a 256 rootcellar-kit.zip</span></div>
+  </div>
+</section>
+
+<section class="alt" id="get">
+  <div class="w get">
+    <div>
+      <span class="kick" data-t="get-k">Get started</span>
+      <h2 data-t="get-h">Set it up in three steps.</h2>
+      <div class="steps">
+        <div><span><b data-t="s1">Download the kit</b><span data-t="s1p">A 20 KB folder with the builder, the launcher and the offline pages. No installer.</span></span></div>
+        <div><span><b data-t="s2">Run one command</b><span data-t="s2p">It fetches the newest copies, shows the total first, and resumes if your connection drops.</span></span></div>
+        <div><span><b data-t="s3">Test it with Wi-Fi off</b><span data-t="s3p">Double-click “Open Rootcellar”. Your browser opens the home page, with no network needed.</span></span></div>
+      </div>
+    </div>
+    <div class="term">
+      <div class="row">
+        <label for="tier"><span data-t="l-tier">Size</span><select id="tier"></select></label>
+        <label for="klang"><span data-t="l-lang">Language</span>
+          <select id="klang"><option value="en">English</option><option value="fr">Français</option><option value="both">English + Français</option></select></label>
+        <label for="region"><span data-t="l-city">Map</span><select id="region"></select></label>
+        <label for="dest"><span data-t="l-dest">Save to</span>
+          <select id="dest"><option value="" data-t="d-home">Home folder</option><option value="usb" data-t="d-usb">USB drive</option></select></label>
+      </div>
+      <pre id="cmd"></pre>
+      <div class="foot">
+        <span class="est"><span data-t="est">Estimated download</span> <b id="est"></b></span>
+        <button class="btn sm ghost" id="copy" type="button" data-t="copy">Copy command</button>
+      </div>
+      <div class="dl"><a class="btn red sm" href="rootcellar-kit.zip" data-t="dl">Download kit (.zip)</a><span data-t="req">macOS or Linux. Windows through WSL.</span></div>
+      <a class="vdl dark" href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><span data-t="vdl2">Verified download. SHA-256:</span> <code id="zipshort"></code></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <span class="kick" data-t="faq-k">FAQ</span>
+    <h2 data-t="faq-h">Common questions</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="top">
+      <h3 data-t="foot-h">Set it up before the next outage.</h3>
+      <a class="btn white" href="#get" data-t="cta1">Get the free kit</a>
+    </div>
+    <div class="fine">
+      <span style="display:flex;gap:10px;align-items:center"><svg style="width:22px;height:22px;flex:none" aria-hidden="true"><use href="#markw"/></svg><span data-t="made">Rootcellar · Made in Canada · Fait au Canada</span></span>
+      <span data-t="disc">Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const T = {
+en:{vdl:"Verified download: SHA-256 published, every file checked against its source.",vdl2:"Verified download. SHA-256:",al:"The Government of Canada asks you to be ready to take care of yourself and your family for at least 72 hours.","al-src":"canada.ca",pv0:"None",pv0b:"None",pv1:"Runs at",pv2:"Accounts",pv3:"Analytics",pv4:"Works with Wi-Fi off",pv5:"Yes",meta:"Free and open source · Works offline · English and French · Made in Canada",nav1:"What’s inside",nav2:"Coverage",nav3:"Sizes",nav4:"FAQ",navcta:"Get the kit",badge:"Made in Canada · Free and open source",
+h1:"When the network goes down, your answers don’t.",sub:"Rootcellar keeps Wikipedia, first-aid guides, maps of Canada and your city, and a private AI assistant on your own computer. No signal, no cloud, no account.",
+cta1:"Get the free kit",cta2:"See what’s inside",f1:"Works fully offline",f2:"English and français",f3:"All 13 provinces and territories",
+"m-off":"No internet","m-q":"How do I keep my pipes from freezing?","m-a0":"If the power is out in winter:","m-a1":"Open cabinet doors under sinks on outside walls.","m-a2":"Let a cold tap drip, so water keeps moving.","m-a3":"If the heat is off for a day or more, shut the main valve and drain the lines.","m-src":"Checked against Library · Appropedia","m-h":"Nearest hospital",
+nav5:"Is it safe?",t1:"Library",t1s:"Search everything",t2:"Map",t3:"Books",t3s:"28 classics",t4:"Plan",t4s:"9 of 12 done",trust:"Built on open knowledge from",
+"nw-k":"It has happened here","nw-h":"Four recent days Canadians couldn’t look things up.",
+events:[["May 2022","180,000","Hydro Ottawa customers lost power in the derecho. Some waited more than a week.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
+["July 2022","12 million+","Rogers customers lost phone and internet for about a day. Interac debit went down and some 911 calls failed.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
+["April 2023","1.1 million","Hydro-Québec customers were without power at the same time after the ice storm.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
+["July 2024","8.5 million","Windows computers crashed worldwide from one faulty security update, stalling airlines, banks and hospitals.","BNN Bloomberg","https://www.bnnbloomberg.ca/business/2024/07/19/crowdstrike-and-the-global-it-outage-explained/"]],
+src:"Source: ",
+"one-k":"One download","one-h":"Download it tonight. When the power goes out, it’s all you need.","one-p":"One folder on your laptop or a USB stick. When the internet or the power goes, double-click it. Nothing to install, nothing to sign into, nothing to look up online.",
+n1:"Ask anything",n1p:"A private AI that reads the library before it answers, and shows you what it read.",n2:"Look it up",n2p:"Wikipedia, first aid, water, food, repairs and ham radio.",n3:"Find your way",n3p:"A map of all of Canada, plus your city street by street.",n4:"Make a plan",n4p:"Phone numbers, a meeting place and the 72-hour checklist, ready to print.",n5:"Pass the time",n5p:"28 public-domain classics to read offline.",
+"tr-k":"Is it safe?","tr-h":"Check every byte yourself.","tr-p":"The kit doesn’t contain the big files. The builder downloads each one from its publisher and checks it against the checksum they post beside it.",
+tr1:"Small enough to read",tr1p:"The kit is a 29 KB folder of plain scripts you can open in any text editor. No installer, no admin password, nothing left running in the background.",
+tr2:"Straight from the source",tr2p:"Every library file, the AI model and the map tools are matched against the checksum Kiwix, Hugging Face and GitHub publish beside them. A file that doesn’t match is deleted, not used.",
+tr3:"Re-check any time",tr3p:"The builder fingerprints all files when it finishes. Run verify.sh, even offline, to confirm nothing on your drive has changed since.","tr-sum":"SHA-256 of rootcellar-kit.zip","tr-how":"Check with: shasum -a 256 rootcellar-kit.zip",
+more:"More choices",allcities:"All 18 cities",canonly:"Canada only",
+"feat-k":"What’s inside","feat-h":"Everything opens in your browser.",
+b1h:"Ask a private AI",b1p:"A compact Llama 3.2 model runs on your laptop’s own processor. It looks your question up in the Library first and lists the pages it used. Nothing you type leaves the room.",b1q:"We have rice, a can of chickpeas and a camp stove. Dinner?",b1a:"Simmer the rice, then stir in the drained chickpeas with salt and any spices you have. Use a lid to save fuel.",
+b2h:"All of Canada, and your city",b2p:"Highways and towns coast to coast, plus your city down to the building: hospitals, pharmacies, community centres. From OpenStreetMap, stored locally.",
+b3h:"Library",b3p:"Wikipedia, medical articles, repair guides, Wikivoyage, ham radio and cooking Q&A, and manuals on water, food and shelter.",b3r1:"Hypothermia<small>WikiMed · Medicine</small>",b3r2:"Water purification<small>Appropedia · Survival</small>",
+b4h:"Outage plan",b4p:"Numbers written down, a meeting place, the 72-hour kit. Fill it in, print it, put it on the fridge.",b4c1:"Cash in small bills",b4c2:"Bank and medical records printed",b4c3:"Family safe word agreed",
+b5h:"Books",b5p:"28 public-domain classics, readable in the browser or on any e-reader.",
+b6h:"Nothing leaves your computer",b6p:"Rootcellar has no servers, no sign-up and no analytics. It runs on 127.0.0.1, which is your own machine, and keeps working with Wi-Fi switched off.",p1:"accounts to create",p2:"bytes sent out while you use it",p3:"forever",
+"cov-k":"Coverage","cov-h":"Maps from St. John’s to Whitehorse.","cov-p":"Every kit carries a map of the whole country, down to highways and towns. Add street-level detail for your city, or for all 18 cities below (386 MB). Anywhere else, give the builder a bounding box.",
+"size-k":"Sizes","size-h":"Pick the kit that fits your drive.","size-p":"Every size includes all six parts. Bigger kits add pictures, the full encyclopedia, a sharper model and a more detailed map. Sizes include the Canada map and one city. The builder shows the exact total before it downloads anything.",
+"get-k":"Get started","get-h":"Set it up in three steps.",s1:"Download the kit",s1p:"A 29 KB folder with the builder, the launcher, a checker and the offline pages. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Rootcellar”. Your browser opens the home page, with no network needed.",
+"l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"macOS or Linux. Windows through WSL.",
+"faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Rootcellar · Made in Canada · Fait au Canada",
+disc:"Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.",
+advice:[["Keep cash in small bills","Outage plan checklist"],["Print statements and medical records","Outage plan checklist"],["Download offline maps","Map of your city"],["Test devices without internet","Everything in the kit"],["Keep offline backups","Library, books, plan"]],
+adviceHead:["Common outage advice","Where Rootcellar covers it"],
+plans:[["pocket","Pocket","Old laptops, 8 GB USB sticks",["Most-read Wikipedia + medicine section","Survival, water, food and knot guides","Ham radio, cooking and outdoors Q&A","Wikivoyage travel guide","Llama 3.2 1B AI (2 GB of memory)","Canada map + your city","28 books"]],
+["shelf","Shelf","Most laptops",["Everything in Pocket","Top Wikipedia with pictures","WikiMed, Appropedia, iFixit","Home, garden and car repair Q&A","Llama 3.2 3B AI (4 GB of memory)","More detailed map, building-level city"]],
+["cellar","Cellar","A spare drive or desktop",["Everything in Shelf","All of English Wikipedia (text)","Wikibooks manuals, bike repair Q&A","Sharper 3B AI","Most detailed Canada map"]]],
+popular:"Recommended",gbnote:"download",nomap:"No map",
+faq:[["Is it really free?","Yes. Rootcellar is open source and everything it downloads is openly licensed: Wikipedia and OpenStreetMap under Creative Commons and ODbL, the books in the public domain, Llama 3.2 under Meta’s community licence."],
+["How does it work?","The builder downloads everything into one folder. When you open Rootcellar, three small programs start on your own computer: the library, the AI and the page that ties them together. Your browser shows it at 127.0.0.1, which is your machine, so it works with Wi-Fi off."],
+["Does the AI need the internet?","No. The model is one file that runs on your computer’s processor and needs about 2 GB of free memory (4 GB for the Shelf model). Before it answers, it searches the Library and quotes the pages it read, with links. It is small, so it can be wrong: check anything medical, and call 911 in an emergency if phones work."],
+["How do I know the download is safe?","The kit is plain scripts you can read. Every large file comes from its original publisher and is checked against the publisher’s posted checksum before it is kept. Afterwards, verify.sh re-checks every file against fingerprints taken at build time."],
+["What if the power is out too?","A charged laptop runs Rootcellar for hours, and a power bank or car charger stretches that. The printed outage plan needs no power at all."],
+["Is it available in French?","Yes. Choose Français or English + Français and the kit includes French Wikipedia. The AI answers in French. Survival and repair guides are English-only for now."],
+["Is this official government advice?","No. Rootcellar is an independent project. For local guidance, check your provincial or municipal emergency management office."],
+["Can I keep it on a USB stick?","Yes. Point the builder at the drive. Format it exFAT or APFS first, since some files are larger than 4 GB."],
+["How do I keep it current?","Run the builder again every few months. It swaps in the newest copies and skips what hasn’t changed."],
+["Why the name?","A root cellar keeps food good through winter without electricity. This keeps knowledge good through an outage without the internet."]]},
+fr:{vdl:"Téléchargement vérifié : somme SHA-256 publiée, chaque fichier comparé à sa source.",vdl2:"Téléchargement vérifié. SHA-256 :",al:"Le gouvernement du Canada vous demande d’être prêt à prendre soin de vous et de votre famille pendant au moins 72 heures.","al-src":"preparez-vous.gc.ca",pv0:"Aucun",pv0b:"Aucune",pv1:"Adresse",pv2:"Comptes",pv3:"Statistiques",pv4:"Fonctionne sans Wi-Fi",pv5:"Oui",meta:"Gratuit et libre · Fonctionne hors ligne · Français et anglais · Fait au Canada",nav1:"Contenu",nav2:"Couverture",nav3:"Formats",nav4:"FAQ",navcta:"Obtenir la trousse",badge:"Fait au Canada · Gratuit et libre",
+h1:"Quand le réseau tombe, vos réponses restent.",sub:"Rootcellar garde Wikipédia, des guides de premiers soins, les cartes du Canada et de votre ville, et un assistant IA privé sur votre propre ordinateur. Sans signal, sans nuage, sans compte.",
+cta1:"Obtenir la trousse gratuite",cta2:"Voir le contenu",f1:"Fonctionne entièrement hors ligne",f2:"Français et English",f3:"Les 13 provinces et territoires",
+"m-off":"Hors ligne","m-q":"Comment empêcher mes tuyaux de geler?","m-a0":"Si le courant est coupé en hiver :","m-a1":"Ouvrez les portes d’armoire sous les éviers sur les murs extérieurs.","m-a2":"Laissez couler un filet d’eau froide pour qu’elle circule.","m-a3":"Si le chauffage est coupé un jour ou plus, fermez l’entrée d’eau et vidangez la tuyauterie.","m-src":"Vérifié dans la Bibliothèque · Appropedia","m-h":"Hôpital le plus proche",
+nav5:"Est-ce sûr?",t1:"Bibliothèque",t1s:"Tout chercher",t2:"Carte",t3:"Livres",t3s:"28 classiques",t4:"Plan",t4s:"9 sur 12 faits",trust:"Construit à partir du savoir libre de",
+"nw-k":"C’est déjà arrivé ici","nw-h":"Quatre journées récentes où les Canadiens n’ont rien pu chercher.",
+events:[["Mai 2022","180 000","clients d’Hydro Ottawa privés de courant après le derecho. Certains ont attendu plus d’une semaine.","Hydro Ottawa","https://hydroottawa.com/en/about-us/regulatory-affairs/major-events/may-21-2022"],
+["Juillet 2022","12 millions+","clients de Rogers sans téléphone ni Internet pendant environ une journée. Interac Débit en panne et certains appels au 911 n’ont pas abouti.","CRTC","https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm"],
+["Avril 2023","1,1 million","clients d’Hydro-Québec sans courant en même temps après le verglas.","Hydro-Québec","https://news.hydroquebec.com/news/press-releases/all-quebec/april-2023-ice-storm-hydro-quebec-takes-action-to-increase-system-resilience.html"],
+["Juillet 2024","8,5 millions","d’ordinateurs Windows plantés dans le monde par une seule mise à jour de sécurité défectueuse, paralysant compagnies aériennes, banques et hôpitaux.","BNN Bloomberg","https://www.bnnbloomberg.ca/business/2024/07/19/crowdstrike-and-the-global-it-outage-explained/"]],
+src:"Source : ",
+"one-k":"Un seul téléchargement","one-h":"Téléchargez-la ce soir. Quand le courant manque, c’est tout ce qu’il vous faut.","one-p":"Un dossier sur votre portable ou une clé USB. Quand Internet ou le courant tombe, double-cliquez dessus. Rien à installer, aucun compte, rien à chercher en ligne.",
+n1:"Posez vos questions",n1p:"Une IA privée qui consulte la bibliothèque avant de répondre et montre ce qu’elle a lu.",n2:"Cherchez",n2p:"Wikipédia, premiers soins, eau, nourriture, réparations et radioamateur.",n3:"Orientez-vous",n3p:"La carte de tout le Canada, et votre ville rue par rue.",n4:"Faites un plan",n4p:"Numéros de téléphone, point de rencontre et liste des 72 heures, prêts à imprimer.",n5:"Passez le temps",n5p:"28 classiques du domaine public à lire hors ligne.",
+"tr-k":"Est-ce sûr?","tr-h":"Vérifiez chaque octet vous-même.","tr-p":"La trousse ne contient pas les gros fichiers. Le script les télécharge chez leur éditeur et vérifie chacun avec la somme de contrôle publiée à côté.",
+tr1:"Assez petit pour être lu",tr1p:"La trousse est un dossier de 29 Ko de scripts lisibles dans n’importe quel éditeur de texte. Aucun installateur, aucun mot de passe administrateur, rien qui tourne en arrière-plan.",
+tr2:"Directement de la source",tr2p:"Chaque fichier de la bibliothèque, le modèle d’IA et les outils de carte sont comparés à la somme de contrôle publiée par Kiwix, Hugging Face et GitHub. Un fichier qui ne correspond pas est supprimé, jamais utilisé.",
+tr3:"Revérifiez en tout temps",tr3p:"L’outil prend l’empreinte de chaque fichier à la fin. Lancez verify.sh, même hors ligne, pour confirmer que rien n’a changé sur votre disque.","tr-sum":"SHA-256 de rootcellar-kit.zip","tr-how":"Vérifiez avec : shasum -a 256 rootcellar-kit.zip",
+more:"Autres choix",allcities:"Les 18 villes",canonly:"Canada seulement",
+"feat-k":"Contenu","feat-h":"Tout s’ouvre dans votre navigateur.",
+b1h:"Une IA privée",b1p:"Un modèle Llama 3.2 compact tourne sur le processeur de votre portable. Il cherche d’abord dans la Bibliothèque et cite les pages utilisées. Rien ne sort de la pièce.",b1q:"On a du riz, une boîte de pois chiches et un réchaud. Pour souper?",b1a:"Faites mijoter le riz, puis ajoutez les pois chiches égouttés avec du sel et vos épices. Couvrez pour économiser le combustible.",
+b2h:"Tout le Canada, et votre ville",b2p:"Routes et villes d’un océan à l’autre, et votre ville jusqu’au bâtiment : hôpitaux, pharmacies, centres communautaires. Tiré d’OpenStreetMap, stocké sur place.",
+b3h:"Bibliothèque",b3p:"Wikipédia, articles médicaux, guides de réparation, Wikivoyage, questions-réponses sur la radio et la cuisine, et manuels sur l’eau, la nourriture et l’abri.",b3r1:"Hypothermie<small>WikiMed · Médecine</small>",b3r2:"Purification de l’eau<small>Appropedia · Survie</small>",
+b4h:"Plan en cas de panne",b4p:"Numéros notés, point de rencontre, trousse de 72 heures. Remplissez-le, imprimez-le, collez-le sur le frigo.",b4c1:"Argent comptant en petites coupures",b4c2:"Relevés bancaires et dossiers médicaux imprimés",b4c3:"Mot de passe familial convenu",
+b5h:"Livres",b5p:"28 classiques du domaine public, à lire dans le navigateur ou sur une liseuse.",
+b6h:"Rien ne quitte votre ordinateur",b6p:"Rootcellar n’a ni serveur, ni inscription, ni statistiques. Il tourne sur 127.0.0.1, c’est-à-dire votre propre machine, et fonctionne Wi-Fi coupé.",p1:"compte à créer",p2:"octet envoyé pendant l’utilisation",p3:"pour toujours",
+"cov-k":"Couverture","cov-h":"Des cartes de St. John’s à Whitehorse.","cov-p":"Chaque trousse contient la carte du pays entier, jusqu’aux routes et aux villages. Ajoutez le détail des rues de votre ville, ou des 18 villes ci-dessous (386 Mo). Ailleurs, donnez des coordonnées à l’outil.",
+"size-k":"Formats","size-h":"Choisissez la trousse qui convient à votre disque.","size-p":"Chaque format comprend les six volets. Les plus gros ajoutent les images, l’encyclopédie complète, un modèle plus fin et une carte plus détaillée. Les tailles incluent la carte du Canada et une ville. L’outil affiche le total exact avant de télécharger quoi que ce soit.",
+"get-k":"Pour commencer","get-h":"Installation en trois étapes.",s1:"Téléchargez la trousse",s1p:"Un dossier de 29 Ko avec l’outil, le lanceur, un vérificateur et les pages hors ligne. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Rootcellar ». Votre navigateur ouvre la page d’accueil, sans réseau.",
+"l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"macOS ou Linux. Windows via WSL.",
+"faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Rootcellar · Fait au Canada · Made in Canada",
+disc:"Projet indépendant. Aucune affiliation avec le gouvernement du Canada, Wikipédia, OpenStreetMap ou Mozilla. Données cartographiques © contributeurs d’OpenStreetMap.",
+advice:[["Gardez de l’argent en petites coupures","Liste du plan en cas de panne"],["Imprimez relevés et dossiers médicaux","Liste du plan en cas de panne"],["Téléchargez des cartes hors ligne","Carte de votre ville"],["Testez vos appareils sans Internet","Toute la trousse"],["Gardez des sauvegardes hors ligne","Bibliothèque, livres, plan"]],
+adviceHead:["Conseils courants en cas de panne","Où Rootcellar s’en charge"],
+plans:[["pocket","Poche","Vieux portables, clés USB de 8 Go",["Wikipédia essentiel + section médecine","Guides de survie, eau, nourriture et nœuds","Questions-réponses radio, cuisine, plein air","Guide de voyage Wikivoyage","IA Llama 3.2 1B (2 Go de mémoire)","Carte du Canada + votre ville","28 livres"]],
+["shelf","Étagère","La plupart des portables",["Tout le format Poche","Wikipédia essentiel avec images","WikiMed, Appropedia, iFixit","Réparations maison, jardin et auto","IA Llama 3.2 3B (4 Go de mémoire)","Carte plus détaillée, ville au bâtiment près"]],
+["cellar","Cave","Un disque d’appoint ou un ordinateur de bureau",["Tout le format Étagère","Tout Wikipédia (texte)","Manuels Wikibooks, réparation de vélo","IA 3B plus fine","Carte du Canada la plus détaillée"]]],
+popular:"Recommandé",gbnote:"à télécharger",nomap:"Aucune carte",
+faq:[["Est-ce vraiment gratuit?","Oui. Rootcellar est libre et tout ce qu’il télécharge est sous licence ouverte : Wikipédia et OpenStreetMap sous Creative Commons et ODbL, les livres dans le domaine public, Llama 3.2 sous la licence communautaire de Meta."],
+["Comment ça marche?","L’outil télécharge tout dans un seul dossier. Quand vous ouvrez Rootcellar, trois petits programmes démarrent sur votre ordinateur : la bibliothèque, l’IA et la page qui relie le tout. Votre navigateur l’affiche à 127.0.0.1, c’est-à-dire votre machine, donc tout fonctionne Wi-Fi coupé."],
+["L’IA a-t-elle besoin d’Internet?","Non. Le modèle est un seul fichier qui tourne sur le processeur et demande environ 2 Go de mémoire libre (4 Go pour le format Étagère). Avant de répondre, il cherche dans la Bibliothèque et cite les pages lues, avec des liens. Il est petit et peut se tromper : vérifiez tout ce qui est médical et composez le 911 en urgence si les téléphones fonctionnent."],
+["Comment savoir si le téléchargement est sûr?","La trousse est faite de scripts lisibles. Chaque gros fichier vient de son éditeur d’origine et est comparé à la somme de contrôle publiée avant d’être conservé. Ensuite, verify.sh revérifie chaque fichier contre les empreintes prises à la fin."],
+["Et si le courant est coupé aussi?","Un portable chargé fait tourner Rootcellar pendant des heures, plus longtemps avec une batterie externe ou un chargeur d’auto. Le plan imprimé, lui, n’a besoin d’aucune électricité."],
+["Est-ce offert en français?","Oui. Choisissez Français ou English + Français et la trousse inclut Wikipédia en français. L’IA répond en français. Les guides de survie et de réparation sont en anglais pour l’instant."],
+["Est-ce un avis officiel du gouvernement?","Non. Rootcellar est un projet indépendant. Pour des consignes locales, consultez le bureau de gestion des urgences de votre province ou municipalité."],
+["Puis-je la garder sur une clé USB?","Oui. Indiquez la clé à l’outil. Formatez-la d’abord en exFAT ou APFS, car certains fichiers dépassent 4 Go."],
+["Comment la garder à jour?","Relancez l’outil aux quelques mois. Il remplace les copies par les plus récentes et saute ce qui n’a pas changé."],
+["Pourquoi ce nom?","Un caveau à légumes (root cellar) garde la nourriture tout l’hiver sans électricité. Rootcellar garde le savoir pendant une panne, sans Internet."]]}
+};
+
+// Province rows: code, EN name, FR name, [[slug, city]]
+const PROV = [
+  ["NL","Newfoundland and Labrador","Terre-Neuve-et-Labrador",[["stjohns","St. John’s"]]],
+  ["PE","Prince Edward Island","Île-du-Prince-Édouard",[["charlottetown","Charlottetown"]]],
+  ["NS","Nova Scotia","Nouvelle-Écosse",[["halifax","Halifax"]]],
+  ["NB","New Brunswick","Nouveau-Brunswick",[["fredericton","Fredericton"]]],
+  ["QC","Quebec","Québec",[["montreal","Montréal"],["quebec","Québec"]]],
+  ["ON","Ontario","Ontario",[["ottawa","Ottawa"],["toronto","Toronto"]]],
+  ["MB","Manitoba","Manitoba",[["winnipeg","Winnipeg"]]],
+  ["SK","Saskatchewan","Saskatchewan",[["regina","Regina"],["saskatoon","Saskatoon"]]],
+  ["AB","Alberta","Alberta",[["calgary","Calgary"],["edmonton","Edmonton"]]],
+  ["BC","British Columbia","Colombie-Britannique",[["vancouver","Vancouver"],["victoria","Victoria"]]],
+  ["YT","Yukon","Yukon",[["whitehorse","Whitehorse"]]],
+  ["NT","Northwest Territories","Territoires du Nord-Ouest",[["yellowknife","Yellowknife"]]],
+  ["NU","Nunavut","Nunavut",[["iqaluit","Iqaluit"]]]
+];
+// Download totals in GB with a Canada + Ottawa map, from build.sh dry runs on 2026-12-16 (books add ~28 MB).
+const GB = {en:{pocket:4.0,shelf:21.1,cellar:68.4},fr:{pocket:3.0,shelf:18.4,cellar:27.6},both:{pocket:4.5,shelf:25.9,cellar:80.9}};
+// Map sizes in MB, measured from the Protomaps build of 2026-12-16. Canada by tier; cities at street (z14) and building (z15) detail.
+const CAN = {pocket:104, shelf:277, cellar:645};
+const CITY = {ottawa:[20,51],toronto:[22,58],montreal:[22,61],quebec:[6,14],vancouver:[24,58],victoria:[4,9],calgary:[15,39],edmonton:[14,32],regina:[3,7],saskatoon:[3,8],winnipeg:[8,18],halifax:[5,12],fredericton:[2,4],charlottetown:[2,3],stjohns:[3,5],whitehorse:[2,3],yellowknife:[1,2],iqaluit:[1,1],cities:[156,386]};
+const mapMB = (tier, c) => c === "none" ? 0 : CAN[tier] + (c === "canada" ? 0 : CITY[c][tier === "pocket" ? 0 : 1]);
+const total = (lang, tier, c) => Math.round((GB[lang][tier] - mapMB(tier, "ottawa") / 1024 + mapMB(tier, c) / 1024) * 10) / 10;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+let L = "en";
+try { L = localStorage.getItem("rc-lang") || ((navigator.language || "").slice(0,2) === "fr" ? "fr" : "en"); } catch { L = "en"; }
+
+
+const fmt = n => L === "fr" ? String(n).replace(".", ",") + " Go" : n + " GB";
+
+function update(){
+  const tier = $("tier").value, lang = $("klang").value, city = $("region").value, usb = $("dest").value;
+  $("cmd").innerHTML = `<span class="p">$</span> cd ~/Downloads/rootcellar-kit\n<span class="p">$</span> ./build.sh --tier ${esc(tier)} --lang ${esc(lang)} --region ${esc(city === "none" || city === "canada" ? city : "canada," + city)}` +
+    (usb ? ` \\\n    --dest /Volumes/USB/Rootcellar` : "");
+  $("est").textContent = "≈ " + fmt(total(lang, tier, city));
+}
+
+function render(){
+  { const z = $("zipsum"); if (z) $("zipshort").textContent = z.textContent.trim().slice(0, 16) + "…"; }
+  $("alert").href = L === "fr" ? "https://www.preparez-vous.gc.ca/cnt/rsrcs/vds/72hrs-fr.aspx" : "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html";
+  const t = T[L];
+  document.documentElement.lang = L === "fr" ? "fr-CA" : "en-CA";
+  document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t] != null) e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll("[data-t-html]").forEach(e => { if (t[e.dataset.tHtml] != null) e.innerHTML = t[e.dataset.tHtml]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
+
+  $("prov").innerHTML = PROV.map(([code,en,fr,cities]) =>
+    `<div><span class="code">${code}</span><span class="nm">${esc(L === "fr" ? fr : en)}</span><span class="cities">${
+      cities.map(([s,n]) => `<button class="chip" type="button" data-city="${s}">${esc(n)}</button>`).join("")}</span></div>`).join("");
+
+  const lang = $("klang").value;
+  $("plans").innerHTML = t.plans.map(([k,n,fit,items]) =>
+    `<div class="plan${k === "shelf" ? " hot" : ""}">${k === "shelf" ? `<span class="tag">${esc(t.popular)}</span>` : ""}
+      <h3>${esc(n)}</h3><div class="gb">≈ ${esc(fmt(GB[lang][k]))} <small>${esc(t.gbnote)}</small></div>
+      <ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><div class="fit">${esc(fit)}</div></div>`).join("");
+
+  $("events").innerHTML = t.events.map(([d,n,txt,src,url]) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener"><time>${esc(d)}</time><b>${esc(n)}</b><span>${esc(txt)}</span><small>${esc(t.src + src)}</small></a>`).join("");
+
+  $("faqs").innerHTML = t.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  const tierV = $("tier").value || "shelf", cityV = $("region").value || "ottawa";
+  $("tier").innerHTML = t.plans.map(([k,n]) => `<option value="${k}">${esc(n)}</option>`).join("");
+  $("tier").value = tierV;
+  $("region").innerHTML = PROV.map(([code,en,fr,cities]) =>
+    `<optgroup label="${esc(L === "fr" ? fr : en)}">${cities.map(([s,n]) => `<option value="${s}">${esc(n)}</option>`).join("")}</optgroup>`).join("")
+    + `<optgroup label="${esc(t.more)}"><option value="cities">${esc(t.allcities)}</option><option value="canada">${esc(t.canonly)}</option><option value="none">${esc(t.nomap)}</option></optgroup>`;
+  $("region").value = cityV;
+  update();
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  L = b.dataset.lang; try { localStorage.setItem("rc-lang", L); } catch {}
+  render();
+}));
+["tier","region","dest"].forEach(id => $(id).addEventListener("change", update));
+$("klang").addEventListener("change", render);
+$("prov").addEventListener("click", e => {
+  const c = e.target.closest("[data-city]"); if (!c) return;
+  $("region").value = c.dataset.city; update(); $("get").scrollIntoView();
+});
+$("copy").addEventListener("click", async () => {
+  const b = $("copy"), txt = $("cmd").textContent.replace(/^\$ /gm, "");
+  try { await navigator.clipboard.writeText(txt); b.textContent = T[L].copied; }
+  catch { b.textContent = "⌘C"; }
+  setTimeout(() => b.textContent = T[L].copy, 1800);
+});
+render();
+}
+</script>
+</body>
+</html>

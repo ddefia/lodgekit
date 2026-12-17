@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books · Rootcellar</title>
+<link rel="stylesheet" href="shelf.css">
+<style>
+  .head{padding:40px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .head h1{font-size:44px}
+  .head input{max-width:320px}
+  .spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .book{background:var(--glass);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px 12px 12px 6px;padding:16px 14px;min-height:150px;display:flex;flex-direction:column}
+  .book h3{font-size:18px;line-height:1.2}
+  .book .by{color:var(--ink-2);font-size:13px;margin-top:4px;flex:1}
+  .book .links{display:flex;gap:10px;font:12px var(--mono);margin-top:12px}
+  .reader{position:fixed;inset:0;background:var(--paper);display:none;flex-direction:column;z-index:10}
+  .reader .rbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}
+  .reader pre{flex:1;overflow:auto;margin:0;padding:32px max(24px,calc(50% - 340px));white-space:pre-wrap;font:19px/1.65 var(--serif)}
+  .empty{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Rootcellar</b><br><small>books</small></span>
+  </a>
+  <nav class="crumbs"><a href="index.html">← Shelf</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Public domain · Project Gutenberg</div><h1>Long-evening books</h1></div>
+    <input id="f" placeholder="Filter by title or author">
+  </div>
+  <div class="spines" id="list"></div>
+  <p class="empty" id="empty" hidden>No books packed yet. Run build.sh to stock the shelf.</p>
+</main>
+<div class="reader" id="reader">
+  <div class="rbar"><b id="rt"></b><button class="btn ghost" onclick="closeR()">Close</button></div>
+  <pre id="rtext"></pre>
+</div>
+<footer class="bot"><div class="wrap">EPUB files open in Apple Books, Calibre, or any e-reader. Text files open right here.</div></footer>
+<script src="books/books.js"></script>
+<script>
+const books = window.ROOTCELLAR_BOOKS || [];
+const colors = ['#8e2335','#4f5d2f','#b86f1c','#5b4636','#2a1d14','#3b5a6b'];
+const list = document.getElementById('list');
+function render(q='') {
+  q = q.toLowerCase();
+  list.innerHTML = '';
+  books.filter(b => (b.title + ' ' + b.author).toLowerCase().includes(q)).forEach((b, i) => {
+    const el = document.createElement('div');
+    el.className = 'book'; el.style.setProperty('--c', colors[b.id % colors.length]);
+    el.innerHTML = `<h3></h3><div class="by"></div><div class="links"><a href="#" data-read>read</a><a href="books/${b.file}.epub" download>epub</a></div>`;
+    el.querySelector('h3').textContent = b.title;
+    el.querySelector('.by').textContent = b.author;
+    el.querySelector('[data-read]').onclick = e => { e.preventDefault(); read(b); };
+    list.appendChild(el);
+  });
+}
+async function read(b) {
+  document.getElementById('rt').textContent = b.title;
+  const pre = document.getElementById('rtext');
+  pre.textContent = 'Opening…';
+  document.getElementById('reader').style.display = 'flex';
+  try { pre.textContent = await (await fetch('books/' + b.file + '.txt')).text(); pre.scrollTop = 0; }
+  catch { pre.textContent = 'This browser blocks reading files from disk. Start Rootcellar with start.sh, or open the EPUB instead.'; }
+}
+function closeR(){ document.getElementById('reader').style.display = 'none'; }
+document.getElementById('f').oninput = e => render(e.target.value);
+document.getElementById('empty').hidden = books.length > 0;
+render();
+</script>
+</body>
+</html>

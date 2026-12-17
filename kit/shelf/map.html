@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map · Rootcellar</title>
+<link rel="stylesheet" href="shelf.css">
+<link rel="stylesheet" href="maps/lib/maplibre-gl.css">
+<style>
+  html,body{height:100%}
+  body{display:flex;flex-direction:column}
+  #map{flex:1;min-height:0}
+  .msg{position:absolute;inset:auto 16px 16px 16px;max-width:520px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:none;font-size:14px}
+  .bar{display:flex;gap:8px;align-items:center}
+  .bar select{width:auto;padding:6px 10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Rootcellar</b><br><small>map · offline</small></span>
+  </a>
+  <div class="bar">
+    <select id="region" aria-label="Area"></select>
+    <select id="flavor" aria-label="Map style"><option value="light">Light</option><option value="grayscale">Print</option><option value="dark">Night</option></select>
+    <a class="btn ghost" href="index.html">← Shelf</a>
+  </div>
+</div></header>
+<div id="map"></div>
+<div class="msg" id="msg"></div>
+
+<script src="maps/lib/maplibre-gl.js"></script>
+<script src="maps/lib/pmtiles.js"></script>
+<script src="maps/lib/basemaps.js"></script>
+<script>
+const msg = t => { const m = document.getElementById('msg'); m.innerHTML = t; m.style.display = 'block'; };
+const base = new URL('.', location.href).href;
+
+if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
+  msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.');
+} else if (location.protocol === 'file:') {
+  msg('The map needs Rootcellar running. Start it with <b>start.sh</b> (or “Open Rootcellar.command” on a Mac).');
+} else {
+  maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+  fetch('maps/regions.json').then(r => r.json()).then(regions => {
+    const sel = document.getElementById('region');
+    // Cities first (most detail), Canada last as the overview.
+    regions.sort((a, b) => (a.name === 'canada') - (b.name === 'canada'));
+    sel.innerHTML = regions.map((r, i) => '<option value="' + i + '">' + r.label + '</option>').join('');
+    let cur = regions[0], flavor = 'light';
+    const style = () => ({
+      version: 8,
+      glyphs: base + 'maps/assets/fonts/{fontstack}/{range}.pbf',
+      sprite: base + 'maps/assets/sprites/v4/' + flavor,
+      sources: { protomaps: { type: 'vector', url: 'pmtiles://' + base + 'maps/' + cur.name + '.pmtiles',
+        attribution: '© OpenStreetMap contributors · Protomaps' } },
+      layers: basemaps.layers('protomaps', basemaps.namedFlavor(flavor), { lang: document.documentElement.lang === 'fr' ? 'fr' : 'en' })
+    });
+    const map = new maplibregl.Map({ container: 'map', style: style(), hash: true });
+    map.addControl(new maplibregl.NavigationControl());
+    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }));
+    const fit = () => map.fitBounds([[cur.bbox[0], cur.bbox[1]], [cur.bbox[2], cur.bbox[3]]], { padding: 20, duration: 0 });
+    map.setMaxZoom(cur.maxzoom + 2);
+    if (!location.hash) fit();
+    sel.onchange = () => { cur = regions[+sel.value]; map.setMaxZoom(cur.maxzoom + 2); map.setStyle(style()); fit(); };
+    document.getElementById('flavor').onchange = e => { flavor = e.target.value; map.setStyle(style()); };
+    map.on('error', () => msg('Some map tiles could not be read. Is Rootcellar running?'));
+  }).catch(() => msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.'));
+}
+</script>
+</body>
+</html>

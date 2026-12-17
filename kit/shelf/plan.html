@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outage plan · Rootcellar</title>
+<link rel="stylesheet" href="shelf.css">
+<style>
+  .head{padding:40px 0 8px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .head h1{font-size:44px}
+  .head p{color:var(--ink-2);max-width:56ch;margin:8px 0 0}
+  section.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px;break-inside:avoid}
+  section.card h2{font-size:24px;margin-bottom:4px}
+  section.card .sub{color:var(--ink-2);font-size:14px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse}
+  td{padding:4px 4px 4px 0;vertical-align:top}
+  td input{padding:8px 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+  .checks label:last-child{border:0}
+  .checks input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--beet)}
+  .checks small{display:block;color:var(--ink-2)}
+  .word{border:2px dashed var(--beet);border-radius:12px;padding:16px;margin-top:6px}
+  .word b{color:var(--beet)}
+  .meter{font:12px var(--mono);color:var(--ink-2)}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  @media print{ section.card{border:1px solid #999;background:#fff} input{border:0;border-bottom:1px solid #999;border-radius:0;background:#fff} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Rootcellar</b><br><small>outage plan</small></span>
+  </a>
+  <nav class="crumbs"><a href="index.html">← Shelf</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Fill in once · print · stick on the fridge</div>
+      <h1>Our outage plan</h1>
+      <p>Everything you type stays in this browser on this computer. Nothing is uploaded. When it's done, print two copies: one for the fridge, one for the glovebox.</p>
+    </div>
+    <div class="noprint" style="display:flex;gap:8px">
+      <button class="btn ghost" onclick="if(confirm('Clear everything on this page?')){localStorage.removeItem(KEY);location.reload()}">Clear</button>
+      <button class="btn" onclick="print()">Print</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Who lives here</h2>
+    <p class="sub">Names, plus anything a stranger helping you would need to know (medications, allergies, mobility, pets).</p>
+    <table id="people"></table>
+  </section>
+
+  <section class="card">
+    <h2>Numbers, written down</h2>
+    <p class="sub">Your phone's contacts won't help if the phone is dead. Copy the important ones here.</p>
+    <table id="phones"></table>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Where we meet</h2>
+      <p class="sub">If you're apart and can't call, everyone goes here.</p>
+      <table id="meet"></table>
+    </section>
+    <section class="card">
+      <h2>Family safe word</h2>
+      <p class="sub">A word only your family knows, used to prove a call or message is really from them. Scammers can fake a voice.</p>
+      <div class="word"><b>Don't type it here.</b> Agree on it out loud, at the kitchen table. Never text it, email it, or save it on a device.</div>
+    </section>
+  </div>
+
+  <section class="card" id="before">
+    <h2>Before it happens</h2>
+    <p class="sub">Do these on a quiet weekend. <span class="meter" data-meter="before"></span></p>
+    <div class="checks" data-list="before"></div>
+  </section>
+
+  <section class="card">
+    <h2>The 72-hour kit</h2>
+    <p class="sub">Enough for every person in the house to manage on their own for three days. <span class="meter" data-meter="kit"></span></p>
+    <div class="checks" data-list="kit"></div>
+  </section>
+
+  <section class="card">
+    <h2>When it happens</h2>
+    <p class="sub">Read this one when you're stressed. Short on purpose.</p>
+    <div class="checks" data-list="during"></div>
+  </section>
+</main>
+
+<footer class="bot"><div class="wrap">Rootcellar outage plan · a starting point, not official guidance. Check your provincial or municipal emergency office for local advice.</div></footer>
+
+<script>
+const KEY = 'rootcellar.plan.v1';
+const S = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+function rows(id, cols, defaults) {
+  const t = document.getElementById(id);
+  defaults.forEach((d, r) => {
+    const tr = document.createElement('tr');
+    cols.forEach((c, i) => {
+      const td = document.createElement('td'), inp = document.createElement('input');
+      const k = `${id}.${r}.${i}`;
+      inp.placeholder = c; inp.value = S[k] ?? (d[i] || '');
+      inp.oninput = () => { S[k] = inp.value; save(); };
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+}
+rows('people', ['Name', 'Medications / allergies / needs'], [[],[],[],[],[]]);
+rows('phones', ['Who', 'Number', 'Notes'], [
+  ['Emergency', '911', 'Police, fire, ambulance'], ['Power utility (outage line)'], ['Water / gas utility'],
+  ['Family doctor'], ['Pharmacy'], ['Out-of-town contact', '', 'Everyone checks in with this person'],
+  ['Work'], ['School / daycare'], ['Neighbour'], ['Insurance (policy #)'], ['Vet']
+]);
+rows('meet', ['Place', 'Address / landmark'], [['Right outside home'], ['In the neighbourhood'], ['Out of town']]);
+
+const LISTS = {
+  before: [
+    ['Keep cash in small bills', '$20s and smaller. Card machines and ATMs go down with the network.'],
+    ['Print bank statements and medical records', 'Latest statement per account, prescriptions, vaccination records, health card copies.'],
+    ['Print this plan and the phone list', 'Two copies. One on the fridge, one in the car.'],
+    ['Back up important files offline', 'Photos, documents, passwords export, onto a USB drive kept in a drawer.'],
+    ['Print 2FA backup codes', 'If your phone dies you can still get into email and banking.'],
+    ['Keep physical keys', 'Spare house and car keys, in case smart locks or fobs fail.'],
+    ['Backup power', 'Charged power banks, a car charger, spare batteries for flashlights and radio.'],
+    ['Test your devices offline', 'Turn wifi off for an evening. What stops working? Fix that now.'],
+    ['Download offline maps on your phone', 'And open this kit\'s map once to check it covers where you live.'],
+    ['Agree on the family safe word', 'Out loud. See above.'],
+    ['Know your neighbours', 'Who is elderly, who has a generator, who has medical training.'],
+    ['Fill the car\'s tank above half', 'Gas pumps need power too.'],
+  ],
+  kit: [
+    ['Water', '4 L per person per day: 2 to drink, 2 to cook and wash. Three days\' worth.'],
+    ['Food that keeps', 'Canned and dry food for three days. Plus a manual can opener.'],
+    ['Flashlight + headlamp', 'With spare batteries. Candles are a fire risk.'],
+    ['Radio', 'Wind-up or battery. Your best source of news when the internet is down.'],
+    ['First-aid kit'],
+    ['Medications', 'A week of prescriptions if you can, plus copies of the prescriptions.'],
+    ['Copies of ID and documents', 'In a waterproof bag.'],
+    ['Cash', 'See above.'],
+    ['Phone charger + power bank'],
+    ['Warm layers and blankets', 'Winter outages get cold fast.'],
+    ['Whistle', 'To signal for help.'],
+    ['Hygiene', 'Toilet paper, wipes, garbage bags, hand sanitizer.'],
+    ['Pet supplies', 'Food, water, leash, carrier.'],
+    ['Baby supplies', 'Formula, diapers, if relevant.'],
+  ],
+  during: [
+    ['Check everyone is okay', 'Then check on the neighbours you listed.'],
+    ['Don\'t keep retrying failed payments', 'You can be charged twice when systems come back. Note what failed and wait.'],
+    ['Be suspicious of urgent messages', 'Outages bring scams. Ask for the safe word. Banks and government won\'t ask for codes.'],
+    ['Save your phone battery', 'Low-power mode, brightness down, texts over calls.'],
+    ['Turn on the radio', 'Local stations carry official instructions.'],
+    ['Unplug sensitive electronics', 'Power can surge when it comes back.'],
+    ['Keep the fridge closed', 'Food stays cold about 4 hours; a full freezer about 48.'],
+    ['Never run a generator or BBQ indoors', 'Carbon monoxide kills. Outside, away from windows.'],
+    ['Open Rootcellar', 'Look it up in the Library, ask the model, find the nearest hospital on the map.'],
+  ]
+};
+document.querySelectorAll('[data-list]').forEach(box => {
+  const name = box.dataset.list;
+  LISTS[name].forEach(([t, d], i) => {
+    const k = `${name}.${i}`, l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox"><span><b></b><small></small></span>`;
+    l.querySelector('b').textContent = t; l.querySelector('small').textContent = d || '';
+    const cb = l.querySelector('input'); cb.checked = !!S[k];
+    cb.onchange = () => { S[k] = cb.checked; save(); meter(name); };
+    box.appendChild(l);
+  });
+  meter(name);
+});
+function meter(name) {
+  const m = document.querySelector(`[data-meter="${name}"]`); if (!m) return;
+  const n = LISTS[name].filter((_, i) => S[`${name}.${i}`]).length;
+  m.textContent = `${n} of ${LISTS[name].length} done`;
+}
+</script>
+</body>
+</html>

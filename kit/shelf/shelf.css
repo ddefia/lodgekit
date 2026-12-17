@@ -1,0 +1,39 @@
+/* Rootcellar shelf — offline, system fonts only, no network requests. */
+:root{
+  --paper:#f6f5f2; --paper-2:#efede8; --ink:#111214; --ink-2:#585b61; --line:#e7e5e0;
+  --beet:#d52b1e; --moss:#4f5d2f; --amber:#f5a524; --glass:#ffffff;
+  --serif: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);padding:18px 0}
+header.top .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.brand b{font:700 20px/1 var(--serif);letter-spacing:-.02em}
+.brand small{font:12px var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.12em}
+nav.crumbs a{font-size:14px;color:var(--ink-2);text-decoration:none;margin-left:18px}
+nav.crumbs a:hover{color:var(--beet)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;margin:0}
+.eyebrow{font:600 14px var(--sans);color:var(--beet)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:8px;font:600 14px var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--beet);border-color:var(--beet);color:#fff}
+.btn{border-radius:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.dot{width:8px;height:8px;border-radius:50%;background:#b9ab93}
+.dot.on{background:#3f8f3a;box-shadow:0 0 0 3px #3f8f3a22}
+.dot.off{background:#c0392b}
+input,textarea,select{font:inherit;color:inherit;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+footer.bot{border-top:1px solid var(--line);margin-top:64px;padding:20px 0;color:var(--ink-2);font-size:13px}
+@media print{
+  header.top,footer.bot,.noprint{display:none!important}
+  body{background:#fff}
+}
