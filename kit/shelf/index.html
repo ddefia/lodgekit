@@ -9,25 +9,26 @@
   .intro{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
   .intro h1{font-size:clamp(30px,4vw,40px);line-height:1.1}
   .intro p{color:var(--ink-2);margin:10px 0 0;max-width:56ch}
-  .status{display:flex;flex-wrap:wrap;gap:8px}
+  .status{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2)}
+  .st{display:inline-flex;align-items:center;gap:6px}
 
   /* search / ask */
-  .finder{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px #0000000a}
-  .modes{display:inline-flex;background:var(--paper-2);border-radius:10px;padding:3px;margin-bottom:14px}
-  .modes button{border:0;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 14px;border-radius:8px;cursor:pointer}
-  .modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #00000014}
+  .finder{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px;}
+  .modes{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .modes button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 0;cursor:pointer}
+  .modes button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
   .finder form{display:flex;gap:10px}
   .finder input{font-size:17px;padding:13px 14px}
   .finder .btn{padding:0 20px;white-space:nowrap}
   .help{font-size:14px;color:var(--ink-2);margin:10px 0 0}
-  .tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;font-size:13px;color:var(--ink-2)}
-  .tries button{font:13px var(--sans);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink)}
-  .tries button:hover{border-color:var(--ink-2)}
+  .tries{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;align-items:center;font-size:13px;color:var(--ink-2)}
+  .tries button{font:13px var(--sans);border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#b9b6ae}
+  .tries button:hover{text-decoration-color:var(--ink)}
   .answer{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
   .answer .out{white-space:pre-wrap;font-size:16px;line-height:1.6;max-width:72ch}
   .answer .srch{font:600 13px var(--sans);color:var(--ink-2);margin:16px 0 8px}
   .src{display:flex;flex-direction:column;gap:6px}
-  .src a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:baseline}
+  .src a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:9px 12px;display:flex;gap:10px;align-items:baseline}
   .src a:hover{border-color:var(--ink-2)}
   .src a b{font:600 12px var(--mono);color:var(--beet)}
   .src a span{color:var(--ink-2);font-size:13px;margin-left:auto;white-space:nowrap}
@@ -38,37 +39,37 @@
   .sec-h h2{font-size:22px}
   .sec-h p{margin:0;color:var(--ink-2);font-size:14px}
 
-  .coll{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .coll{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
   .coll .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px}
   .coll .row+.row{border-top:1px solid var(--line)}
-  .coll img{width:40px;height:40px;border-radius:8px;background:var(--paper-2)}
+  .coll img{width:40px;height:40px;border-radius:3px;background:var(--paper-2)}
   .coll h3{font-size:16px;letter-spacing:-.01em}
   .coll p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
   .coll .n{font:12px var(--mono);color:var(--ink-2);margin-top:4px}
   .coll .empty{padding:18px;color:var(--ink-2);font-size:14px}
 
-  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .sos{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 18px;border-radius:12px;background:#fdecea;border:1px solid #f4c7c2;text-decoration:none}
+  .tools{border-top:1px solid var(--line)}
+  .sos{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--beet);text-decoration:none}
   .sos b{color:var(--beet)}
   .sos span{font-size:15px}
   .sos em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
-  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tool{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
   .tool h3{font-size:18px}
-  .tool .what{color:var(--ink-2);font-size:14px;margin:6px 0 12px}
-  .tool ol{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.55;flex:1}
+  .tool .what{color:var(--ink-2);font-size:14px;margin:0 0 8px}
+  .tool ol{margin:0 0 8px;padding-left:18px;font-size:14px;line-height:1.55}
   .tool ol li+li{margin-top:4px}
-  .tool .meta{font:12px var(--mono);color:var(--ink-2);margin-bottom:12px}
-  .tool .btn{align-self:flex-start}
+  .tool .meta{font-size:13px;color:var(--ink-2)}
+  .tool h3{padding-top:2px}
 
-  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-size:14px;color:var(--ink-2)}
-  .facts b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .facts{border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .facts>div{padding:10px 0;border-bottom:1px solid var(--line)}
+  .facts b{color:var(--ink);font-weight:600;margin-right:6px}
   .facts code{font:12.5px var(--mono);color:var(--ink)}
 
-  @media (max-width:860px){.facts{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){
     .finder{padding:16px}.finder form{flex-direction:column}.finder .btn{padding:12px}
     .coll .row{grid-template-columns:36px minmax(0,1fr)}.coll img{width:34px;height:34px}.coll .row .btn{grid-column:2;justify-self:start}
-    .facts{grid-template-columns:1fr}
+    .tool{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -84,13 +85,13 @@
 <main class="wrap">
   <section class="intro">
     <div>
-      <h1>Look it up, find your way, ask a question.</h1>
-      <p>Everything here is stored on this computer and works with Wi-Fi off. Keep the Lodge window open while you use it; closing it stops Lodge.</p>
+      <h1>Everything here works with Wi-Fi off.</h1>
+      <p>It is all stored on this computer. Keep the Lodge window open while you use it; closing it stops Lodge.</p>
     </div>
     <div class="status" aria-live="polite">
-      <span class="pill"><span class="dot" id="s-lib"></span><span id="t-lib">Library</span></span>
-      <span class="pill"><span class="dot" id="s-ask"></span><span id="t-ask">AI</span></span>
-      <span class="pill"><span class="dot" id="s-map"></span><span id="t-map">Map</span></span>
+      <span class="st"><span class="dot" id="s-lib"></span><span id="t-lib">Library</span></span>
+      <span class="st"><span class="dot" id="s-ask"></span><span id="t-ask">AI</span></span>
+      <span class="st"><span class="dot" id="s-map"></span><span id="t-map">Map</span></span>
     </div>
   </section>
 
@@ -127,45 +128,45 @@
     <div class="tools">
       <div class="tool">
         <h3>Map</h3>
-        <p class="what">All of Canada, with street detail for the areas you packed.</p>
+        <div><p class="what">All of Canada, with street detail for the areas you packed.</p>
         <ol>
           <li>Pick an area from the list above the map.</li>
           <li>Drag to move. Scroll, pinch or use + and − to zoom.</li>
           <li>Type a street or place in Find, or tap Hospitals or Pharmacies to list the ones nearby.</li>
         </ol>
-        <div class="meta" id="regionline">Areas: loading…</div>
-        <a class="btn" href="map.html">Open the map</a>
+        <div class="meta" id="regionline">Areas: loading…</div></div>
+        <a class="btn ghost" href="map.html">Open the map</a>
       </div>
       <div class="tool">
         <h3>Outage plan</h3>
-        <p class="what">Your household's numbers, meeting places and 72-hour checklist.</p>
+        <div><p class="what">Your household's numbers, meeting places and 72-hour checklist.</p>
         <ol>
           <li>Fill it in now. It saves on this computer as you type.</li>
           <li>Print two copies: one for the fridge, one for the car.</li>
           <li>Work through the "Before it happens" checklist.</li>
         </ol>
-        <div class="meta">Nothing is uploaded</div>
-        <a class="btn" href="plan.html">Open the plan</a>
+        <div class="meta">Nothing is uploaded</div></div>
+        <a class="btn ghost" href="plan.html">Open the plan</a>
       </div>
       <div class="tool">
         <h3>Books</h3>
-        <p class="what">Public-domain classics from Project Gutenberg.</p>
+        <div><p class="what">Public-domain classics from Project Gutenberg.</p>
         <ol>
           <li>Choose Read to open a book in the browser.</li>
           <li>Or choose EPUB and open it in Apple Books, Calibre or an e-reader.</li>
         </ol>
-        <div class="meta" id="bookline">Books: loading…</div>
-        <a class="btn" href="books.html">Open the books</a>
+        <div class="meta" id="bookline">Books: loading…</div></div>
+        <a class="btn ghost" href="books.html">Open the books</a>
       </div>
       <div class="tool">
         <h3>Games</h3>
-        <p class="what">Sudoku and solitaire, for the long evenings.</p>
+        <div><p class="what">Sudoku and solitaire.</p>
         <ol>
           <li>Pick a game at the top of the page.</li>
-          <li>Your place is saved, so you can stop any time.</li>
+          <li>Leave whenever you like; the game is there when you come back.</li>
         </ol>
-        <div class="meta">Uses almost no battery</div>
-        <a class="btn" href="games.html">Play</a>
+        <div class="meta">Your place is saved</div></div>
+        <a class="btn ghost" href="games.html">Play</a>
       </div>
     </div>
   </section>
@@ -173,7 +174,6 @@
   <section class="sec" aria-labelledby="know-h">
     <div class="sec-h"><h2 id="know-h">Good to know</h2></div>
     <div class="facts">
-      <div><b>No internet needed</b>Turn Wi-Fi off and everything here still works, including the AI.</div>
       <div><b>Private</b>Nothing you search, ask or type leaves this computer. No account, no tracking.</div>
       <div><b>Save battery</b>Dim the screen and close other apps. The AI uses the most power.</div>
       <div><b>Check the files</b>Run <code>bash verify.sh</code> in the Lodge folder to confirm nothing has changed.</div>
@@ -235,7 +235,7 @@ const setMode = m => {
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
   const c = MODES[m];
   $('q').placeholder = c.ph; $('q').setAttribute('aria-label', c.ph); $('go').textContent = c.btn; $('help').textContent = c.help;
-  $('tries').innerHTML = '<span>Try:</span>' + c.tries.map(t => `<button type="button">${esc(t)}</button>`).join('');
+  $('tries').innerHTML = '<span>Try</span>' + c.tries.map(t => `<button type="button">${esc(t)}</button>`).join('');
   $('q').focus();
 };
 document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));

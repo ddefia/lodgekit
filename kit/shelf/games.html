@@ -9,9 +9,9 @@
   .head{padding:32px 0 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
   .head h1{font-size:36px}
   .head p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
-  .tabs{display:inline-flex;background:var(--paper-2);border-radius:10px;padding:3px}
-  .tabs button{border:0;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 16px;border-radius:8px;cursor:pointer}
-  .tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #00000014}
+  .tabs{display:flex;gap:24px;border-bottom:1px solid var(--line)}
+  .tabs button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:600 14px var(--sans);color:var(--ink-2);padding:8px 0;cursor:pointer}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
   .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
   .bar select{width:auto;padding:8px 10px}
   .bar .status{margin-left:auto;font-size:14px;color:var(--ink-2)}
@@ -19,7 +19,7 @@
   [hidden]{display:none!important}
 
   /* sudoku */
-  .sud{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,468px);aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card);user-select:none}
+  .sud{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,468px);aspect-ratio:1;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--card);user-select:none}
   .sud div{display:flex;align-items:center;justify-content:center;font:500 clamp(17px,5vw,24px)/1 var(--sans);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;color:#2457c5}
   .sud div.given{color:var(--ink);font-weight:700;cursor:default}
   .sud div:nth-child(9n+3),.sud div:nth-child(9n+6){border-right:2px solid var(--ink)}
@@ -27,15 +27,15 @@
   .sud div.peer{background:#f3f2ee}.sud div.same{background:#e8eefb}.sud div.sel{background:#d5e1fa}
   .sud div.bad{color:var(--beet);background:#fdecea}
   .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,468px);margin-top:12px}
-  .pad button{font:600 18px var(--sans);padding:10px 0;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+  .pad button{font:600 18px var(--sans);padding:10px 0;border:1px solid var(--line);background:var(--card);border-radius:3px;cursor:pointer}
   .pad button:hover{border-color:var(--ink)}
 
   /* solitaire */
   .sol{--gap:min(1.6vw,12px);--w:min(calc((100vw - 48px - 6 * var(--gap)) / 7),92px);--h:calc(var(--w)*1.4);user-select:none}
   .row{display:grid;grid-template-columns:repeat(7,var(--w));gap:var(--gap);margin-bottom:calc(var(--gap)*1.6)}
-  .slot{width:var(--w);height:var(--h);border-radius:8px;border:1.5px dashed #c9c6bf;position:relative}
+  .slot{width:var(--w);height:var(--h);border-radius:3px;border:1.5px dashed #c9c6bf;position:relative}
   .col{position:relative;min-height:var(--h)}
-  .card{position:absolute;left:0;width:var(--w);height:var(--h);border-radius:8px;background:#fff;border:1px solid #cfccc5;box-shadow:0 1px 2px #0000001a;
+  .card{position:absolute;left:0;width:var(--w);height:var(--h);border-radius:5px;background:#fff;border:1px solid #cfccc5;
     font:700 calc(var(--w)*.2)/1 var(--sans);padding:calc(var(--w)*.07);cursor:pointer;color:var(--ink)}
   .card.red{color:var(--beet)}
   .card .big{position:absolute;right:calc(var(--w)*.08);bottom:calc(var(--w)*.06);font-size:calc(var(--w)*.42)}
@@ -45,7 +45,7 @@
   .slot .card{top:0}
   .stock{cursor:pointer}
   .stock .again{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.35);color:#b5b1a8}
-  .win{padding:14px 16px;border-radius:12px;background:#eaf5e8;color:#24601f;font-weight:600;margin-bottom:12px}
+  .win{padding:10px 14px;border-left:3px solid #3f8f3a;background:var(--card);font-weight:600;margin-bottom:12px}
   .rules{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:18px}
 </style>
 </head>
@@ -60,7 +60,7 @@
 
 <main class="wrap">
   <div class="head">
-    <div><h1>Games</h1><p>Two quiet games for a long evening. They use almost no battery and save your place.</p></div>
+    <div><h1>Games</h1><p>Your place is saved if you leave the page.</p></div>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-g="sudoku">Sudoku</button>
       <button type="button" role="tab" aria-selected="false" data-g="solitaire">Solitaire</button>

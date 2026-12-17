@@ -9,17 +9,17 @@
   .head{padding:32px 0 8px}
   .head h1{font-size:36px}
   .head p{margin:8px 0 0;color:var(--ink-2);max-width:62ch}
-  .call{margin:20px 0 8px;padding:16px 18px;border-radius:12px;background:#fdecea;border:1px solid #f4c7c2;font-size:17px}
+  .call{margin:20px 0 8px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--beet);font-size:17px}
   .call b{color:var(--beet)}
-  .jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
-  .jump a{font:500 14px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
-  .jump a:hover{border-color:var(--ink)}
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:16px}
+  .jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 8px;font-size:14px}
+  .jump a{text-underline-offset:2px;text-decoration-color:#b9b6ae}
+  .jump a:hover{text-decoration-color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;margin-top:24px}
+  .card{border-top:2px solid var(--ink);padding-top:14px;scroll-margin-top:16px}
   .card h2{font-size:20px;margin-bottom:10px}
   .card ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55}
   .card li+li{margin-top:5px}
-  .card.alert{border-color:#f4c7c2}
+  .card.alert{border-top-color:var(--beet)}
   .card.alert h2{color:var(--beet)}
   .more{margin-top:28px}
   .more h2{font-size:20px;margin-bottom:10px}
