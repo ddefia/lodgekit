@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rootcellar shelf server: one local address for everything, no internet needed.
+"""Lodge shelf server: one local address for everything, no internet needed.
 
   http://127.0.0.1:8090/            the shelf pages, maps (with byte ranges) and books
   http://127.0.0.1:8090/library/... the library (proxied to kiwix-serve on :8081)
@@ -24,7 +24,7 @@ LIB = ("127.0.0.1", int(os.environ.get("RC_LIB_PORT", "8081")))
 AI = ("127.0.0.1", int(os.environ.get("RC_AI_PORT", "8080")))
 
 SYSTEM = (
-    "You are Rootcellar, a calm, practical assistant on an offline computer, possibly during an "
+    "You are Lodge, a calm, practical assistant on an offline computer, possibly during an "
     "internet or power outage. Answer in the language of the question. Give short, concrete, safe steps. "
     "When library extracts are provided, base the answer on them and cite them as [1], [2]. "
     "If the extracts do not cover the question, say so briefly, then answer from general knowledge. "
@@ -141,7 +141,7 @@ def look_up(question, limit=3):
 
 
 class Shelf(SimpleHTTPRequestHandler):
-    server_version = "Rootcellar"
+    server_version = "Lodge"
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".pmtiles": "application/octet-stream",
                       ".pbf": "application/x-protobuf", ".epub": "application/epub+zip",
                       ".js": "text/javascript", ".json": "application/json"}
@@ -186,7 +186,7 @@ class Shelf(SimpleHTTPRequestHandler):
         try:
             conn, r = upstream(addr, self.command, self.path)
         except OSError:
-            return self.send_error(502, "The library isn't running. Start Rootcellar with start.sh.")
+            return self.send_error(502, "The library isn't running. Start Lodge with start.sh.")
         body = r.read()
         self.send_response(r.status)
         for k, v in r.getheaders():
@@ -270,13 +270,13 @@ class Shelf(SimpleHTTPRequestHandler):
                     self.sse({"t": tok})
             conn.close()
         except OSError:
-            self.sse({"error": "The AI isn't answering yet. If Rootcellar just started, give it 30 seconds and ask again."})
+            self.sse({"error": "The AI isn't answering yet. If Lodge just started, give it 30 seconds and ask again."})
         self.sse({"done": True})
 
 
 if __name__ == "__main__":
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Shelf)
-    print(f"Rootcellar shelf on http://127.0.0.1:{PORT}/", flush=True)
+    print(f"Lodge shelf on http://127.0.0.1:{PORT}/", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

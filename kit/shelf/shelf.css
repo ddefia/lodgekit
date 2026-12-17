@@ -1,4 +1,4 @@
-/* Rootcellar shelf — offline, system fonts only, no network requests. */
+/* Lodge shelf — offline, system fonts only, no network requests. */
 :root{
   --paper:#f6f5f2; --paper-2:#efede8; --ink:#111214; --ink-2:#585b61; --line:#e7e5e0;
   --beet:#d52b1e; --moss:#4f5d2f; --amber:#f5a524; --glass:#ffffff;

@@ -1,6 +1,6 @@
-# Rootcellar
+# Lodge
 
-The internet, put up for winter. Rootcellar stores the useful parts of the web on your own computer, so they still open when the network or the power goes down.
+The internet, put up for winter. Lodge stores the useful parts of the web on your own computer, so they still open when the network or the power goes down.
 
 ## What's in the kit
 
@@ -28,7 +28,7 @@ Map sizes, measured against Protomaps build 20261216: Canada 104 MB (pocket, zoo
 ```bash
 cd kit
 ./build.sh --tier shelf --lang en --region canada,ottawa   # or canada,cities / canada / none; --bbox for anywhere else
-~/Rootcellar/start.sh                            # macOS: double-click "Open Rootcellar.command"
+~/Lodge/start.sh                            # macOS: double-click "Open Lodge.command"
 ```
 
 The builder resolves the newest file of everything at run time, prints the total, asks before downloading, and resumes after a dropped connection. `start.sh` runs three local programs on 127.0.0.1: the model (8080), kiwix-serve (8081) and `serve.py` (8090), which serves the pages, maps and books, proxies the library under `/library/`, and answers `/api/ask` by searching the library, passing the best paragraphs to the model and streaming the answer with sources.
@@ -48,25 +48,25 @@ The website (`site/index.html`) is bilingual EN/FR with a toggle that remembers 
 - Every Kiwix file is matched against the `.sha256` Kiwix posts beside it; the model against the SHA-256 Hugging Face lists for it; kiwix-tools against its `.md5`; go-pmtiles against the digest in its GitHub release. A mismatch deletes the file and stops the build.
 - Books, map fonts and viewer libraries have no published checksum. Their hashes are recorded at download.
 - The builder writes `PROVENANCE.tsv` (hash, file, how it was checked, source URL) and `MANIFEST.sha256` (every file). `verify.sh` re-checks the manifest offline and removes altered files so the next build replaces them.
-- `site/SHA256SUMS` holds the hash of `rootcellar-kit.zip`, also shown on the site.
+- `site/SHA256SUMS` holds the hash of `lodge-kit.zip`, also shown on the site.
 
 ## Layout
 
 ```
 kit/build.sh        downloads and assembles the kit
-kit/start.sh        launcher (copied into the kit as start.sh and Open Rootcellar.command)
+kit/start.sh        launcher (copied into the kit as start.sh and Open Lodge.command)
 kit/serve.py        local server: pages, map byte ranges, library proxy, cited answers
 kit/verify.sh       offline integrity check against MANIFEST.sha256
 kit/shelf/          offline pages: index (home + quick ask), map, books, plan
 site/index.html     public landing page
-site/rootcellar-kit.zip   the kit folder, zipped, linked from the site
+site/lodge-kit.zip   the kit folder, zipped, linked from the site
 ```
 
 Rebuild the zip after editing `kit/`:
 
 ```bash
-D=$(mktemp -d) && cp -R kit "$D/rootcellar-kit" && (cd "$D" && COPYFILE_DISABLE=1 zip -qrX "$OLDPWD/site/rootcellar-kit.zip" rootcellar-kit -x "*/__pycache__/*" "*.DS_Store")
-shasum -a 256 site/rootcellar-kit.zip   # then update site/SHA256SUMS and #zipsum in site/index.html
+D=$(mktemp -d) && cp -R kit "$D/lodge-kit" && (cd "$D" && COPYFILE_DISABLE=1 zip -qrX "$OLDPWD/site/lodge-kit.zip" lodge-kit -x "*/__pycache__/*" "*.DS_Store")
+shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in site/index.html
 ```
 
 ## Tested so far

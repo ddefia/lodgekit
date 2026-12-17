@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Map · Rootcellar</title>
+<title>Map · Lodge</title>
 <link rel="stylesheet" href="shelf.css">
 <link rel="stylesheet" href="maps/lib/maplibre-gl.css">
 <style>
@@ -18,8 +18,8 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
-    <span><b>Rootcellar</b><br><small>map · offline</small></span>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Lodge</b><br><small>map · offline</small></span>
   </a>
   <div class="bar">
     <select id="region" aria-label="Area"></select>
@@ -40,7 +40,7 @@ const base = new URL('.', location.href).href;
 if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
   msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.');
 } else if (location.protocol === 'file:') {
-  msg('The map needs Rootcellar running. Start it with <b>start.sh</b> (or “Open Rootcellar.command” on a Mac).');
+  msg('The map needs Lodge running. Start it with <b>start.sh</b> (or “Open Lodge.command” on a Mac).');
 } else {
   maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
   fetch('maps/regions.json').then(r => r.json()).then(regions => {
@@ -65,7 +65,7 @@ if (!window.maplibregl || !window.basemaps || !window.pmtiles) {
     if (!location.hash) fit();
     sel.onchange = () => { cur = regions[+sel.value]; map.setMaxZoom(cur.maxzoom + 2); map.setStyle(style()); fit(); };
     document.getElementById('flavor').onchange = e => { flavor = e.target.value; map.setStyle(style()); };
-    map.on('error', () => msg('Some map tiles could not be read. Is Rootcellar running?'));
+    map.on('error', () => msg('Some map tiles could not be read. Is Lodge running?'));
   }).catch(() => msg('No map was packed in this kit. Re-run <code>build.sh --region canada,ottawa</code> to add one.'));
 }
 </script>

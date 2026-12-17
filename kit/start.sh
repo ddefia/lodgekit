@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rootcellar — open the cellar. Works with no internet at all.
+# Lodge — open the lodge. Works with no internet at all.
 # Starts three small local programs, all bound to 127.0.0.1 (this computer only), and opens your browser:
 #   8080  the AI model (llamafile)
 #   8081  the library: Wikipedia, medical, repair and survival guides (kiwix-serve)
@@ -16,7 +16,7 @@ ok()   { printf '  \033[32m●\033[0m %s\n' "$*"; }
 miss() { printf '  \033[2m○ %s\033[0m\n' "$*"; }
 
 echo
-echo "  ROOTCELLAR — when the network goes down, your answers don't"
+echo "  LODGE — when the network goes down, your answers don't"
 echo
 
 MODEL="$(ls "$ROOT"/model/*.llamafile 2>/dev/null | head -1)"
@@ -49,5 +49,5 @@ case "$(uname -s)" in
   Linux)  (xdg-open "$SHELF" >/dev/null 2>&1 &) ;;
 esac
 echo
-echo "  Rootcellar is open in your browser. Leave this window running; Ctrl-C to close."
+echo "  Lodge is open in your browser. Leave this window running; Ctrl-C to close."
 wait

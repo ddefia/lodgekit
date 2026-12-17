@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Outage plan · Rootcellar</title>
+<title>Outage plan · Lodge</title>
 <link rel="stylesheet" href="shelf.css">
 <style>
   .head{padding:40px 0 8px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -30,8 +30,8 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 39V18.5a15 15 0 0 1 30 0V39z" fill="#d52b1e"/><path d="M10 39V19.5a10 10 0 0 1 20 0V39z" fill="#a8170d"/><g transform="translate(20 26.5) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
-    <span><b>Rootcellar</b><br><small>outage plan</small></span>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27.5 5.5h5.5v10.2l-5.5-4.4z" fill="#d52b1e"/><path d="M20 3.2l17.4 14v19.3a2.5 2.5 0 0 1-2.5 2.5H5.1a2.5 2.5 0 0 1-2.5-2.5V17.2z" fill="#d52b1e"/><g transform="translate(20 27.6) scale(0.00372)" fill="#fff"><path d="M-90 2030-45 1167a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98L90 2030z"/></g></svg>
+    <span><b>Lodge</b><br><small>outage plan</small></span>
   </a>
   <nav class="crumbs"><a href="index.html">← Shelf</a></nav>
 </div></header>
@@ -93,10 +93,10 @@
   </section>
 </main>
 
-<footer class="bot"><div class="wrap">Rootcellar outage plan · a starting point, not official guidance. Check your provincial or municipal emergency office for local advice.</div></footer>
+<footer class="bot"><div class="wrap">Lodge outage plan · a starting point, not official guidance. Check your provincial or municipal emergency office for local advice.</div></footer>
 
 <script>
-const KEY = 'rootcellar.plan.v1';
+const KEY = 'lodge.plan.v1';
 const S = JSON.parse(localStorage.getItem(KEY) || '{}');
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
@@ -162,7 +162,7 @@ const LISTS = {
     ['Unplug sensitive electronics', 'Power can surge when it comes back.'],
     ['Keep the fridge closed', 'Food stays cold about 4 hours; a full freezer about 48.'],
     ['Never run a generator or BBQ indoors', 'Carbon monoxide kills. Outside, away from windows.'],
-    ['Open Rootcellar', 'Look it up in the Library, ask the model, find the nearest hospital on the map.'],
+    ['Open Lodge', 'Look it up in the Library, ask the model, find the nearest hospital on the map.'],
   ]
 };
 document.querySelectorAll('[data-list]').forEach(box => {

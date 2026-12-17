@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rootcellar kit builder — downloads an offline copy of the useful internet, and checks every file.
+# Lodge kit builder — downloads an offline copy of the useful internet, and checks every file.
 #
 # Usage: ./build.sh [--tier sample|pocket|shelf|cellar] [--lang en|fr|both]
 #                   [--region canada,ottawa,...|cities|none] [--bbox minLon,minLat,maxLon,maxLat]
@@ -15,7 +15,7 @@ TIER="pocket"
 REGION="canada,ottawa"
 BBOX=""
 LANG_KIT="en"
-DEST="$HOME/Rootcellar"
+DEST="$HOME/Lodge"
 ASSUME_YES=0
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
@@ -158,7 +158,7 @@ BOOKS=(
 MAPLIBRE="maplibre-gl@5.24.2"; PMTILES_JS="pmtiles@4.5.0"; BASEMAPS="@protomaps/basemaps@5.7.2"
 
 # ---------- helpers ----------
-UA="Rootcellar/1.1 (+offline kit builder)"
+UA="Lodge/1.1 (+https://lodgekit.ca)"
 fetch_text() { curl -fsSL -A "$UA" "$1"; }
 remote_size() { curl -fsSIL -A "$UA" "$1" | tr -d '\r' | awk 'tolower($1)=="content-length:"{s=$2} END{print s+0}'; }
 human() { awk -v b="$1" 'BEGIN{ split("B KB MB GB TB",u); i=1; while (b>=1024 && i<5){b/=1024;i++} printf (i>3?"%.1f %s":"%.0f %s"), b, u[i] }'; }
@@ -199,7 +199,7 @@ latest_zim() { # "dir/prefix" -> full URL of newest file
 }
 
 # ---------- resolve everything first, so we can show the bill ----------
-say "Rootcellar — tier ${c_b}$TIER${c_0}, language ${c_b}$LANG_KIT${c_0}, maps ${c_b}$REGION${c_0}, into ${c_b}$DEST${c_0}"
+say "Lodge — tier ${c_b}$TIER${c_0}, language ${c_b}$LANG_KIT${c_0}, maps ${c_b}$REGION${c_0}, into ${c_b}$DEST${c_0}"
 say "Checking what's newest and fetching publisher checksums…"
 
 declare -a P_URL P_OUT P_SUM
@@ -296,7 +296,7 @@ fi
 
 say "Shelving books"
 BOOK_INDEX="$DEST/books/books.js"
-echo "window.ROOTCELLAR_BOOKS = [" > "$BOOK_INDEX"
+echo "window.LODGE_BOOKS = [" > "$BOOK_INDEX"
 for b in "${BOOKS[@]}"; do
   IFS='|' read -r id title author <<<"$b"
   slug="$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/-$//')"
@@ -312,13 +312,13 @@ cp -R "$HERE/shelf/." "$DEST/"
 cp "$HERE/start.sh" "$DEST/start.sh"; chmod +x "$DEST/start.sh"
 cp "$HERE/serve.py" "$DEST/serve.py"
 cp "$HERE/verify.sh" "$DEST/verify.sh"; chmod +x "$DEST/verify.sh"
-[[ "$OS" == "Darwin" ]] && { cp "$HERE/start.sh" "$DEST/Open Rootcellar.command"; chmod +x "$DEST/Open Rootcellar.command"; }
+[[ "$OS" == "Darwin" ]] && { cp "$HERE/start.sh" "$DEST/Open Lodge.command"; chmod +x "$DEST/Open Lodge.command"; }
 printf '{"tier":"%s","lang":"%s","built":"%s","model":"%s","regions":"%s"}\n' \
   "$TIER" "$LANG_KIT" "$(date +%Y-%m-%d)" "$MODEL_FILE" "$REGION" > "$DEST/kit.json"
 rm -rf "$DEST/.cache"/*/ 2>/dev/null || true
 
 say "Writing the manifest"
-{ echo "# Rootcellar provenance — built $(date +%Y-%m-%d). sha256 <TAB> file <TAB> how checked <TAB> source"
+{ echo "# Lodge provenance — built $(date +%Y-%m-%d). sha256 <TAB> file <TAB> how checked <TAB> source"
   echo "# verified-sha256 / verified-md5 = matched the checksum the publisher posts next to the file."
   echo "# recorded = no published checksum upstream; hash taken at download so later tampering is caught."
   sort -k2 "$PROV_TMP"; } > "$DEST/PROVENANCE.tsv"
@@ -331,4 +331,4 @@ echo
 say "${c_g}Done.${c_0} Your cellar is stocked: $(du -sh "$DEST" | cut -f1) in $DEST"
 note "$VERIFIED downloads matched their publisher's checksum. Every file is fingerprinted in MANIFEST.sha256."
 note "Check it again any time:   $DEST/verify.sh"
-note "Start it, no internet needed:   $DEST/start.sh   (macOS: double-click 'Open Rootcellar.command')"
+note "Start it, no internet needed:   $DEST/start.sh   (macOS: double-click 'Open Lodge.command')"

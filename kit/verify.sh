@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rootcellar — check that nothing in this kit has changed since it was built.
+# Lodge — check that nothing in this kit has changed since it was built.
 # Every file's SHA-256 fingerprint was written to MANIFEST.sha256 at build time,
 # after each download was matched against the checksum its publisher posts.
 # Works offline. Takes a minute or two for big kits.
