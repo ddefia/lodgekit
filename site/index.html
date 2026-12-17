@@ -361,6 +361,31 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
 }
 
 
+
+/* setup steps dialog */
+.sd{border:0;padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
+.sd::backdrop{background:rgba(17,18,20,.55)}
+.sd-in{padding:28px 28px 24px;display:flex;flex-direction:column;gap:18px}
+.sd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sd-ok{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#1f7a35}
+.sd-ok svg{width:16px;height:16px}
+.sd h2{font-size:24px;line-height:1.2;margin:6px 0 0;letter-spacing:-.02em}
+.sd-sub{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.sd-x{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
+.sd-x:hover{color:var(--ink);border-color:var(--ink2)}
+.sd ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sd li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.sd li .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 13px Inter,sans-serif}
+.sd li b{font-weight:600;font-size:16px}
+.sd li span{color:var(--ink2);font-size:15px;line-height:1.5}
+.sd kbd{font:500 12px "Geist Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--ink);background:var(--alt)}
+.sd code{font:500 13px "Geist Mono",monospace;color:var(--ink)}
+.sd-cmd{display:flex;gap:10px;align-items:center}
+.sd-cmd pre{flex:1;min-width:0;margin:0;background:#121316;color:#f3f2ef;border-radius:8px;padding:12px 14px;font:13px/1.6 "Geist Mono",monospace;white-space:pre-wrap;word-break:break-all}
+.sd-cmd .btn{min-height:auto}
+.sd-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.sd-foot button.lnk{border:0;background:none;padding:0;font:inherit;color:var(--ink2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media(max-width:560px){.sd-in{padding:22px 18px 18px}.sd h2{font-size:21px}.sd-cmd{flex-direction:column;align-items:stretch}.sd-cmd .btn{min-height:40px}}
 </style>
 </head>
 <body>
@@ -633,6 +658,22 @@ footer .fine{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff33;dis
   </div>
 </section>
 
+<dialog class="sd" id="sd" aria-labelledby="sd-h">
+  <div class="sd-in">
+    <div class="sd-top">
+      <div>
+        <span class="sd-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="sd-ok"></span></span>
+        <h2 id="sd-h"></h2>
+        <p class="sd-sub" id="sd-sub"></p>
+      </div>
+      <button class="sd-x" type="button" id="sd-x" aria-label="Close">×</button>
+    </div>
+    <ol id="sd-steps"></ol>
+    <div class="sd-cmd"><pre id="sd-cmd"></pre><button class="btn sm ghostd" type="button" id="sd-copy"></button></div>
+    <div class="sd-foot"><button class="lnk" type="button" id="sd-os"></button><button class="btn red sm" type="button" id="sd-done"></button></div>
+  </div>
+</dialog>
+
 <section id="faq">
   <div class="w">
     <span class="kick" data-t="faq-k">FAQ</span>
@@ -684,7 +725,19 @@ b5h:"Books",b5p:"33 public-domain classics, readable in the browser or on any e-
 b6h:"Nothing leaves your computer",b6p:"Lodge has no servers, no sign-up and no analytics. It runs on 127.0.0.1, which is your own machine, and keeps working with Wi-Fi switched off.",p1:"accounts to create",p2:"bytes sent out while you use it",p3:"forever",
 "prov-more":"Show all 13 provinces and territories","cov-k":"Coverage","cov-h":"Maps from St. John’s to Whitehorse.","cov-p":"Every kit carries a map of the whole country, down to highways and towns. Add street-level detail for your city, or for all 18 cities below (386 MB). Anywhere else, give the builder a bounding box.",
 "size-k":"Sizes","size-h":"Pick the kit that fits your drive.","size-p":"Every size includes all six parts. Bigger kits add pictures, the full encyclopedia, a sharper model and a more detailed map. Sizes include the Canada map and one city. The builder shows the exact total before it downloads anything.",
-"get-k":"Get started","get-h":"Set it up in three steps.","get-p":"You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.",f1:"Choose a size",f1n:"Not sure? Shelf suits most laptops.",f1l:"What’s in each size",tdesc:{pocket:"Essential Wikipedia, medical and survival guides, a small AI.",shelf:"Adds Wikipedia with pictures, repair guides and a smarter AI.",cellar:"All of English Wikipedia and the most detailed map."},f2:"Paste this into Terminal",f2p:"On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, open <b>Ubuntu</b> from the Start menu.",f2n:"It fetches the kit, checks its fingerprint, then shows the total and asks before it downloads. Leave the window open; it picks up where it left off if your connection drops.",f3:"Open Lodge",f3n:"When it says Done, press Return to open Lodge. Next time, even with no internet, double-click “Open Lodge” in the Lodge folder in your home folder. On Windows, type bash ~/Lodge/start.sh in Ubuntu.",altdl:"Prefer to download the files yourself?","altdl-a":"Download the kit (.zip, 48 KB)","altdl-b":"and run bash build.sh inside it.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
+sd:{ok:"Command copied",okzip:"Download started",h:"Four steps and you’re set",hzip:"Five steps and you’re set",
+sub:"Do this now, while you’re online. Your part takes about a minute; the download runs on its own.",phone:"Do this on your Mac or Windows computer; Lodge doesn’t run on phones. Your part takes about a minute.",
+copy:"Copy again",copied:"Copied",done:"Got it",toWin:"On Windows? Show Windows steps",toMac:"On a Mac? Show Mac steps",
+unzip:["Unzip the kit","Double-click lodge-kit.zip in your Downloads folder."],
+mac:[["Open Terminal","Press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b>, then press <kbd>Return</kbd>."],
+["Paste the command","Press <kbd>⌘</kbd> <kbd>V</kbd>, then <kbd>Return</kbd>. It’s already copied; it’s also below."],
+["Say yes","It shows the total, {gb}, and asks “Go ahead?”. Press <kbd>Return</kbd>. Leave the window open: at 50 Mbps that’s {time}."],
+["Open Lodge","When it says Done, press <kbd>Return</kbd>. Next time, double-click “Open Lodge” in the Lodge folder in your home folder."]],
+win:[["Open Ubuntu","First time? Right-click PowerShell, choose Run as administrator, type <code>wsl --install</code> and restart. Then open <b>Ubuntu</b> from the Start menu."],
+["Paste the command","Right-click inside the Ubuntu window to paste, then press <kbd>Enter</kbd>."],
+["Say yes","It shows the total, {gb}, and asks “Go ahead?”. Press <kbd>Enter</kbd>. Leave the window open: at 50 Mbps that’s {time}."],
+["Open Lodge","When it says Done, press <kbd>Enter</kbd>. Next time, type <code>bash ~/Lodge/start.sh</code> in Ubuntu."]],
+min:"about {n} minutes",hr:"about {n} hours",hr1:"about an hour"},"get-k":"Get started","get-h":"Set it up in three steps.","get-p":"You need the internet once, to fetch everything. After that, Lodge works with Wi-Fi off.",f1:"Choose a size",f1n:"Not sure? Shelf suits most laptops.",f1l:"What’s in each size",tdesc:{pocket:"Essential Wikipedia, medical and survival guides, a small AI.",shelf:"Adds Wikipedia with pictures, repair guides and a smarter AI.",cellar:"All of English Wikipedia and the most detailed map."},f2:"Paste this into Terminal",f2p:"On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b> and press Return. On Windows, open <b>Ubuntu</b> from the Start menu.",f2n:"It fetches the kit, checks its fingerprint, then shows the total and asks before it downloads. Leave the window open; it picks up where it left off if your connection drops.",f3:"Open Lodge",f3n:"When it says Done, press Return to open Lodge. Next time, even with no internet, double-click “Open Lodge” in the Lodge folder in your home folder. On Windows, type bash ~/Lodge/start.sh in Ubuntu.",altdl:"Prefer to download the files yourself?","altdl-a":"Download the kit (.zip, 48 KB)","altdl-b":"and run bash build.sh inside it.",s1:"Download the kit",s1p:"A 48 KB folder with the builder, the launcher, a checker, the offline pages and a START-HERE guide. No installer.",s2:"Run one command",s2p:"It fetches the newest copies, shows the total first, and resumes if your connection drops.",s3:"Test it with Wi-Fi off",s3p:"Double-click “Open Lodge”. Your browser opens the home page, with no network needed.",
 "l-tier":"Size","l-lang":"Language","l-city":"Map","l-dest":"Save to","d-home":"Home folder","d-usb":"USB drive",est:"Estimated download",copy:"Copy command",copied:"Copied",dl:"Download kit (.zip)",req:"Mac, Linux, or Windows 10/11 through WSL.",
 "faq-k":"FAQ","faq-h":"Common questions","foot-h":"Set it up before the next outage.",made:"Lodge Kit · Made in Canada · Fait au Canada",
 disc:"Independent project. Not affiliated with the Government of Canada, Wikipedia, OpenStreetMap or Mozilla. Map data © OpenStreetMap contributors.",
@@ -731,7 +784,19 @@ b5h:"Livres",b5p:"33 classiques du domaine public, à lire dans le navigateur ou
 b6h:"Rien ne quitte votre ordinateur",b6p:"Lodge n’a ni serveur, ni inscription, ni statistiques. Il tourne sur 127.0.0.1, c’est-à-dire votre propre machine, et fonctionne Wi-Fi coupé.",p1:"compte à créer",p2:"octet envoyé pendant l’utilisation",p3:"pour toujours",
 "prov-more":"Voir les 13 provinces et territoires","cov-k":"Couverture","cov-h":"Des cartes de St. John’s à Whitehorse.","cov-p":"Chaque trousse contient la carte du pays entier, jusqu’aux routes et aux villages. Ajoutez le détail des rues de votre ville, ou des 18 villes ci-dessous (386 Mo). Ailleurs, donnez des coordonnées à l’outil.",
 "size-k":"Formats","size-h":"Choisissez la trousse qui convient à votre disque.","size-p":"Chaque format comprend les six volets. Les plus gros ajoutent les images, l’encyclopédie complète, un modèle plus fin et une carte plus détaillée. Les tailles incluent la carte du Canada et une ville. L’outil affiche le total exact avant de télécharger quoi que ce soit.",
-"get-k":"Pour commencer","get-h":"Installation en trois étapes.","get-p":"Il faut Internet une seule fois, pour tout récupérer. Ensuite, Lodge fonctionne Wi-Fi coupé.",f1:"Choisissez une taille",f1n:"Vous hésitez? Étagère convient à la plupart des portables.",f1l:"Le contenu de chaque taille",tdesc:{pocket:"Wikipédia essentiel, guides médicaux et de survie, une petite IA.",shelf:"Ajoute Wikipédia avec images, des guides de réparation et une IA plus capable.",cellar:"Tout Wikipédia (texte) et la carte la plus détaillée."},f2:"Collez ceci dans le Terminal",f2p:"Sur Mac, appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b> et appuyez sur Retour. Sur Windows, ouvrez <b>Ubuntu</b> depuis le menu Démarrer.",f2n:"Elle récupère la trousse, vérifie son empreinte, puis affiche le total et demande avant de télécharger. Laissez la fenêtre ouverte; elle reprend où elle en était si la connexion coupe.",f3:"Ouvrez Lodge",f3n:"Quand « Done » s’affiche, appuyez sur Retour pour ouvrir Lodge. La prochaine fois, même sans Internet, double-cliquez sur « Open Lodge » dans le dossier Lodge de votre dossier personnel. Sur Windows, tapez bash ~/Lodge/start.sh dans Ubuntu.",altdl:"Vous préférez télécharger les fichiers vous-même?","altdl-a":"Téléchargez la trousse (.zip, 48 Ko)","altdl-b":"et lancez bash build.sh à l’intérieur.",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
+sd:{ok:"Commande copiée",okzip:"Téléchargement lancé",h:"Quatre étapes et c’est prêt",hzip:"Cinq étapes et c’est prêt",
+sub:"Faites-le maintenant, pendant que vous êtes en ligne. Ça vous prend environ une minute; le téléchargement se fait tout seul.",phone:"Faites-le sur votre Mac ou votre ordinateur Windows; Lodge ne fonctionne pas sur téléphone. Ça vous prend environ une minute.",
+copy:"Copier de nouveau",copied:"Copié",done:"Compris",toWin:"Sur Windows? Voir les étapes Windows",toMac:"Sur Mac? Voir les étapes Mac",
+unzip:["Décompressez la trousse","Double-cliquez sur lodge-kit.zip dans votre dossier Téléchargements."],
+mac:[["Ouvrez le Terminal","Appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b>, puis appuyez sur <kbd>Retour</kbd>."],
+["Collez la commande","Appuyez sur <kbd>⌘</kbd> <kbd>V</kbd>, puis <kbd>Retour</kbd>. Elle est déjà copiée; elle figure aussi ci-dessous."],
+["Dites oui","Elle affiche le total, {gb}, et demande « Go ahead? ». Appuyez sur <kbd>Retour</kbd>. Laissez la fenêtre ouverte : à 50 Mb/s, comptez {time}."],
+["Ouvrez Lodge","Quand « Done » s’affiche, appuyez sur <kbd>Retour</kbd>. La prochaine fois, double-cliquez sur « Open Lodge » dans le dossier Lodge de votre dossier personnel."]],
+win:[["Ouvrez Ubuntu","Première fois? Cliquez droit sur PowerShell, choisissez Exécuter en tant qu’administrateur, tapez <code>wsl --install</code> et redémarrez. Ouvrez ensuite <b>Ubuntu</b> depuis le menu Démarrer."],
+["Collez la commande","Cliquez droit dans la fenêtre Ubuntu pour coller, puis appuyez sur <kbd>Entrée</kbd>."],
+["Dites oui","Elle affiche le total, {gb}, et demande « Go ahead? ». Appuyez sur <kbd>Entrée</kbd>. Laissez la fenêtre ouverte : à 50 Mb/s, comptez {time}."],
+["Ouvrez Lodge","Quand « Done » s’affiche, appuyez sur <kbd>Entrée</kbd>. La prochaine fois, tapez <code>bash ~/Lodge/start.sh</code> dans Ubuntu."]],
+min:"environ {n} minutes",hr:"environ {n} heures",hr1:"environ une heure"},"get-k":"Pour commencer","get-h":"Installation en trois étapes.","get-p":"Il faut Internet une seule fois, pour tout récupérer. Ensuite, Lodge fonctionne Wi-Fi coupé.",f1:"Choisissez une taille",f1n:"Vous hésitez? Étagère convient à la plupart des portables.",f1l:"Le contenu de chaque taille",tdesc:{pocket:"Wikipédia essentiel, guides médicaux et de survie, une petite IA.",shelf:"Ajoute Wikipédia avec images, des guides de réparation et une IA plus capable.",cellar:"Tout Wikipédia (texte) et la carte la plus détaillée."},f2:"Collez ceci dans le Terminal",f2p:"Sur Mac, appuyez sur <kbd>⌘</kbd> <kbd>Espace</kbd>, tapez <b>Terminal</b> et appuyez sur Retour. Sur Windows, ouvrez <b>Ubuntu</b> depuis le menu Démarrer.",f2n:"Elle récupère la trousse, vérifie son empreinte, puis affiche le total et demande avant de télécharger. Laissez la fenêtre ouverte; elle reprend où elle en était si la connexion coupe.",f3:"Ouvrez Lodge",f3n:"Quand « Done » s’affiche, appuyez sur Retour pour ouvrir Lodge. La prochaine fois, même sans Internet, double-cliquez sur « Open Lodge » dans le dossier Lodge de votre dossier personnel. Sur Windows, tapez bash ~/Lodge/start.sh dans Ubuntu.",altdl:"Vous préférez télécharger les fichiers vous-même?","altdl-a":"Téléchargez la trousse (.zip, 48 Ko)","altdl-b":"et lancez bash build.sh à l’intérieur.",s1:"Téléchargez la trousse",s1p:"Un dossier de 48 Ko avec l’outil, le lanceur, un vérificateur, les pages hors ligne et un guide START-HERE. Aucun installateur.",s2:"Lancez une commande",s2p:"Elle récupère les versions les plus récentes, affiche d’abord le total et reprend si la connexion coupe.",s3:"Testez-la Wi-Fi coupé",s3p:"Double-cliquez sur « Open Lodge ». Votre navigateur ouvre la page d’accueil, sans réseau.",
 "l-tier":"Format","l-lang":"Langue","l-city":"Carte","l-dest":"Enregistrer sur","d-home":"Dossier personnel","d-usb":"Clé USB",est:"Téléchargement estimé",copy:"Copier la commande",copied:"Copié",dl:"Télécharger la trousse (.zip)",req:"Mac, Linux, ou Windows 10/11 avec WSL.",
 "faq-k":"FAQ","faq-h":"Questions fréquentes","foot-h":"Installez-la avant la prochaine panne.",made:"Lodge Kit · Fait au Canada · Made in Canada",
 disc:"Projet indépendant. Aucune affiliation avec le gouvernement du Canada, Wikipédia, OpenStreetMap ou Mozilla. Données cartographiques © contributeurs d’OpenStreetMap.",
@@ -831,6 +896,7 @@ function render(){
     + `<optgroup label="${esc(t.more)}"><option value="cities">${esc(t.allcities)}</option><option value="canada">${esc(t.canonly)}</option><option value="none">${esc(t.nomap)}</option></optgroup>`;
   $("region").value = cityV;
   update();
+  if ($("sd") && $("sd").open) sdRender();
 }
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
@@ -849,12 +915,44 @@ $("prov").addEventListener("click", e => {
   const c = e.target.closest("[data-city]"); if (!c) return;
   $("region").value = c.dataset.city; update(); $("get").scrollIntoView();
 });
-$("copy").addEventListener("click", async () => {
-  const b = $("copy"), txt = $("cmd").textContent.replace(/^\$ /gm, "");
-  try { await navigator.clipboard.writeText(txt); b.textContent = T[L].copied; }
-  catch { b.textContent = "⌘C"; }
-  setTimeout(() => b.textContent = T[L].copy, 1800);
-});
+$("copy").addEventListener("click", () => sdOpen("cmd"));
+// Setup steps dialog: opens after "Copy command" or the zip download.
+let sdMode = "cmd", sdOS = /Windows/i.test(navigator.userAgent) ? "win" : "mac", sdText = "";
+const dur = gb => { const m = gb * 8 * 1024 / 50 / 60, d = T[L].sd;
+  if (m < 55) return d.min.replace("{n}", Math.max(5, Math.round(m / 5) * 5));
+  if (m < 80) return d.hr1;
+  return d.hr.replace("{n}", String(Math.round(m / 30) / 2).replace(".", L === "fr" ? "," : ".")); };
+function sdRender(){
+  const d = T[L].sd, gb = total($("klang").value, $("tier").value, $("region").value);
+  const fill = x => x.replace("{gb}", "≈ " + fmt(gb)).replace("{time}", dur(gb));
+  let steps = d[sdOS].map(([h, p]) => [h, fill(p)]);
+  // The zip lands in the Windows Downloads folder, which Ubuntu can't reach as ~/Downloads, so Windows always gets the one-line installer.
+  const zip = sdMode === "zip" && sdOS === "mac";
+  const args = $("cmd").textContent.replace(/^\$ /, "").split("install.sh) ")[1] || "";
+  sdText = zip ? `cd ~/Downloads/lodge-kit && bash build.sh ${args}` : $("cmd").textContent.replace(/^\$ /gm, "");
+  if (zip) steps = [d.unzip, ...steps];
+  $("sd-ok").textContent = sdMode === "zip" ? d.okzip : d.ok;
+  $("sd-h").textContent = zip ? d.hzip : d.h;
+  $("sd-sub").textContent = /iPhone|iPad|Android/i.test(navigator.userAgent) ? d.phone : d.sub;
+  $("sd-steps").innerHTML = steps.map(([h, p], i) => `<li><span class="n">${i + 1}</span><b>${esc(h)}</b><span>${p}</span></li>`).join("");
+  $("sd-cmd").textContent = sdText;
+  $("sd-copy").textContent = d.copy; $("sd-done").textContent = d.done;
+  $("sd-os").textContent = sdOS === "mac" ? d.toWin : d.toMac;
+  $("sd-x").setAttribute("aria-label", L === "fr" ? "Fermer" : "Close");
+}
+async function sdCopy(){ try { await navigator.clipboard.writeText(sdText); return true; } catch { return false; } }
+function sdOpen(mode){
+  sdMode = mode; sdRender(); sdCopy();
+  const dlg = $("sd"); if (!dlg.open) { dlg.showModal(); $("sd-done").focus(); }
+}
+$("sd-x").addEventListener("click", () => $("sd").close());
+$("sd-done").addEventListener("click", () => $("sd").close());
+$("sd").addEventListener("click", e => { if (e.target === $("sd")) $("sd").close(); });
+$("sd-os").addEventListener("click", () => { sdOS = sdOS === "mac" ? "win" : "mac"; sdRender(); sdCopy(); });
+$("sd-copy").addEventListener("click", async () => { const b = $("sd-copy");
+  b.textContent = (await sdCopy()) ? T[L].sd.copied : "⌘C"; setTimeout(() => b.textContent = T[L].sd.copy, 1800); });
+document.querySelectorAll('a[href="lodge-kit.zip"]').forEach(a => a.addEventListener("click", () => sdOpen("zip")));
+
 render();
 }
 </script>
