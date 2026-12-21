@@ -17,7 +17,7 @@ The internet, put up for winter. Lodge stores the useful parts of the web on you
 | Tier | English | French | Both | Model (memory) |
 |---|---|---|---|---|
 | sample | 1.2 GB | | | 1B Q4, 3 small guides; for testing |
-| pocket | ~5 GB | 3.0 GB | 4.5 GB | Llama 3.2 3B Q4 (~2 GB) |
+| pocket | ~6 GB | 3.0 GB | 4.5 GB | Llama 3.2 3B Q6 (~2.9 GB) |
 | shelf | 21.1 GB | 18.4 GB | 25.9 GB | Llama 3.2 3B Q4 (~4 GB) |
 | cellar | 68.4 GB | 27.6 GB | 80.9 GB | Llama 3.2 3B Q6 (~4 GB) |
 
@@ -93,7 +93,7 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 
 ### Pocket kit with the 3B model, 2026-12-21
 
-- `./build.sh --tier pocket` (3.9 GB download with the 1B model, 16 files, all checksums matched) ran end to end and was started with Llama 3.2 3B Q6 in place of the 1B model. The tier now downloads the 3B Q4 model instead (about 1 GB more); the 3B Q4 file itself has not been run.
+- `./build.sh --tier pocket` (3.9 GB download with the 1B model, 16 files, all checksums matched) ran end to end and was started with Llama 3.2 3B Q6 in place of the 1B model. The tier now downloads that same 3B Q6 file instead (about 2 GB more than the 1B model).
 - The model also chooses which article titles to look up ("safe to drink" finds Water purification) and checks that each page is about the question's subject before it is used.
 - After each answer the shelf flags any figure that is not in the pages the model read, since inventing numbers is its usual failure.
 - Retrieval changed after the sample test: the question is searched with several wordings (strict to loose), articles named exactly like a key word (Burn, Frostbite, CPR) are looked up by title and follow redirects, Q&A pages keep the question plus the best answer, and a page is kept only if its title names a key word and it covers most of the question.
