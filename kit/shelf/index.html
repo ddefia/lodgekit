@@ -396,6 +396,12 @@ async function ask(q, anyway = false) {
           n.innerHTML = '<b>Check these figures.</b> The AI wrote ' + d.unsupported.map(x => '<b>' + x.replace(/</g, '&lt;') + '</b>').join(', ') + ', which ' + (d.unsupported.length === 1 ? 'is' : 'are') + ' not in the pages it read. Open the pages before relying on ' + (d.unsupported.length === 1 ? 'it' : 'them') + '.';
           m.appendChild(n);
         }
+        if (d.ungrounded) {
+          const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          const n = document.createElement('div'); n.className = 'notice';
+          n.innerHTML = '<b>Not found in the pages.</b> The AI wrote ' + (d.ungrounded.length === 1 ? 'this line' : 'these lines') + ' from memory, not from the pages it read. Treat ' + (d.ungrounded.length === 1 ? 'it' : 'them') + ' as a guess:<ul style="margin:6px 0 0 18px;padding:0">' + d.ungrounded.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+          m.appendChild(n);
+        }
         if (d.error) { stat.textContent = ''; out.textContent = d.error; }
       }
     }

@@ -31,6 +31,8 @@ SYSTEM = (
     "about 150 words, with short numbered steps when the answer is a procedure. "
     "When library extracts are provided, use ONLY what the extracts say: do not add numbers, doses, "
     "times or steps that are not in them, and end every sentence that states a fact with its extract number in brackets, like [1] or [2]. "
+    "If the question asks how to do something, the extracts must contain the steps. If they only discuss the topic "
+    "(which one is best, comparisons, history) without the steps, reply only: The library pages I found don't give the steps. Open the pages listed below. "
     "If the extracts do not answer the question, say that in one sentence and stop. "
     "For medical emergencies, tell people to call 911 if any phone works."
 )
@@ -110,7 +112,21 @@ ACTION = ("apply", "pressure", "should", "treat", "treatment", "first aid", "rem
           "recommended", "emergency", "rescue", "boil", "filter", "purif", "disinfect", "warm ", "dry ")
 
 
-def best_window(text, words, size=1400, howto=True):
+def intent_words(question):
+    """What kind of passage answers this: steps, signs, a duration, a cause."""
+    q = (question or "").lower()
+    if re.search(r"\b(sign|signs|symptom|symptoms|recogni[sz]e|tell if)\b", q):
+        return ("sign", "symptom", "include", "characteri", "present", "feel", "confus", "shiver", "pain", "pale", "numb")
+    if re.search(r"\bhow long\b|\bhow many\b|\bhow much\b", q):
+        return ("hours", "minutes", "days", "weeks", "up to", "at least", "about", "for ", "safe", "last")
+    if re.search(r"\b(cause|causes|why)\b", q):
+        return ("cause", "due to", "result", "because", "occurs", "risk")
+    if re.search(r"\b(how (do|can|to|should)|what (should|do) i|treat|stop|fix|make|keep|tie|perform)\b", q):
+        return ACTION
+    return ()
+
+
+def best_window(text, words, size=1400, howto=True, intent=ACTION):
     """The stretch of an article most worth reading: it mentions the question's words and, for a how-to
     question, says what to do (apply, remove, call, avoid) rather than why it happens."""
     paras = [p.strip() for p in text.split("\n") if len(p.strip()) > 40]
@@ -121,8 +137,9 @@ def best_window(text, words, size=1400, howto=True):
     def score(p):
         low = p.lower()
         s = sum(low.count(w) for w in stems)
-        if howto:
-            s += 1.5 * sum(1 for a in ACTION if a in low)
+        if re.search(r"retrieved \d{4}|doi:|isbn|bibcode|\bpmid\b|archived from the original", low):
+            return 0                         # a reference list, not an answer
+        s += 1.5 * sum(1 for a in intent if a in low)
         return s
 
     pscores = [score(p) for p in paras]
@@ -185,9 +202,13 @@ SHORT_STOP = {"how", "the", "and", "for", "are", "was", "can", "you", "why", "wh
               "now", "yes", "his", "her", "him", "she", "they", "with", "this", "that", "from", "have", "will", "your"}
 
 
+CANON = {"fridge": "refrigerator", "fridges": "refrigerator", "bike": "bicycle", "tyre": "tire", "tyres": "tire",
+         "tires": "tire", "kid": "child", "kids": "children", "doctor": "physician"}
+
+
 def key_words(question):
     # Three-letter words are kept (CPR, ice, gas) unless they are plain filler.
-    return [w for w in re.findall(r"\w{3,}", question.lower()) if w not in STOP and w not in SHORT_STOP]
+    return [CANON.get(w, w) for w in re.findall(r"\w{3,}", question.lower()) if w not in STOP and w not in SHORT_STOP]
 
 
 def find_pages(question, per_book=4, limit=12):
@@ -228,12 +249,12 @@ def title_pages(name, word, prefix=False):
     return out
 
 
-def extract_for(title, text, words):
+def extract_for(title, text, words, question=""):
     """Question-and-answer pages: keep the start of the question plus the best stretch of the answers."""
     m = re.search(r"\n\s*\d+ Answers?\b", text)
     if m and m.start() > 40:
-        return (text[:m.start()].strip()[:420] + "\n" + best_window(text[m.start():], words, 1250)).strip()
-    return best_window(text, words, 1700)
+        return (text[:m.start()].strip()[:420] + "\n" + best_window(text[m.start():], words, 1250, intent=intent_words(question))).strip()
+    return best_window(text, words, 1700, intent=intent_words(question))
 
 
 def model_topics(question):
@@ -340,7 +361,7 @@ def look_up(question, limit=4):
         covered = sum(1 for w in words if w[:5] in low)
         if covered < (1 if h.get("topic") else math.ceil(len(words) * 0.6) if h.get("exact") else need):   # a title that is only one common word must cover most of the question
             continue
-        h["extract"] = extract_for(h["title"], text, words)
+        h["extract"] = extract_for(h["title"], text, words, question)
         h["qa"] = bool(re.search(r"\n\s*\d+ Answers?\b", text))
         h["score"] = covered / len(words) + 1.0 * sum(1 for w in words if w[:5] in h["title"].lower()) / len(words) + (0.8 if h.get("exact") else 0) + (0.1 if h.get("topic") else 0)
         scored.append(h)
@@ -381,6 +402,27 @@ def unsupported_numbers(answer, sources):
         if raw not in out:
             out.append(raw)
     return out[:6]
+
+
+FILLER = set("which would should could there their about these those other after before while where being under again always keeps keep taking using using make makes making sure first then also".split())
+
+
+def ungrounded(answer, sources):
+    """Sentences or steps whose content words mostly do not appear in the pages: the model wrote them from memory."""
+    have = " ".join(s["title"] + " " + s["extract"] for s in sources).lower()
+    stems = set(re.findall(r"[a-z]{4,}", have))
+    stems = stems | {w[:5] for w in stems}
+    out = []
+    for line in re.split(r"\n+|(?<=[.!?])\s+", answer):
+        t = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]|^\s*(?:\d+[.)]|[-*•])\s*|\*\*", "", line).strip()
+        t = re.sub(r"\s+([.,;:])", r"\1", t)
+        words = [w for w in re.findall(r"[a-z]{5,}", t.lower()) if w not in FILLER]
+        if len(words) < 4 or t.lower().startswith(("note", "it's always", "if you are not", "if you're not", "call ")):
+            continue
+        hit = sum(1 for w in words if w in stems or w[:5] in stems)
+        if hit / len(words) < 0.55:
+            out.append(t if len(t) <= 130 else t[:130].rsplit(" ", 1)[0] + "…")
+    return out[:4]
 
 
 class Shelf(SimpleHTTPRequestHandler):
@@ -533,6 +575,9 @@ class Shelf(SimpleHTTPRequestHandler):
                 bad = unsupported_numbers(answer, sources)
                 if bad:
                     self.sse({"unsupported": bad})
+                loose = ungrounded(answer, sources)
+                if loose:
+                    self.sse({"ungrounded": loose})
         except OSError:
             self.sse({"error": "The AI isn't answering yet. If Lodge just started, give it 30 seconds and ask again."})
         self.sse({"done": True})

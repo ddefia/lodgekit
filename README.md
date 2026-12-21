@@ -106,6 +106,12 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - Scored: 14 questions, each with facts the answer must contain (for example warm-water rewarming for frostbite, cool running water for burns, direct pressure for bleeding) and wording it must not contain. 10 of 14 passed. The four that failed: hypothermia signs (the list left out confusion and drowsiness), fridge without power (no hours given), bowline knot and flat bike tire (the library has no tying or repair steps, and Ask answered from loosely related pages instead of saying so). Three answers were flagged for figures not in the pages (CPR rates and depths, which are correct but unsourced).
 - Tried and dropped: asking the 3B model whether the retrieved pages answer the question. It said NO for good water, burn and CPR pages, so it would have refused answerable questions.
 
+### After the extract and grounding fixes, 2026-12-21
+
+- Changes: extract windows now follow the question's intent (steps, signs, durations, causes) and skip reference lists; "fridge", "bike" and "tyre" map to the words the library uses; the prompt says to reply "the pages don't give the steps" for a how-to question the pages only discuss; each answer line is checked against the pages and lines that mostly are not in them are flagged in the chat as guesses.
+- Scored again with the same 14 questions and the same expected facts: 13 of 14 passed on two separate runs. The miss differed (bike tire in the first, hypothermia signs missing confusion and drowsiness in the second), so the model's output varies run to run even at low temperature.
+- The pass test only checks keywords. Two passes (bowline, bike tire) rest on pages that do not hold real steps; the grounding check flags 4 of the 5 bike-tire steps as not in the pages, and the bowline steps were not flagged.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.
