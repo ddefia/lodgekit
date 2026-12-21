@@ -245,17 +245,21 @@ setMode('search');
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const q = $('q').value.trim(); if (!q) return;
-  if (mode === 'search') { location.href = '/library/search?pattern=' + encodeURIComponent(q); return; }
+  if (mode === 'search') { location.href = '/library/search?pattern=' + encodeURIComponent(keywords(q)); return; }
   ask(q);
 });
 
+// The library search wants key words: a whole sentence matches nothing because every word must be on the page.
+const FILLER = new Set('what when where which should would could there with have from that this your does make need into about some they them their than then also just like know how can the and for are was were will why who whom do i my me we you it its is be to of in on at as or if so an a no not'.split(' '));
+const keywords = q => { const w = (q.toLowerCase().match(/[\p{L}\p{N}-]{3,}/gu) || []).filter(x => !FILLER.has(x)); return w.length ? w.join(' ') : q; };
+
 // The model writes light Markdown: show **bold** as bold and drop heading marks.
-const fmt = (t, cited) => esc(cited ? t : t.replace(/\s*\[\d+\]/g, '')).replace(/^#{1,4}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const fmt = (t, n) => esc(n ? t.replace(/\s*\[(\d+)\]/g, (m, d) => +d >= 1 && +d <= n ? m : '') : t.replace(/\s*\[\d+\]/g, '')).replace(/^#{1,4}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 async function ask(q) {
   const out = $('a'), src = $('src');
   $('answer').style.display = 'block'; $('srch').hidden = true; src.innerHTML = '';
   out.textContent = 'Searching the library…';
-  let text = '', cited = false;
+  let text = '', nsrc = 0;
   try {
     const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q})});
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
@@ -267,11 +271,11 @@ async function ask(q) {
         if (!p.startsWith('data:')) continue;
         let m; try { m = JSON.parse(p.slice(5)); } catch { continue; }
         if (m.sources) {
-          out.textContent = m.sources.length ? 'Read ' + m.sources.length + ' library pages. Writing an answer…' : 'No library pages matched, so this answer is from the AI alone. Writing…';
-          $('srch').hidden = !m.sources.length; cited = m.sources.length > 0;
+          out.textContent = m.sources.length ? 'Read ' + m.sources.length + ' library pages. Writing an answer…' : 'No library pages matched, so this answer is from the AI alone and may be wrong. Writing…';
+          $('srch').hidden = !m.sources.length; nsrc = m.sources.length;
           src.innerHTML = m.sources.map(s => `<a href="${esc(s.url)}"><b>[${s.n}]</b>${esc(s.title)}<span>${esc(s.book)}</span></a>`).join('');
         }
-        if (m.t) { text += m.t; out.innerHTML = fmt(text, cited); }
+        if (m.t) { text += m.t; out.innerHTML = fmt(text, nsrc); }
         if (m.error) out.textContent = m.error;
       }
     }

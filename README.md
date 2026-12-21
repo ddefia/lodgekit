@@ -76,4 +76,23 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - `serve.py` against stand-in library and model servers: status, library proxy, map byte ranges, and `/api/ask` (search, paragraph pick, prompt, streamed answer with sources).
 - `verify.sh`: passes a clean kit, catches a changed file and removes it.
 
-Not yet run: a full build end to end with the real kiwix-serve and llamafile binaries, and Linux. Quickest real test: `./build.sh --tier sample` (about 1.2 GB), then `start.sh`.
+### Real run, 2026-12-21 (macOS, Apple Silicon, sample tier)
+
+- `./build.sh --tier sample --lang en --region canada,ottawa` ran end to end with the real downloads: 6 files matched their publisher checksums, 1.3 GB on disk, 823 files fingerprinted. `verify.sh` passed on the finished kit.
+- `start.sh` brought up the real kiwix-serve, llamafile (Llama 3.2 1B) and `serve.py`. The shelf, Library, Books, Emergency, Plan and Games pages loaded, the Canada and Ottawa map archives served byte ranges, and Ask streamed an answer in about 3 seconds.
+- Finding: two of the three sample guides (knots, water) are single-page apps with one article each and no searchable text, so Ask never cites them. Only the ham-radio collection is searchable in the sample tier.
+- Finding: the library search box matched nothing for a full sentence, because every word must be on the page. The shelf now reduces the sentence to key words before searching.
+- Finding: the 1B model sometimes cites a page number it was never given. The shelf now hides citation numbers that have no matching source.
+
+### Ask quality, sample tier, 1B model (not a benchmark)
+
+- Questions worded exactly as a library page title: the page was found 20 of 20 times.
+- The same topics reworded by hand (12 questions): the right page was found 2 times; 8 found nothing (Ask says so and answers from the model alone); 2 returned loosely related pages.
+- 10 questions outside the library (food, water, first aid, knots, a capital city, French): 9 returned no source; 1 returned an unrelated page.
+- Reading 3 sourced answers against their pages: one was fine, one drifted into invented detail, and one said a filter "will likely prevent" key clicks when the cited page says no. Unsourced, the model gave a wrong bowline recipe. Treat answers as a pointer to the cited pages, not as the answer.
+
+### Not run
+
+- Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.
+- The pocket, shelf and cellar tiers: only the sample tier has been built and started.
+- Answer accuracy at scale: no benchmark.
