@@ -294,6 +294,32 @@ def helps(question, title, extract):
         return True      # if the model can't judge, keep the page rather than lose it
 
 
+OFF_GENRE = re.compile(r"^list of\b|\b(game|games|deaths|incidents|accidents|album|film|song|band|novel|tv series|television series|episode|discography|filmography|controversy|in popular culture)\b|\((album|film|song|band|novel|tv series|video game)\)", re.I)
+
+
+def helps_many(question, pages):
+    """One model call that picks which pages are about the question's subject (much cheaper than one call per page)."""
+    if not pages:
+        return []
+    listing = "\n".join(f"{i + 1}. {h['title']}: {h['extract'][:160].replace(chr(10), ' ')}" for i, h in enumerate(pages))
+    payload = json.dumps({"model": "local", "stream": False, "temperature": 0, "max_tokens": 16,
+                          "stop": ["<|eot_id|>", "<|end_of_text|>"],
+                          "messages": [{"role": "system", "content": "You pick library pages that are about the subject of a question. Reply with the page numbers only, separated by commas, or the word none."},
+                                       {"role": "user", "content": f"Question: {question}\n\nPages:\n{listing}\n\nWhich pages are about the same subject the question asks about (the same injury, illness, object, task or situation)? A page about a song, album, film, band or an unrelated place or topic does not count. Reply with numbers like 1,3 or none."}]})
+    try:
+        conn, r = upstream(AI, "POST", "/v1/chat/completions", payload, {"Content-Type": "application/json"}, timeout=40)
+        data = json.loads(r.read())
+        conn.close()
+        reply = data["choices"][0]["message"]["content"].strip().lower()
+    except (OSError, ValueError, KeyError, IndexError):
+        return list(pages)                        # the model can't judge: keep everything
+    if "none" in reply:
+        return []
+    keep = {int(n) - 1 for n in re.findall(r"\d+", reply)}
+    chosen = [h for i, h in enumerate(pages) if i in keep]
+    return chosen or list(pages)                  # an unreadable reply must not empty the list
+
+
 def _queries(words):
     """Search wordings from strictest to loosest. Full-text search needs every word on the page, so a
     reworded question often needs a word or two dropped before it finds the page that answers it."""
@@ -379,7 +405,11 @@ def look_up(question, limit=4):
     out = top
     if alive(AI, "/health"):
         # Pages found by exact title or by the model's own topic list were already matched on subject; judge only the rest.
-        out = [h for h in out if h.get("exact") or h.get("topic") or helps(question, h["title"], h["extract"])]
+        q_low = question.lower()
+        out = [h for h in out if not (OFF_GENRE.search(h["title"]) and not OFF_GENRE.search(q_low))]   # a list of deaths or a game is not first aid
+        unsure = [h for h in out if not (h.get("exact") or h.get("topic"))]
+        ok = set(id(h) for h in helps_many(question, unsure))
+        out = [h for h in out if h.get("exact") or h.get("topic") or id(h) in ok]
     return out[:limit + 2]
 
 

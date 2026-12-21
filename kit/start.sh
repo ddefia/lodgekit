@@ -25,7 +25,14 @@ if [[ -n "$MODEL" ]]; then
   # "sh file" runs llamafile's portable launcher as a script. On Windows (WSL) this matters: started directly,
   # WSL hands the file to Windows, which refuses it.
   sh "$MODEL" --server --nobrowser --host 127.0.0.1 --port 8080 -c 8192 >"$LOG/ask.log" 2>&1 &
-  PIDS+=($!); ok "AI         loading (10–30 seconds)"
+  MPID=$!; PIDS+=($MPID); ok "AI         loading (10–30 seconds)"
+  # The model asks the graphics chip for memory, and a computer that is short of memory can refuse and crash it
+  # while loading. If it is gone after a few seconds, start it again on the processor alone: slower, but it runs.
+  for _ in 1 2 3 4 5 6 7 8; do sleep 1; kill -0 "$MPID" 2>/dev/null || break; done
+  if ! kill -0 "$MPID" 2>/dev/null; then
+    sh "$MODEL" --server --nobrowser --host 127.0.0.1 --port 8080 -c 8192 --gpu disable >>"$LOG/ask.log" 2>&1 &
+    PIDS+=($!); ok "AI         restarted without the graphics chip"
+  fi
 else miss "AI         no model in this kit"; fi
 
 ZIMS=("$ROOT"/library/*.zim)

@@ -123,6 +123,13 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - Feedback from the owner: a flat bike tire is common knowledge and the model can answer it, so withdrawing the answer was too strict. Now questions that touch health, fire, gas, electricity, chemicals, water or food safety still answer from library pages only (a miss offers Find pages, Emergency steps or "ask anyway"). Everyday questions the pages don't cover get a plain answer from the model, labelled "Not from the library".
 - Ten held-out questions (not used while tuning) were read by hand: nosebleed, sprained ankle, bleach water treatment, tallest mountain and finding north were good; snake bite and food gone bad were generic; jellyfish was refused honestly; carbon monoxide symptoms wrongly said "not stated" until the passage picker stopped letting a repeated title word outweigh "symptoms", after which it quoted the page. Several answers took 40 to 80 seconds while this Mac was swapping heavily.
 
+### Speed and start-up, 2026-12-21
+
+- One batched model call now picks the relevant pages instead of one call per page: lookup went from 18 s to 10 s for "start a fire without matches" and from 6.7 s to 4.7 s for "food gone bad". Titles that are lists, games, albums or films are dropped before that.
+- Whole answers still took 20 to 50 seconds in the last run, against 8 to 15 seconds earlier in the day, because this 16 GB Mac was at 11 GB of swap with under 1 GB free (browser, mail and chat apps open). Expect the first number on a laptop with free memory, not the second; it was not re-measured on a quiet machine.
+- `start.sh` now restarts the model on the processor alone (`--gpu disable`) if it dies while loading. The model segfaulted once in the graphics-memory allocation when memory was short. The flag exists in llamafile; the fallback path itself has not been triggered.
+- Latest scored run: 13 of 14. The water answer boiled for 1 to 3 minutes (correct) but the rubric wants the words filter, purify or similar, so it counts as a miss.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.
