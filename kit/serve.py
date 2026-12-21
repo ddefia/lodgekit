@@ -98,8 +98,12 @@ def best_window(text, words, size=1400):
     return out.strip() or paras[start][:size]
 
 
-def search_book(name, pattern):
-    q = urllib.parse.urlencode({"pattern": pattern, "books.name": name, "format": "xml", "pageLength": 2})
+def clean(text):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+
+
+def search_book(name, pattern, n=2):
+    q = urllib.parse.urlencode({"pattern": pattern, "books.name": name, "format": "xml", "pageLength": n})
     try:
         status, xml = get_text(LIB, "/library/search?" + q, timeout=6)
     except OSError:
@@ -111,18 +115,49 @@ def search_book(name, pattern):
         title = re.search(r"<title>(.*?)</title>", item, re.S)
         link = re.search(r"<link>(.*?)</link>", item, re.S)
         book = re.search(r"<book>\s*<title>(.*?)</title>", item, re.S)
+        desc = re.search(r"<description>(.*?)</description>", item, re.S)
         if title and link:
+            url = html.unescape(link.group(1)).strip()
+            if re.search(r"/(users|tags|tagged)(/|$)", url):   # member and tag listings are never an answer
+                continue
             hits.append({"title": html.unescape(title.group(1)).strip(),
-                         "url": html.unescape(link.group(1)).strip(),
-                         "book": html.unescape(book.group(1)).strip() if book else name})
+                         "url": url,
+                         "book": html.unescape(book.group(1)).strip() if book else name,
+                         "snippet": clean(desc.group(1))[:260] if desc else ""})
     return hits
 
 
+STOP = {"what", "when", "where", "which", "should", "would", "could", "there", "with",
+        "have", "from", "that", "this", "your", "does", "make", "need", "into", "about", "some", "they", "them",
+        "their", "than", "then", "also", "just", "like", "know", "quoi", "comment", "est-ce", "pour"}
+
+
+def key_words(question):
+    return [w for w in re.findall(r"\w{4,}", question.lower()) if w not in STOP]
+
+
+def find_pages(question, per_book=4, limit=12):
+    """Pages across every collection that match the question's key words, for the Find pages view."""
+    words = key_words(question)
+    pattern = " ".join(words) or question
+    names = books()[:16]
+    if not names:
+        return []
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(lambda n: search_book(n, pattern, per_book), names))
+    out, seen = [], set()
+    for hits in results:
+        for h in hits:
+            if h["url"] not in seen:
+                seen.add(h["url"])
+                h["named"] = any(w[:5] in h["title"].lower() for w in words)  # title names a key word
+                out.append(h)
+    out.sort(key=lambda h: not h["named"])
+    return out[:limit]
+
+
 def look_up(question, limit=3):
-    words = [w for w in re.findall(r"\w{4,}", question.lower())
-             if w not in {"what", "when", "where", "which", "should", "would", "could", "there", "with",
-                          "have", "from", "that", "this", "your", "does", "make", "need", "into", "about", "some", "they", "them",
-                          "their", "than", "then", "also", "just", "like", "know", "quoi", "comment", "est-ce", "pour"}]
+    words = key_words(question)
     pattern = " ".join(words) or question
     names = books()[:16]
     if not names:
@@ -170,6 +205,10 @@ class Shelf(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/status"):
             return self.json({"ask": alive(AI, "/health"), "library": alive(LIB, "/library/"),
                               "books": len(books()) if alive(LIB, "/library/") else 0})
+        if self.path.startswith("/api/search"):
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("q", [""])[0].strip()[:300]
+            found = find_pages(q) if q and alive(LIB, "/library/") else []
+            return self.json({"q": q, "words": " ".join(key_words(q)), "results": found})
         if "Range" in self.headers:
             return self.ranged()
         return super().do_GET()
@@ -256,12 +295,17 @@ class Shelf(SimpleHTTPRequestHandler):
         sources = look_up(question) if alive(LIB, "/library/") else []
         self.sse({"sources": [{"n": i + 1, "title": s["title"], "book": s["book"], "url": s["url"]}
                               for i, s in enumerate(sources)]})
+        turns = []   # the last two exchanges, so a follow-up like "and for a child?" has something to follow
+        for t in (req.get("history") or [])[-2:]:
+            if isinstance(t, dict) and str(t.get("q", "")).strip() and str(t.get("a", "")).strip():
+                turns += [{"role": "user", "content": str(t["q"])[:400]},
+                          {"role": "assistant", "content": re.sub(r"\s*\[\d+\]", "", str(t["a"]))[:900]}]
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
         user = (f"Library extracts:\n{context}\n\nQuestion: {question}" if context else
                 f"No library pages matched this question. Answer from general knowledge and do not use citation numbers.\n\nQuestion: {question}")
         payload = json.dumps({"model": "local", "stream": True, "temperature": 0.3, "max_tokens": 700,
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
-                              "messages": [{"role": "system", "content": SYSTEM},
+                              "messages": [{"role": "system", "content": SYSTEM}, *turns,
                                            {"role": "user", "content": user}]})
         try:
             conn, r = upstream(AI, "POST", "/v1/chat/completions", payload,
