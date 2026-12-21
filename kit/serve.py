@@ -374,7 +374,9 @@ def unsupported_numbers(answer, sources):
     for m in NUM.finditer(body):
         raw = m.group(0).strip()
         n = re.match(r"\d+(?:[.,]\d+)?", raw).group(0)
-        if n in have_nums:
+        if n in have_nums or n == "911":          # 911 comes from Lodge's own prompt, not the model
+            continue
+        if False:
             continue
         if raw not in out:
             out.append(raw)

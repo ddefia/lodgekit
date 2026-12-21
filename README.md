@@ -100,8 +100,14 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - When nothing matches, Ask no longer guesses: it says so and offers Find pages, the Emergency page, or "Ask the AI anyway". The prompt tells the model to use only the extracts and to cite each fact.
 - 14 hand-picked practical questions (frostbite, hypothermia, water, fridge, burns, bleeding, choking, CPR, heat stroke, keeping warm, barbecue indoors, knots, a capital city, a bike tire): all but the barbecue question got relevant pages and a readable, cited answer in 4 to 14 seconds; the barbecue question was refused with no page. Answers still sometimes add steps the pages do not contain, so read the cited pages.
 
+### Scored run and offline run, 2026-12-21
+
+- Offline: the whole kit (kiwix-serve, serve.py, the 3B llamafile) was started under a macOS sandbox profile that denies all network traffic except loopback (a request to example.com failed at name lookup inside it). The shelf answered questions from the library and the local model as before. llamafile needed its own `--unsecure` flag only because two sandboxes cannot nest; switching Wi-Fi off itself was not done.
+- Scored: 14 questions, each with facts the answer must contain (for example warm-water rewarming for frostbite, cool running water for burns, direct pressure for bleeding) and wording it must not contain. 10 of 14 passed. The four that failed: hypothermia signs (the list left out confusion and drowsiness), fridge without power (no hours given), bowline knot and flat bike tire (the library has no tying or repair steps, and Ask answered from loosely related pages instead of saying so). Three answers were flagged for figures not in the pages (CPR rates and depths, which are correct but unsourced).
+- Tried and dropped: asking the 3B model whether the retrieved pages answer the question. It said NO for good water, burn and CPR pages, so it would have refused answerable questions.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.
-- The pocket, shelf and cellar tiers: only the sample tier has been built and started.
+- The shelf and cellar tiers have not been built. Linux has not been run.
 - Answer accuracy at scale: no benchmark.
