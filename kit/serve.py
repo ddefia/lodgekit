@@ -27,9 +27,11 @@ AI = ("127.0.0.1", int(os.environ.get("RC_AI_PORT", "8080")))
 SPECIAL = re.compile(r"<\|[a-z_]+\|>")  # model control tokens never belong in an answer
 SYSTEM = (
     "You are Lodge, a calm, practical assistant on an offline computer, possibly during an "
-    "internet or power outage. Answer in the language of the question. Give short, concrete, safe steps. "
-    "When library extracts are provided, base the answer on them and cite them as [1], [2]. "
-    "If the extracts do not cover the question, say so briefly, then answer from general knowledge. "
+    "internet or power outage. Answer in the language of the question, in plain words, in at most "
+    "about 150 words, with short numbered steps when the answer is a procedure. "
+    "When library extracts are provided, use ONLY what the extracts say: do not add numbers, doses, "
+    "times or steps that are not in them, and end every sentence that states a fact with its extract number in brackets, like [1] or [2]. "
+    "If the extracts do not answer the question, say that in one sentence and stop. "
     "For medical emergencies, tell people to call 911 if any phone works."
 )
 # Library collections searched first for an answer: practical guides, then medicine, then encyclopedias.
@@ -52,6 +54,21 @@ def get_text(addr, path, timeout=8):
         conn.close()
 
 
+def get_page(path, timeout=6):
+    """A library page, following the redirects some titles use (CPR -> Cardiopulmonary resuscitation)."""
+    for _ in range(4):
+        conn, r = upstream(LIB, "GET", path, timeout=timeout)
+        try:
+            if r.status in (301, 302, 303, 307, 308) and r.getheader("Location"):
+                path = urllib.parse.urlsplit(r.getheader("Location")).path
+                r.read()
+                continue
+            return path, r.status, r.read().decode("utf-8", "replace")
+        finally:
+            conn.close()
+    return path, 0, ""
+
+
 def alive(addr, path):
     try:
         status, _ = get_text(addr, path, timeout=2)
@@ -61,6 +78,7 @@ def alive(addr, path):
 
 
 _books = None
+_titles = {}
 def books():
     """Names of the library's collections, most useful first."""
     global _books
@@ -71,6 +89,10 @@ def books():
             names = re.findall(r'<link type="text/html" href="/library/content/([^"/]+)"', feed)
         except OSError:
             return []
+        for entry in re.findall(r"(?s)<entry>(.*?)</entry>", feed):
+            t = re.search(r"<title>(.*?)</title>", entry, re.S); c = re.search(r'/library/content/([^"/]+)"', entry)
+            if t and c:
+                _titles[c.group(1)] = html.unescape(t.group(1)).strip()
         rank = lambda n: next((i for i, k in enumerate(PRIORITY) if k in n), len(PRIORITY))
         _books = sorted(set(names), key=rank)
     return _books
@@ -127,13 +149,21 @@ def search_book(name, pattern, n=2):
     return hits
 
 
-STOP = {"what", "when", "where", "which", "should", "would", "could", "there", "with",
+STOP = {"what", "when", "where", "which", "should", "would", "could", "there", "with", "keep", "going", "take", "best",
+        "good", "long", "many", "much", "more", "most", "very", "only", "over", "after", "before", "while", "being",
+        "perform", "doing", "using", "gets", "getting", "happen", "happens", "someone", "anyone", "something",
         "have", "from", "that", "this", "your", "does", "make", "need", "into", "about", "some", "they", "them",
         "their", "than", "then", "also", "just", "like", "know", "quoi", "comment", "est-ce", "pour"}
 
 
+SHORT_STOP = {"how", "the", "and", "for", "are", "was", "can", "you", "why", "who", "not", "but", "any", "has", "had",
+              "its", "our", "out", "too", "did", "off", "own", "let", "get", "got", "use", "may", "say", "see", "new",
+              "now", "yes", "his", "her", "him", "she", "they", "with", "this", "that", "from", "have", "will", "your"}
+
+
 def key_words(question):
-    return [w for w in re.findall(r"\w{4,}", question.lower()) if w not in STOP]
+    # Three-letter words are kept (CPR, ice, gas) unless they are plain filler.
+    return [w for w in re.findall(r"\w{3,}", question.lower()) if w not in STOP and w not in SHORT_STOP]
 
 
 def find_pages(question, per_book=4, limit=12):
@@ -156,34 +186,105 @@ def find_pages(question, per_book=4, limit=12):
     return out[:limit]
 
 
+def title_pages(name, word):
+    """The article named exactly like the word (Burn, Frostbite, Bleeding), found by title, not full text."""
+    q = urllib.parse.urlencode({"content": name, "term": word, "count": 4})
+    try:
+        status, body = get_text(LIB, "/library/suggest?" + q, timeout=4)
+        items = json.loads(body) if status == 200 else []
+    except (OSError, ValueError):
+        return []
+    out = []
+    for it in items:
+        label = re.sub(r"<[^>]+>", "", html.unescape(it.get("label", ""))).strip()
+        path = it.get("path")
+        if path and label.lower() == word.lower():
+            out.append({"title": label, "url": f"/library/content/{name}/{path}", "book": _titles.get(name, name), "exact": True})
+    return out
+
+
+def extract_for(title, text, words):
+    """Question-and-answer pages: keep the start of the question plus the best stretch of the answers."""
+    m = re.search(r"\n\s*\d+ Answers?\b", text)
+    if m and m.start() > 40:
+        return (text[:m.start()].strip()[:420] + "\n" + best_window(text[m.start():], words, 1250)).strip()
+    return best_window(text, words, 1700)
+
+
+def _queries(words):
+    """Search wordings from strictest to loosest. Full-text search needs every word on the page, so a
+    reworded question often needs a word or two dropped before it finds the page that answers it."""
+    qs = [words]
+    if len(words) > 2:
+        qs += [words[:i] + words[i + 1:] for i in range(len(words))]
+    if len(words) > 1:
+        qs.append(sorted(words, key=len, reverse=True)[:2])
+    qs.append([max(words, key=len)])
+    seen, out = set(), []
+    for q in qs:
+        k = " ".join(q)
+        if k not in seen:
+            seen.add(k); out.append(q)
+    return out[:7]
+
+
 def look_up(question, limit=3):
     words = key_words(question)
-    pattern = " ".join(words) or question
     names = books()[:16]
     if not names:
         return []
-    with ThreadPoolExecutor(8) as ex:
-        results = list(ex.map(lambda n: search_book(n, pattern), names))
-    picked, seen = [], set()
-    for hits in results:          # already in priority order
-        for h in hits[:1]:
-            if h["title"].lower() not in seen:
-                seen.add(h["title"].lower()); picked.append(h)
-    picked = picked[:limit]
-    # Full-text search matches any one word, so "safe drinking water" can surface a radio page about
-    # water in a cable. Keep a page only if its title names one key word and the page mentions most of them.
-    need = max(1, math.ceil(len(words) * 0.75))
-    for h in picked:
+    if not words:
+        words = re.findall(r"\w{3,}", question.lower())[:4]
+    if not words:
+        return []
+    cands, seen = [], set()
+    for q in _queries(words):
+        with ThreadPoolExecutor(8) as ex:
+            results = list(ex.map(lambda n: search_book(n, " ".join(q), 3), names))
+        for rank, hits in enumerate(results):        # collections are in priority order
+            for h in hits:
+                if h["url"] not in seen:
+                    seen.add(h["url"]); h["rank"] = rank; cands.append(h)
+        if len(cands) >= 6:
+            break
+    for w in sorted(words, key=len, reverse=True)[:3]:
+        with ThreadPoolExecutor(8) as ex:
+            exact = [h for hits in ex.map(lambda n: title_pages(n, w), names) for h in hits]
+        for rank, h in enumerate(exact):
+            if h["url"] not in seen:
+                seen.add(h["url"]); h["rank"] = rank; cands.append(h)
+    # A page counts only if its title names a key word. Then it is scored by how much of the question
+    # the page covers, so "safe drinking water" is not answered by a radio page about water in a cable.
+    titled = [h for h in cands if any(w[:5] in h["title"].lower() for w in words)]
+    titled.sort(key=lambda h: (not h.get("exact"), -sum(1 for w in words if w[:5] in h["title"].lower()), h["rank"]))
+    need = max(1, math.ceil(len(words) * 0.5))
+    scored = []
+    for h in titled[:8]:
         try:
-            _, page = get_text(LIB, h["url"], timeout=6)
-            text = strip_html(page)
-            low = (h["title"] + " " + text).lower()
-            covered = sum(1 for w in words if w[:5] in low)
-            titled = any(w[:5] in h["title"].lower() for w in words)  # sidebars add stray words; the title doesn't
-            h["extract"] = best_window(text, words) if covered >= need and titled else ""
+            final, status, page = get_page(h["url"])
         except OSError:
-            h["extract"] = ""
-    return [h for h in picked if h["extract"]]
+            continue
+        if status != 200:
+            continue
+        if final != h["url"]:                     # a redirect: show the article it leads to
+            h["url"] = final
+            t = re.search(r"<title>(.*?)</title>", page, re.S)
+            if t:
+                h["title"] = html.unescape(t.group(1)).strip()
+        text = strip_html(page)
+        low = (h["title"] + " " + text).lower()
+        covered = sum(1 for w in words if w[:5] in low)
+        if covered < (math.ceil(len(words) * 0.75) if h.get("exact") else need):   # a title that is only one common word must cover most of the question
+            continue
+        h["extract"] = extract_for(h["title"], text, words)
+        h["score"] = covered / len(words) + 0.6 * sum(1 for w in words if w[:5] in h["title"].lower()) / len(words) + (0.8 if h.get("exact") else 0)
+        scored.append(h)
+    scored.sort(key=lambda h: (-h["score"], h["rank"]))
+    out, titles = [], set()
+    for h in scored:                      # one page per title, even when two collections carry it
+        if h.get("extract") and h["title"].lower() not in titles:
+            titles.add(h["title"].lower()); out.append(h)
+    return out[:limit]
 
 
 class Shelf(SimpleHTTPRequestHandler):
@@ -300,10 +401,13 @@ class Shelf(SimpleHTTPRequestHandler):
             if isinstance(t, dict) and str(t.get("q", "")).strip() and str(t.get("a", "")).strip():
                 turns += [{"role": "user", "content": str(t["q"])[:400]},
                           {"role": "assistant", "content": re.sub(r"\s*\[\d+\]", "", str(t["a"]))[:900]}]
+        if not sources and not req.get("anyway"):
+            self.sse({"nomatch": True})
+            return self.sse({"done": True})
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
         user = (f"Library extracts:\n{context}\n\nQuestion: {question}" if context else
-                f"No library pages matched this question. Answer from general knowledge and do not use citation numbers.\n\nQuestion: {question}")
-        payload = json.dumps({"model": "local", "stream": True, "temperature": 0.3, "max_tokens": 700,
+                f"No library pages matched this question. Say in one sentence that the library has nothing on it, then give at most three short, cautious general tips, and tell the person to check a trusted source. Do not use citation numbers and do not invent figures.\n\nQuestion: {question}")
+        payload = json.dumps({"model": "local", "stream": True, "temperature": 0.2, "max_tokens": 700,
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM}, *turns,
                                            {"role": "user", "content": user}]})

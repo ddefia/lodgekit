@@ -35,6 +35,8 @@
   .cite:hover{background:var(--beet);color:#fff}
   .notice{margin-top:12px;padding:10px 12px;border-left:3px solid var(--amber);background:#fff8e8;font-size:14px;line-height:1.5;max-width:70ch}
   .notice b{font-weight:600}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .acts .btn{padding:8px 13px}
   .cards{display:flex;flex-direction:column;gap:8px;margin-top:14px}
   .cards .lab{font:600 12px var(--sans);color:var(--ink-2);margin-top:6px}
   .pg{display:block;width:100%;text-align:left;font:inherit;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:10px 12px;cursor:pointer}
@@ -305,6 +307,8 @@ thread.addEventListener('click', e => {
   if (chip) { $('q').value = chip.textContent; $('f').requestSubmit(); return; }
   const pg = e.target.closest('.pg');
   if (pg) { openPage(pg.dataset.url, pg.dataset.title, pg); return; }
+  const act = e.target.closest('[data-act]');
+  if (act) { const m = act.closest('.msg'); if (busy || !m || !m._q) return; act.closest('.acts').remove(); if (act.dataset.act === 'anyway') ask(m._q, true); else { setMode('find'); row('me', 'You', `<div class="txt">${esc(m._q)}</div>`); find(m._q); } return; }
   const c = e.target.closest('.cite');
   if (c) { const m = c.closest('.msg'); const p = m && m._src && m._src[+c.dataset.n - 1]; if (p) openPage(p.url, p.title); }
 });
@@ -357,13 +361,14 @@ async function find(q) {
 const fmt = (t, n) => esc(n ? t.replace(/\s*\[(\d+)\]/g, (m, d) => +d >= 1 && +d <= n ? m : '') : t.replace(/\s*\[\d+\]/g, ''))
   .replace(/^#{1,4}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<button type="button" class="cite" data-n="$1">$1</button>');
 
-async function ask(q) {
+async function ask(q, anyway = false) {
   const m = row('ai', 'Lodge', '<div class="stat"><span class="spin"></span>Looking in the library…</div><div class="txt"></div><div class="cards"></div>');
+  m._q = q;
   const stat = m.querySelector('.stat'), out = m.querySelector('.txt'), cards = m.querySelector('.cards');
   setBusy(true); ctrl = new AbortController();
   let text = '', nsrc = 0;
   try {
-    const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: ctrl.signal, body: JSON.stringify({q, history: history.slice(-2)})});
+    const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: ctrl.signal, body: JSON.stringify({q, anyway, history: history.slice(-2)})});
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
     for (;;) {
       const {done, value} = await rd.read(); if (done) break;
@@ -377,12 +382,20 @@ async function ask(q) {
           stat.innerHTML = '<span class="spin"></span>' + (nsrc ? `Read ${nsrc} library page${nsrc === 1 ? '' : 's'}. Writing…` : 'No library page matched. Writing from the AI alone…');
           cards.innerHTML = nsrc ? '<div class="lab">Pages used. Click one to read it.</div>' + d.sources.map(s => pageCard(s, s.n)).join('') : '';
         }
+        if (d.nomatch) {
+          stat.textContent = '';
+          out.textContent = 'The library has nothing on this, so I won’t guess. Lodge only answers from pages it can show you.';
+          const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = missNote('No page matched.');
+          const a = document.createElement('div'); a.className = 'acts';
+          a.innerHTML = '<button type="button" class="btn ghost" data-act="find">Find pages instead</button><a class="btn ghost" href="emergency.html">Emergency steps</a><button type="button" class="btn ghost" data-act="anyway">Ask the AI anyway (may be wrong)</button>';
+          m.appendChild(n); m.appendChild(a);
+        }
         if (d.t) { const stick = near(); text += d.t; out.innerHTML = fmt(text, nsrc); if (stick) down(); }
         if (d.error) { stat.textContent = ''; out.textContent = d.error; }
       }
     }
     stat.textContent = nsrc ? `Based on ${nsrc} library page${nsrc === 1 ? '' : 's'}. Check them: this is a small AI.` : '';
-    if (!nsrc && text) { const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = missNote('Not from the library.') + ' This answer comes from the AI alone and may be wrong.'; m.appendChild(n); }
+    if (!nsrc && text && anyway) { const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = missNote('Not from the library.') + ' This answer comes from the AI alone and may be wrong.'; m.appendChild(n); }
     if (text) history.push({q, a: text});
   } catch (err) {
     stat.textContent = '';

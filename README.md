@@ -91,6 +91,13 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - 10 questions outside the library (food, water, first aid, knots, a capital city, French): 9 returned no source; 1 returned an unrelated page.
 - Reading 3 sourced answers against their pages: one was fine, one drifted into invented detail, and one said a filter "will likely prevent" key clicks when the cited page says no. Unsourced, the model gave a wrong bowline recipe. Treat answers as a pointer to the cited pages, not as the answer.
 
+### Pocket kit with the 3B model, 2026-12-21
+
+- `./build.sh --tier pocket` (3.9 GB download, 16 files, all checksums matched) ran end to end and was started with Llama 3.2 3B Q6 in place of the 1B model.
+- Retrieval changed after the sample test: the question is searched with several wordings (strict to loose), articles named exactly like a key word (Burn, Frostbite, CPR) are looked up by title and follow redirects, Q&A pages keep the question plus the best answer, and a page is kept only if its title names a key word and it covers most of the question.
+- When nothing matches, Ask no longer guesses: it says so and offers Find pages, the Emergency page, or "Ask the AI anyway". The prompt tells the model to use only the extracts and to cite each fact.
+- 14 hand-picked practical questions (frostbite, hypothermia, water, fridge, burns, bleeding, choking, CPR, heat stroke, keeping warm, barbecue indoors, knots, a capital city, a bike tire): all but the barbecue question got relevant pages and a readable, cited answer in 4 to 14 seconds; the barbecue question was refused with no page. Answers still sometimes add steps the pages do not contain, so read the cited pages.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.
