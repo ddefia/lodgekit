@@ -136,10 +136,10 @@ def best_window(text, words, size=1400, howto=True, intent=ACTION):
 
     def score(p):
         low = p.lower()
-        s = sum(low.count(w) for w in stems)
+        s = sum(min(low.count(w), 1) for w in stems)       # a word repeated 20 times is the page's topic, not an answer
         if re.search(r"retrieved \d{4}|doi:|isbn|bibcode|\bpmid\b|archived from the original", low):
             return 0                         # a reference list, not an answer
-        s += 1.5 * sum(1 for a in intent if a in low)
+        s += (1.5 if intent is ACTION else 4.0) * sum(1 for a in intent if a in low)
         return s
 
     pscores = [score(p) for p in paras]
@@ -378,7 +378,8 @@ def look_up(question, limit=4):
         top = top + [qa]                  # up to two worked examples, in addition to the encyclopedia pages
     out = top
     if alive(AI, "/health"):
-        out = [h for h in out if helps(question, h["title"], h["extract"])]
+        # Pages found by exact title or by the model's own topic list were already matched on subject; judge only the rest.
+        out = [h for h in out if h.get("exact") or h.get("topic") or helps(question, h["title"], h["extract"])]
     return out[:limit + 2]
 
 
@@ -424,6 +425,9 @@ def ungrounded(answer, sources):
         if hit / len(words) < 0.55:
             out.append(t if len(t) <= 130 else t[:130].rsplit(" ", 1)[0] + "…")
     return out, total
+
+
+RISKY = re.compile(r"\b(bleed|blood|burn|scald|poison|overdose|dose|medic|drug|pill|infect|wound|fracture|broken bone|sprain|bite|sting|snake|spider|choke|choking|cpr|heart|stroke|seizure|faint|unconscious|breath|asthma|allerg|pregnan|baby|infant|child|fever|vomit|diarrh|dehydrat|hypotherm|frostbite|heat ?stroke|carbon monoxide|\bco\b|gas leak|propane|natural gas|fire|smoke|electri|shock|wire|drown|flood|chemical|bleach|ammonia|toxic|mushroom|berr(y|ies)|food safe|spoil|expired|botulism|boil water|purif|drink(ing)? water|safe to (eat|drink|use))", re.I)
 
 
 class Shelf(SimpleHTTPRequestHandler):
@@ -532,7 +536,9 @@ class Shelf(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
 
-        sources = look_up(question) if alive(LIB, "/library/") else []
+        risky = bool(RISKY.search(question))
+        anyway = bool(req.get("anyway"))
+        sources = look_up(question) if not anyway and alive(LIB, "/library/") else []
         self.sse({"sources": [{"n": i + 1, "title": s["title"], "book": s["book"], "url": s["url"]}
                               for i, s in enumerate(sources)]})
         turns = []   # the last two exchanges, so a follow-up like "and for a child?" has something to follow
@@ -540,12 +546,15 @@ class Shelf(SimpleHTTPRequestHandler):
             if isinstance(t, dict) and str(t.get("q", "")).strip() and str(t.get("a", "")).strip():
                 turns += [{"role": "user", "content": str(t["q"])[:400]},
                           {"role": "assistant", "content": re.sub(r"\s*\[\d+\]", "", str(t["a"]))[:900]}]
-        if not sources and not req.get("anyway"):
-            self.sse({"nomatch": True})
-            return self.sse({"done": True})
+        if not sources and not anyway:
+            if risky:                       # health, fire, gas, water, food safety: pages or nothing, unless the person insists
+                self.sse({"nomatch": True})
+                return self.sse({"done": True})
+            anyway = True                   # an everyday question the library lacks: a plain answer from the model, labelled as such
+            self.sse({"general": True})
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
         user = (f"Library extracts:\n{context}\n\nQuestion: {question}" if context else
-                f"No library pages matched this question. Say in one sentence that the library has nothing on it, then give at most three short, cautious general tips, and tell the person to check a trusted source. Do not use citation numbers and do not invent figures.\n\nQuestion: {question}")
+                f"The library has no page on this. Answer simply and practically from general knowledge, in plain words, in under 120 words, with short numbered steps if it is a procedure. Do not use citation numbers. If it touches health, safety, fire, gas, electricity or chemicals, give only cautious basics and tell the person to check a trusted source.\n\nQuestion: {question}")
         payload = json.dumps({"model": "local", "stream": True, "temperature": 0, "max_tokens": 700,
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM}, *turns,
@@ -578,7 +587,7 @@ class Shelf(SimpleHTTPRequestHandler):
                     self.sse({"unsupported": bad})
                 loose, total = ungrounded(answer, sources)
                 if loose and len(loose) >= max(2, (total + 1) // 2):
-                    self.sse({"retract": True})          # most of it is not from the pages: take it back
+                    self.sse({"retract": True, "risky": risky})          # most of it is not from the pages: take it back
                 elif loose:
                     self.sse({"ungrounded": loose[:4]})
         except OSError:

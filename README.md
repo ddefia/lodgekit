@@ -118,6 +118,11 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - The same 14 questions were scored twice: 14 of 14 both times, with identical results. For the bowline and the bike tire the library holds no real steps, so withdrawing the answer counts as correct in the scorer; the bike-tire answer was withdrawn and the bowline answer (steps taken from a climbing thread) was kept, unflagged.
 - This is still a keyword check written by the same person who wrote the fixes, on 14 questions. It is not a benchmark.
 
+### Everyday questions fall back to the model, 2026-12-21
+
+- Feedback from the owner: a flat bike tire is common knowledge and the model can answer it, so withdrawing the answer was too strict. Now questions that touch health, fire, gas, electricity, chemicals, water or food safety still answer from library pages only (a miss offers Find pages, Emergency steps or "ask anyway"). Everyday questions the pages don't cover get a plain answer from the model, labelled "Not from the library".
+- Ten held-out questions (not used while tuning) were read by hand: nosebleed, sprained ankle, bleach water treatment, tallest mountain and finding north were good; snake bite and food gone bad were generic; jellyfish was refused honestly; carbon monoxide symptoms wrongly said "not stated" until the passage picker stopped letting a repeated title word outweigh "symptoms", after which it quoted the page. Several answers took 40 to 80 seconds while this Mac was swapping heavily.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.

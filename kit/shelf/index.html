@@ -366,7 +366,7 @@ async function ask(q, anyway = false) {
   m._q = q;
   const stat = m.querySelector('.stat'), out = m.querySelector('.txt'), cards = m.querySelector('.cards');
   setBusy(true); ctrl = new AbortController();
-  let text = '', nsrc = 0;
+  let text = '', nsrc = 0, general = false, retry = false;
   try {
     const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: ctrl.signal, body: JSON.stringify({q, anyway, history: history.slice(-2)})});
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
@@ -396,7 +396,11 @@ async function ask(q, anyway = false) {
           n.innerHTML = '<b>Check these figures.</b> The AI wrote ' + d.unsupported.map(x => '<b>' + x.replace(/</g, '&lt;') + '</b>').join(', ') + ', which ' + (d.unsupported.length === 1 ? 'is' : 'are') + ' not in the pages it read. Open the pages before relying on ' + (d.unsupported.length === 1 ? 'it' : 'them') + '.';
           m.appendChild(n);
         }
-        if (d.retract) {
+        if (d.general) { general = true; stat.innerHTML = '<span class="spin"></span>The library has nothing on this. Answering from the AI’s general knowledge…'; }
+        if (d.retract && !d.risky) {
+          text = ''; stat.textContent = ''; retry = true;
+          out.textContent = 'The library pages didn’t cover this, so here is a plain answer from the AI’s own knowledge instead.';
+        } else if (d.retract) {
           text = ''; stat.textContent = '';
           out.innerHTML = 'The pages I found don’t give a reliable answer to this. Most of what the AI wrote was not in them, so I’ve taken it back. Open the pages listed below, or try Find pages with different words.';
           const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = '<b>Answer withdrawn.</b> A small AI will fill gaps from memory. Lodge only keeps answers that come from the pages it read.';
@@ -412,7 +416,7 @@ async function ask(q, anyway = false) {
       }
     }
     stat.textContent = nsrc ? `Based on ${nsrc} library page${nsrc === 1 ? '' : 's'}. Check them: this is a small AI.` : '';
-    if (!nsrc && text && anyway) { const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = missNote('Not from the library.') + ' This answer comes from the AI alone and may be wrong.'; m.appendChild(n); }
+    if (!nsrc && text && (anyway || general)) { const n = document.createElement('div'); n.className = 'notice'; n.innerHTML = general ? '<b>Not from the library.</b> The library has nothing on this, so this is the AI’s general knowledge. Fine for everyday jobs; check anything that matters.' : missNote('Not from the library.') + ' This answer comes from the AI alone and may be wrong.'; m.appendChild(n); }
     if (text) history.push({q, a: text});
   } catch (err) {
     stat.textContent = '';
@@ -420,6 +424,7 @@ async function ask(q, anyway = false) {
     else out.textContent = 'Lodge isn’t running. Start it again with “Open Lodge” (or bash start.sh).';
   }
   setBusy(false); down();
+  if (retry) ask(q, true);
 }
 </script>
 </body>
