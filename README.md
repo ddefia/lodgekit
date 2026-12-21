@@ -112,6 +112,12 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 - Scored again with the same 14 questions and the same expected facts: 13 of 14 passed on two separate runs. The miss differed (bike tire in the first, hypothermia signs missing confusion and drowsiness in the second), so the model's output varies run to run even at low temperature.
 - The pass test only checks keywords. Two passes (bowline, bike tire) rest on pages that do not hold real steps; the grounding check flags 4 of the 5 bike-tire steps as not in the pages, and the bowline steps were not flagged.
 
+### Repeatable run with answer withdrawal, 2026-12-21
+
+- Temperature is now 0, so the same question gives the same answer. When at least half of an answer's lines are mostly absent from the pages, the shelf withdraws the answer and says so instead of leaving guessed steps on screen.
+- The same 14 questions were scored twice: 14 of 14 both times, with identical results. For the bowline and the bike tire the library holds no real steps, so withdrawing the answer counts as correct in the scorer; the bike-tire answer was withdrawn and the bowline answer (steps taken from a climbing thread) was kept, unflagged.
+- This is still a keyword check written by the same person who wrote the fixes, on 14 questions. It is not a benchmark.
+
 ### Not run
 
 - Linux: the Linux x86_64 and arm64 downloads (kiwix-tools, go-pmtiles) resolve with checksums using a faked `uname`, but nothing has been built or started on Linux. Windows runs through WSL, untested.

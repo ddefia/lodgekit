@@ -412,17 +412,18 @@ def ungrounded(answer, sources):
     have = " ".join(s["title"] + " " + s["extract"] for s in sources).lower()
     stems = set(re.findall(r"[a-z]{4,}", have))
     stems = stems | {w[:5] for w in stems}
-    out = []
+    out, total = [], 0
     for line in re.split(r"\n+|(?<=[.!?])\s+", answer):
         t = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]|^\s*(?:\d+[.)]|[-*•])\s*|\*\*", "", line).strip()
         t = re.sub(r"\s+([.,;:])", r"\1", t)
         words = [w for w in re.findall(r"[a-z]{5,}", t.lower()) if w not in FILLER]
         if len(words) < 4 or t.lower().startswith(("note", "it's always", "if you are not", "if you're not", "call ")):
             continue
+        total += 1
         hit = sum(1 for w in words if w in stems or w[:5] in stems)
         if hit / len(words) < 0.55:
             out.append(t if len(t) <= 130 else t[:130].rsplit(" ", 1)[0] + "…")
-    return out[:4]
+    return out, total
 
 
 class Shelf(SimpleHTTPRequestHandler):
@@ -545,7 +546,7 @@ class Shelf(SimpleHTTPRequestHandler):
         context = "\n\n".join(f"[{i + 1}] {s['title']} ({s['book']}):\n{s['extract']}" for i, s in enumerate(sources))
         user = (f"Library extracts:\n{context}\n\nQuestion: {question}" if context else
                 f"No library pages matched this question. Say in one sentence that the library has nothing on it, then give at most three short, cautious general tips, and tell the person to check a trusted source. Do not use citation numbers and do not invent figures.\n\nQuestion: {question}")
-        payload = json.dumps({"model": "local", "stream": True, "temperature": 0.2, "max_tokens": 700,
+        payload = json.dumps({"model": "local", "stream": True, "temperature": 0, "max_tokens": 700,
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM}, *turns,
                                            {"role": "user", "content": user}]})
@@ -575,9 +576,11 @@ class Shelf(SimpleHTTPRequestHandler):
                 bad = unsupported_numbers(answer, sources)
                 if bad:
                     self.sse({"unsupported": bad})
-                loose = ungrounded(answer, sources)
-                if loose:
-                    self.sse({"ungrounded": loose})
+                loose, total = ungrounded(answer, sources)
+                if loose and len(loose) >= max(2, (total + 1) // 2):
+                    self.sse({"retract": True})          # most of it is not from the pages: take it back
+                elif loose:
+                    self.sse({"ungrounded": loose[:4]})
         except OSError:
             self.sse({"error": "The AI isn't answering yet. If Lodge just started, give it 30 seconds and ask again."})
         self.sse({"done": True})
