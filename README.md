@@ -127,7 +127,7 @@ shasum -a 256 site/lodge-kit.zip   # then update site/SHA256SUMS and #zipsum in 
 
 - One batched model call now picks the relevant pages instead of one call per page: lookup went from 18 s to 10 s for "start a fire without matches" and from 6.7 s to 4.7 s for "food gone bad". Titles that are lists, games, albums or films are dropped before that.
 - Whole answers still took 20 to 50 seconds in the last run, against 8 to 15 seconds earlier in the day, because this 16 GB Mac was at 11 GB of swap with under 1 GB free (browser, mail and chat apps open). Expect the first number on a laptop with free memory, not the second; it was not re-measured on a quiet machine.
-- `start.sh` now restarts the model on the processor alone (`--gpu disable`) if it dies while loading. The model segfaulted once in the graphics-memory allocation when memory was short. The flag exists in llamafile; the fallback path itself has not been triggered.
+- `start.sh` now restarts the model on the processor alone (`--gpu disable`) if it dies while loading. The model segfaulted once in the graphics-memory allocation when memory was short. Tested by killing the model two seconds after start: the launcher printed "restarted without the graphics chip", the model loaded on the CPU and answered the choking question correctly (59 s, on a Mac that was already swapping heavily).
 - Latest scored run: 13 of 14. The water answer boiled for 1 to 3 minutes (correct) but the rubric wants the words filter, purify or similar, so it counts as a miss.
 
 ### Not run
