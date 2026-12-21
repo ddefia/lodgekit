@@ -391,6 +391,11 @@ async function ask(q, anyway = false) {
           m.appendChild(n); m.appendChild(a);
         }
         if (d.t) { const stick = near(); text += d.t; out.innerHTML = fmt(text, nsrc); if (stick) down(); }
+        if (d.unsupported) {
+          const n = document.createElement('div'); n.className = 'notice';
+          n.innerHTML = '<b>Check these figures.</b> The AI wrote ' + d.unsupported.map(x => '<b>' + x.replace(/</g, '&lt;') + '</b>').join(', ') + ', which ' + (d.unsupported.length === 1 ? 'is' : 'are') + ' not in the pages it read. Open the pages before relying on ' + (d.unsupported.length === 1 ? 'it' : 'them') + '.';
+          m.appendChild(n);
+        }
         if (d.error) { stat.textContent = ''; out.textContent = d.error; }
       }
     }

@@ -79,7 +79,7 @@ HF_REPO_1B="Mozilla/Llama-3.2-1B-Instruct-llamafile"
 HF_REPO_3B="Mozilla/Llama-3.2-3B-Instruct-llamafile"
 case "$TIER" in
   sample) ZIMS=("${ZIM_SAMPLE[@]}"); HF_REPO="$HF_REPO_1B"; MODEL_FILE="Llama-3.2-1B-Instruct-Q4_K_M.llamafile"; MAXZOOM=13; CANADA_Z=6 ;;
-  pocket) ZIMS=("${ZIM_POCKET[@]}"); HF_REPO="$HF_REPO_1B"; MODEL_FILE="Llama-3.2-1B-Instruct-Q4_K_M.llamafile"; MAXZOOM=14; CANADA_Z=8 ;;
+  pocket) ZIMS=("${ZIM_POCKET[@]}"); HF_REPO="$HF_REPO_3B"; MODEL_FILE="Llama-3.2-3B-Instruct-Q4_K_M.llamafile"; MAXZOOM=14; CANADA_Z=8 ;;
   shelf)  ZIMS=("${ZIM_SHELF[@]}");  HF_REPO="$HF_REPO_3B"; MODEL_FILE="Llama-3.2-3B-Instruct-Q4_K_M.llamafile"; MAXZOOM=15; CANADA_Z=9 ;;
   cellar) ZIMS=("${ZIM_CELLAR[@]}"); HF_REPO="$HF_REPO_3B"; MODEL_FILE="Llama-3.2-3B-Instruct-Q6_K.llamafile"; MAXZOOM=15; CANADA_Z=10 ;;
   *) die "Tier must be sample, pocket, shelf or cellar." ;;

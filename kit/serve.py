@@ -105,19 +105,43 @@ def strip_html(page):
     return re.sub(r"[ \t\r\f\v]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
 
 
-def best_window(text, words, size=1400):
-    """The stretch of an article that mentions the question's words most."""
+ACTION = ("apply", "pressure", "should", "treat", "treatment", "first aid", "remove", "cool ", "wash", "call ", "seek",
+          "avoid", "do not", "don't", "keep ", "steps", "immediately", "management", "prevent", "elevat", "bandage",
+          "recommended", "emergency", "rescue", "boil", "filter", "purif", "disinfect", "warm ", "dry ")
+
+
+def best_window(text, words, size=1400, howto=True):
+    """The stretch of an article most worth reading: it mentions the question's words and, for a how-to
+    question, says what to do (apply, remove, call, avoid) rather than why it happens."""
     paras = [p.strip() for p in text.split("\n") if len(p.strip()) > 40]
     if not paras:
         return text[:size]
-    scored = [(sum(p.lower().count(w) for w in words), i) for i, p in enumerate(paras)]
-    _, start = max(scored)
+    stems = [w[:5] for w in words]
+
+    def score(p):
+        low = p.lower()
+        s = sum(low.count(w) for w in stems)
+        if howto:
+            s += 1.5 * sum(1 for a in ACTION if a in low)
+        return s
+
+    pscores = [score(p) for p in paras]
+    best, best_i = -1, 0
+    for i in range(len(paras)):          # the window that starts here and fits in `size`
+        total, used = 0, 0
+        for j in range(i, len(paras)):
+            if used + len(paras[j]) > size and used:
+                break
+            used += len(paras[j])
+            total += pscores[j]
+        if total > best:
+            best, best_i = total, i
     out = ""
-    for p in paras[start:]:
+    for p in paras[best_i:]:
         if len(out) + len(p) > size:
             break
         out += p + "\n"
-    return out.strip() or paras[start][:size]
+    return out.strip() or paras[best_i][:size]
 
 
 def clean(text):
@@ -186,7 +210,7 @@ def find_pages(question, per_book=4, limit=12):
     return out[:limit]
 
 
-def title_pages(name, word):
+def title_pages(name, word, prefix=False):
     """The article named exactly like the word (Burn, Frostbite, Bleeding), found by title, not full text."""
     q = urllib.parse.urlencode({"content": name, "term": word, "count": 4})
     try:
@@ -198,7 +222,8 @@ def title_pages(name, word):
     for it in items:
         label = re.sub(r"<[^>]+>", "", html.unescape(it.get("label", ""))).strip()
         path = it.get("path")
-        if path and label.lower() == word.lower():
+        same = label.lower() == word.lower() or (prefix and label.lower().startswith(word.lower()) and len(label.split()) <= len(word.split()) + 1)
+        if path and same:
             out.append({"title": label, "url": f"/library/content/{name}/{path}", "book": _titles.get(name, name), "exact": True})
     return out
 
@@ -209,6 +234,43 @@ def extract_for(title, text, words):
     if m and m.start() > 40:
         return (text[:m.start()].strip()[:420] + "\n" + best_window(text[m.start():], words, 1250)).strip()
     return best_window(text, words, 1700)
+
+
+def model_topics(question):
+    """Ask the local model which encyclopedia articles would answer this. It knows that 'safe to drink'
+    means 'Water purification' and 'stay warm' means 'Hypothermia', which word matching cannot see."""
+    payload = json.dumps({"model": "local", "stream": False, "temperature": 0, "max_tokens": 40,
+                          "stop": ["<|eot_id|>", "<|end_of_text|>"],
+                          "messages": [{"role": "system", "content": "You name Wikipedia article titles."},
+                                       {"role": "user", "content": f"Question: {question}\nGive the 3 Wikipedia article titles that best answer it, one per line, no numbers, no commentary. Use plain, common titles (for example Hypothermia, Water purification, Nosebleed, Flood, Carbon monoxide poisoning)."}]})
+    try:
+        conn, r = upstream(AI, "POST", "/v1/chat/completions", payload, {"Content-Type": "application/json"}, timeout=25)
+        data = json.loads(r.read())
+        conn.close()
+        text = data["choices"][0]["message"]["content"]
+    except (OSError, ValueError, KeyError, IndexError):
+        return []
+    out = []
+    for line in text.splitlines():
+        t = re.sub(r"^[\s\-*\d.)]+|[\"'*]", "", line).replace("_", " ").strip()
+        if 0 < len(t.split()) <= 4 and t.lower() not in [x.lower() for x in out]:
+            out.append(t)
+    return out[:3]
+
+
+def helps(question, title, extract):
+    """The local model reads the start of a page and says whether it helps with this question."""
+    payload = json.dumps({"model": "local", "stream": False, "temperature": 0, "max_tokens": 3,
+                          "stop": ["<|eot_id|>", "<|end_of_text|>"],
+                          "messages": [{"role": "system", "content": "You check whether a library page is about the subject of a question. Reply with one word: YES or NO."},
+                                       {"role": "user", "content": f"Question: {question}\nPage title: {title}\nPage start: {extract[:350]}\n\nIs this page about the same subject the question asks about (the same injury, illness, object, task or situation)? A page about a song, album, film, band, place or any other subject is NO. Reply YES or NO."}]})
+    try:
+        conn, r = upstream(AI, "POST", "/v1/chat/completions", payload, {"Content-Type": "application/json"}, timeout=25)
+        data = json.loads(r.read())
+        conn.close()
+        return data["choices"][0]["message"]["content"].strip().upper().startswith("YES")
+    except (OSError, ValueError, KeyError, IndexError):
+        return True      # if the model can't judge, keep the page rather than lose it
 
 
 def _queries(words):
@@ -228,7 +290,7 @@ def _queries(words):
     return out[:7]
 
 
-def look_up(question, limit=3):
+def look_up(question, limit=4):
     words = key_words(question)
     names = books()[:16]
     if not names:
@@ -247,19 +309,21 @@ def look_up(question, limit=3):
                     seen.add(h["url"]); h["rank"] = rank; cands.append(h)
         if len(cands) >= 6:
             break
-    for w in sorted(words, key=len, reverse=True)[:3]:
+    topics = model_topics(question) if alive(AI, "/health") else []
+    terms = [(t, True) for t in topics] + [(w, False) for w in sorted(words, key=len, reverse=True)[:3]]
+    for w, is_topic in terms:
         with ThreadPoolExecutor(8) as ex:
-            exact = [h for hits in ex.map(lambda n: title_pages(n, w), names) for h in hits]
+            exact = [h for hits in ex.map(lambda n: title_pages(n, w, is_topic), names) for h in hits]
         for rank, h in enumerate(exact):
             if h["url"] not in seen:
-                seen.add(h["url"]); h["rank"] = rank; cands.append(h)
+                seen.add(h["url"]); h["rank"] = rank; h["topic"] = is_topic; cands.append(h)
     # A page counts only if its title names a key word. Then it is scored by how much of the question
     # the page covers, so "safe drinking water" is not answered by a radio page about water in a cable.
-    titled = [h for h in cands if any(w[:5] in h["title"].lower() for w in words)]
-    titled.sort(key=lambda h: (not h.get("exact"), -sum(1 for w in words if w[:5] in h["title"].lower()), h["rank"]))
+    titled = [h for h in cands if h.get("topic") or any(w[:5] in h["title"].lower() for w in words)]
+    titled.sort(key=lambda h: (not h.get("topic"), not h.get("exact"), -sum(1 for w in words if w[:5] in h["title"].lower()), h["rank"]))
     need = max(1, math.ceil(len(words) * 0.5))
     scored = []
-    for h in titled[:8]:
+    for h in titled[:12]:
         try:
             final, status, page = get_page(h["url"])
         except OSError:
@@ -274,17 +338,47 @@ def look_up(question, limit=3):
         text = strip_html(page)
         low = (h["title"] + " " + text).lower()
         covered = sum(1 for w in words if w[:5] in low)
-        if covered < (math.ceil(len(words) * 0.75) if h.get("exact") else need):   # a title that is only one common word must cover most of the question
+        if covered < (1 if h.get("topic") else math.ceil(len(words) * 0.6) if h.get("exact") else need):   # a title that is only one common word must cover most of the question
             continue
         h["extract"] = extract_for(h["title"], text, words)
-        h["score"] = covered / len(words) + 0.6 * sum(1 for w in words if w[:5] in h["title"].lower()) / len(words) + (0.8 if h.get("exact") else 0)
+        h["qa"] = bool(re.search(r"\n\s*\d+ Answers?\b", text))
+        h["score"] = covered / len(words) + 1.0 * sum(1 for w in words if w[:5] in h["title"].lower()) / len(words) + (0.8 if h.get("exact") else 0) + (0.1 if h.get("topic") else 0)
         scored.append(h)
     scored.sort(key=lambda h: (-h["score"], h["rank"]))
     out, titles = [], set()
     for h in scored:                      # one page per title, even when two collections carry it
         if h.get("extract") and h["title"].lower() not in titles:
             titles.add(h["title"].lower()); out.append(h)
-    return out[:limit]
+    # Keep one worked question-and-answer page in the mix: people have asked many of these for real.
+    def is_qa(h):
+        return bool(re.search(r"\n\s*\d+ Answers?\b", h.get("extract", "") + "\n")) or "Q&A" in h.get("book", "") or h.get("qa")
+    top = out[:limit]
+    for qa in [h for h in out[limit:] if is_qa(h)][:2 - sum(1 for h in top if is_qa(h))]:
+        top = top + [qa]                  # up to two worked examples, in addition to the encyclopedia pages
+    out = top
+    if alive(AI, "/health"):
+        out = [h for h in out if helps(question, h["title"], h["extract"])]
+    return out[:limit + 2]
+
+
+NUM = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?:\s?(?:°\s?[CF]|%|hours?|hrs?|minutes?|mins?|days?|seconds?|cm|mm|inches|in|ml|mg|g|kg|lb|oz|mph|km))?", re.I)
+
+
+def unsupported_numbers(answer, sources):
+    """Figures the small model wrote that appear in none of the pages it was given: the usual way it goes wrong."""
+    body = re.sub(r"\[\d+(?:\s*,\s*\d+)*\]", " ", answer)
+    body = re.sub(r"(?m)^\s*\d+[.)]\s", " ", body)               # list numbering
+    have = " ".join(s["extract"] for s in sources).lower()
+    have_nums = set(re.findall(r"\d+(?:[.,]\d+)?", have))
+    out = []
+    for m in NUM.finditer(body):
+        raw = m.group(0).strip()
+        n = re.match(r"\d+(?:[.,]\d+)?", raw).group(0)
+        if n in have_nums:
+            continue
+        if raw not in out:
+            out.append(raw)
+    return out[:6]
 
 
 class Shelf(SimpleHTTPRequestHandler):
@@ -411,6 +505,7 @@ class Shelf(SimpleHTTPRequestHandler):
                               "stop": ["<|eot_id|>", "<|end_of_text|>", "<|start_header_id|>"],
                               "messages": [{"role": "system", "content": SYSTEM}, *turns,
                                            {"role": "user", "content": user}]})
+        answer = ""
         try:
             conn, r = upstream(AI, "POST", "/v1/chat/completions", payload,
                                {"Content-Type": "application/json"}, timeout=300)
@@ -429,8 +524,13 @@ class Shelf(SimpleHTTPRequestHandler):
                     continue
                 tok = SPECIAL.sub("", tok)
                 if tok:
+                    answer += tok
                     self.sse({"t": tok})
             conn.close()
+            if sources and answer:
+                bad = unsupported_numbers(answer, sources)
+                if bad:
+                    self.sse({"unsupported": bad})
         except OSError:
             self.sse({"error": "The AI isn't answering yet. If Lodge just started, give it 30 seconds and ask again."})
         self.sse({"done": True})
