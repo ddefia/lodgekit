@@ -4,7 +4,7 @@
 #   bash <(curl -fsSL https://lodgekit.ca/install.sh) --tier shelf --lang en --region canada,ottawa
 #
 # What it does, in order:
-#   1. Downloads the 48 KB kit (lodge-kit.zip) and its published SHA-256 from lodgekit.ca.
+#   1. Downloads the 58 KB kit (lodge-kit.zip) and its published SHA-256 from lodgekit.ca.
 #   2. Checks the zip against that fingerprint, and against the copy on GitHub releases when it can reach it.
 #      Stops if either doesn't match.
 #   3. Unpacks the kit into ~/.lodge-kit and runs its build.sh with the options you passed.
@@ -33,7 +33,7 @@ sha() { if command -v shasum >/dev/null; then shasum -a 256 "$1"; else sha256sum
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
-say "Fetching the Lodge Kit (48 KB)"
+say "Fetching the Lodge Kit (58 KB)"
 curl -fsSL "$SITE/lodge-kit.zip" -o "$TMP/lodge-kit.zip" || fail "Couldn't download $SITE/lodge-kit.zip. Check your connection and try again."
 curl -fsSL "$SITE/SHA256SUMS" -o "$TMP/SHA256SUMS" || fail "Couldn't download the fingerprint from $SITE/SHA256SUMS."
 
